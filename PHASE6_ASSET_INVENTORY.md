@@ -7,3 +7,7 @@
 | road/rock textures (P4!) | ambientCG! | CC0! | ✅ | ✅ | ✅! |
 | 5 vehicles (P3!) | FAB+OGA! | Fab Free+CC0! | ✅ | ✅ | ✅! |
 **⚠️ مرفوض:** أشجار Poly Haven (لم تتوفر GLB مباشرة في الوقت!) — البدائل الكرات الباقية موثقة!
+
+| apartments_facade ×6! | Poly Haven! | CC0! | ✅ | ✅ | ✅! |
+| electricity_poles ×10! | Poly Haven! | CC0! | ✅ | ✅ | ✅! |
+| شاطئ رملي! | مادي إجرائي! | — | ✅ | ✅ | ✅! |

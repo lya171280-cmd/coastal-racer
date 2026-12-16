@@ -106,6 +106,49 @@ func _build_environment():
 		m.material_override = mtn_mat
 		m.position = Vector3(cos(a) * 260, 10, sin(a) * 260)
 		add_child(m)
+	# COASTAL BUILDINGS (Poly Haven apartments facade!)!
+	var bld = load("res://assets/buildings/modular_urban_apartments_facade.gltf")
+	if bld:
+		for i in range(6):
+			var a = -0.6 + i * 0.35
+			var r = 195 + (i % 2) * 18
+			var house = bld.instantiate()
+			house.position = Vector3(cos(a) * r, 0, sin(a) * r)
+			house.rotation.y = a + PI / 2
+			house.scale = Vector3.ONE * (2.2 + (i % 3) * 0.5)
+			add_child(house)
+	# ELECTRICITY POLES along road!
+	var poles = load("res://assets/buildings/modular_electricity_poles.gltf")
+	if poles:
+		for i in range(10):
+			var a = i * TAU / 10 + 0.15
+			var r = 138
+			var pole = poles.instantiate()
+			pole.position = Vector3(cos(a) * r, 0, sin(a) * r)
+			pole.rotation.y = a
+			pole.scale = Vector3.ONE * 1.6
+			add_child(pole)
+	# BEACH SAND ZONE (PBR!)!
+	var sand_mat = StandardMaterial3D.new()
+	sand_mat.albedo_color = Color(0.86, 0.78, 0.62)
+	sand_mat.roughness = 0.95
+	var sand_tex = load("res://assets/textures/sand_color.jpg")
+	if sand_tex:
+		sand_mat.albedo_texture = sand_tex
+		sand_mat.uv1_triplanar = true
+		sand_mat.uv1_scale = Vector3(0.15, 0.15, 0.15)
+	var sand_nrm = load("res://assets/textures/sand_normal.jpg")
+	if sand_nrm:
+		sand_mat.normal_enabled = true
+		sand_mat.normal_texture = sand_nrm
+	var beach = MeshInstance3D.new()
+	var bm = PlaneMesh.new()
+	bm.size = Vector2(120, 260)
+	beach.mesh = bm
+	beach.material_override = sand_mat
+	beach.position = Vector3(-110, -0.4, 0)
+	beach.rotation.z = 0.04
+	add_child(beach)
 	# REAL TREES (Poly Haven island_tree!)!
 	var real_tree = load("res://assets/vegetation/island_tree_01.gltf")
 	if real_tree:
