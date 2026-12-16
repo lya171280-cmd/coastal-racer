@@ -106,6 +106,17 @@ func _build_environment():
 		m.material_override = mtn_mat
 		m.position = Vector3(cos(a) * 260, 10, sin(a) * 260)
 		add_child(m)
+	# REAL TREES (Poly Haven island_tree!)!
+	var real_tree = load("res://assets/vegetation/island_tree_01.gltf")
+	if real_tree:
+		for i in range(14):
+			var a = i * TAU / 14 + 0.3
+			var r = 150 + randf() * 50
+			var tree = real_tree.instantiate()
+			tree.position = Vector3(cos(a) * r, 0, sin(a) * r)
+			tree.rotation.y = randf() * TAU
+			tree.scale = Vector3.ONE * (1.2 + randf() * 1.5)
+			add_child(tree)
 	# TREES along road!
 	var tree_trunk = StandardMaterial3D.new()
 	tree_trunk.albedo_color = Color(0.4, 0.28, 0.15)
