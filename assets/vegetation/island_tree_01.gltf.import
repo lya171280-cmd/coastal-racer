@@ -3,13 +3,12 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bqpqmwses2pka"
-path="res://.godot/imported/dead_tree_trunk_02.gltf-919c0bf043ace55ac9e289ce4871a014.scn"
+uid="uid://r2x8xhwwqvvf"
+valid=false
 
 [deps]
 
-source_file="res://assets/vegetation/dead_tree_trunk_02.gltf"
-dest_files=["res://.godot/imported/dead_tree_trunk_02.gltf-919c0bf043ace55ac9e289ce4871a014.scn"]
+source_file="res://assets/vegetation/island_tree_01.gltf"
 
 [params]
 
