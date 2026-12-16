@@ -29,4 +29,5 @@ renderer/rendering_method="forward_plus"
 textures/vram_compression/import_etc2_astc=true
 
 [autoload]
+GraphicsManager="*res://scripts/graphics_manager.gd"
 GameState="*res://scripts/game_state.gd"

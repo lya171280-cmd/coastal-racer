@@ -47,14 +47,26 @@ func _build_environment():
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.7, 0.8, 0.9)
 	env.fog_density = 0.001
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_exposure = 1.1
+	env.adjustment_enabled = true
+	env.adjustment_contrast = 1.05
+	env.adjustment_saturation = 1.1
 	var we = WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
 	var sun = DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-45, -30, 0)
-	sun.light_energy = 1.3
+	sun.light_energy = 1.35
 	sun.shadow_enabled = true
+	sun.light_color = Color(1, 0.96, 0.88)
+	sun.directional_shadow_max_distance = 150.0
 	add_child(sun)
+	# graphics manager wiring!
+	var gfx = get_node("/root/GraphicsManager")
+	gfx.env_node = we
+	gfx.sun_node = sun
+	gfx.apply_quality(gfx.preset)
 	# SEA (coastal!)!
 	var sea = MeshInstance3D.new()
 	var sea_mesh = PlaneMesh.new()
@@ -71,6 +83,11 @@ func _build_environment():
 	var mtn_mat = StandardMaterial3D.new()
 	mtn_mat.albedo_color = Color(0.5, 0.45, 0.38)
 	mtn_mat.roughness = 0.9
+	var rock_tex = load("res://assets/textures/rock_color.jpg")
+	if rock_tex:
+		mtn_mat.albedo_texture = rock_tex
+		mtn_mat.uv1_triplanar = true
+		mtn_mat.uv1_scale = Vector3(0.05, 0.05, 0.05)
 	for i in range(16):
 		var a = i * TAU / 16
 		var m = MeshInstance3D.new()
@@ -143,6 +160,17 @@ func _build_track():
 	var road_mat = StandardMaterial3D.new()
 	road_mat.albedo_color = Color(0.22, 0.22, 0.24)
 	road_mat.roughness = 0.7
+	# REAL PBR ASPHALT!
+	var road_tex = load("res://assets/textures/road_color.jpg")
+	if road_tex:
+		road_mat.albedo_texture = road_tex
+		road_mat.uv1_triplanar = true
+		road_mat.uv1_scale = Vector3(0.1, 0.1, 0.1)
+	var road_nrm = load("res://assets/textures/road_normal.jpg")
+	if road_nrm:
+		road_mat.normal_enabled = true
+		road_mat.normal_texture = road_nrm
+		road_mat.normal_scale = 1.2
 	var curb_mat = StandardMaterial3D.new()
 	curb_mat.albedo_color = Color(0.85, 0.85, 0.85)
 	# build road segments along an oval path!

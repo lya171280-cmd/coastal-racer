@@ -1,83 +1,89 @@
 031fd14c4f62f09d974deed29042f09b
-::res://::1797421271
+::res://::1797423808
 export_presets.cfg::TextFile::-1::1797421294::0::1::::<><><>0<>0<><>::
-icon.svg::CompressedTexture2D::4308490383244962162::1797419078::1797421271::1::::<><><>0<>0<>241c3ba0d909fdcbf181eeede2eb6ad8<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+icon.svg::CompressedTexture2D::4308490383244962162::1797419078::1797423814::1::::<><><>0<>0<>241c3ba0d909fdcbf181eeede2eb6ad8<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 ::res://assets/::1797422138
-::res://assets/audio/::1797422138
-music.wav::AudioStreamWAV::1817586722307014578::1797422138::1797422157::1::::<><><>0<>0<>ba8dfdd21733cf6e985590a5dd163d6b<>res://.godot/imported/music.wav-2937b162566447d772a8d6d8478cb5b0.sample::
-::res://assets/cars/::1797422107
-car_01_pickup.glb::PackedScene::6003318978632141076::1797419078::1797421271::1::::<><><>0<>0<>5f62b951805201a780d789f2037fe3ba<>res://.godot/imported/car_01_pickup.glb-a11da1267d9f8f48b332ee9802309a42.scn::uid://bak7vl516bik8::::res://assets/cars/car_01_pickup_0.png
-car_01_pickup_0.png::CompressedTexture2D::2409045531998008909::1797419183::1797421271::1::::<><><>0<>0<>6b1e434a2930438996df360d677ac7e7<>res://.godot/imported/car_01_pickup_0.png-60b246f7126856b16da686c78a3c8577.ctex::
-car_oga_sedan.glb::PackedScene::5253045893122674001::1797422106::1797422157::1::::<><><>0<>0<>c591f5026bee82d72ba54110d690d240<>res://.godot/imported/car_oga_sedan.glb-210c3e4e00ca5a680f99c9e9ec4d1cda.scn::
-car_oga_sports.glb::PackedScene::4189526842348193942::1797422107::1797422157::1::::<><><>0<>0<>0c2abfeec5cd77e9346dc403a40a930a<>res://.godot/imported/car_oga_sports.glb-bb8c2c1b7f9e3e1a503e52e19b128f09.scn::
-ZF_Car_07_Ravelle_Tempest.glb::PackedScene::5358373768205992226::1797422073::1797422157::1::::<><><>0<>0<>4833c85d10cf24bf075df6b75bbc6d28<>res://.godot/imported/ZF_Car_07_Ravelle_Tempest.glb-195a63826a52f18c13d8a46297096e9d.scn::
-ZF_Car_36_Kaiden_Yukon.glb::PackedScene::667387960737146747::1797422073::1797422157::1::::<><><>0<>0<>adcb0e8cc43ad4adf48c09e825ce214a<>res://.godot/imported/ZF_Car_36_Kaiden_Yukon.glb-cbf4fa31f29c7d3fe0de4f2f489dd812.scn::
+::res://assets/audio/::1797422157
+music.wav::AudioStreamWAV::1817586722307014578::1797422138::1797423821::1::::<><><>0<>0<>ba8dfdd21733cf6e985590a5dd163d6b<>res://.godot/imported/music.wav-2937b162566447d772a8d6d8478cb5b0.sample::
+::res://assets/cars/::1797422157
+car_01_pickup.glb::PackedScene::6003318978632141076::1797419078::1797423821::1::::<><><>0<>0<>5f62b951805201a780d789f2037fe3ba<>res://.godot/imported/car_01_pickup.glb-a11da1267d9f8f48b332ee9802309a42.scn::uid://bak7vl516bik8::::res://assets/cars/car_01_pickup_0.png
+car_01_pickup_0.png::CompressedTexture2D::2409045531998008909::1797419183::1797423821::1::::<><><>0<>0<>6b1e434a2930438996df360d677ac7e7<>res://.godot/imported/car_01_pickup_0.png-60b246f7126856b16da686c78a3c8577.ctex::
+car_oga_sedan.glb::PackedScene::5253045893122674001::1797422106::1797423821::1::::<><><>0<>0<>c591f5026bee82d72ba54110d690d240<>res://.godot/imported/car_oga_sedan.glb-210c3e4e00ca5a680f99c9e9ec4d1cda.scn::
+car_oga_sports.glb::PackedScene::4189526842348193942::1797422107::1797423821::1::::<><><>0<>0<>0c2abfeec5cd77e9346dc403a40a930a<>res://.godot/imported/car_oga_sports.glb-bb8c2c1b7f9e3e1a503e52e19b128f09.scn::
+ZF_Car_07_Ravelle_Tempest.glb::PackedScene::5358373768205992226::1797422073::1797423821::1::::<><><>0<>0<>4833c85d10cf24bf075df6b75bbc6d28<>res://.godot/imported/ZF_Car_07_Ravelle_Tempest.glb-195a63826a52f18c13d8a46297096e9d.scn::
+ZF_Car_36_Kaiden_Yukon.glb::PackedScene::667387960737146747::1797422073::1797423821::1::::<><><>0<>0<>adcb0e8cc43ad4adf48c09e825ce214a<>res://.godot/imported/ZF_Car_36_Kaiden_Yukon.glb-cbf4fa31f29c7d3fe0de4f2f489dd812.scn::
 ::res://assets/cars/oga_raw/::1797422097
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/::1797422097
-All vehicles.fbx::PackedScene::344638727279521339::1797422097::1797422157::1::::<><><>0<>0<>2e374c6f171e21cd9bb63ece5777b00d<>res://.godot/imported/All vehicles.fbx-779bdf0ac73af505aab46ad1e11caf10.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/::1797422157
+All vehicles.fbx::PackedScene::344638727279521339::1797422097::1797423822::1::::<><><>0<>0<>2e374c6f171e21cd9bb63ece5777b00d<>res://.godot/imported/All vehicles.fbx-779bdf0ac73af505aab46ad1e11caf10.scn::
 License.txt::TextFile::-1::1797422097::0::1::::<><><>0<>0<><>::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Ambulance/::1797422097
-Ambulance.fbx::PackedScene::110426511676578429::1797422097::1797422158::1::::<><><>0<>0<>e3a3406fd2b319af0c1c88899c4a5e76<>res://.godot/imported/Ambulance.fbx-f8dada49a8943607a397f52d1ffec85d.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Bus/::1797422097
-Bus.fbx::PackedScene::3068275222343492760::1797422097::1797422158::1::::<><><>0<>0<>02547f37dc5b021d1b49987bffcdf456<>res://.godot/imported/Bus.fbx-a976685245d11e04dbda029bc42a2625.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Firetruck/::1797422097
-Firetruck.fbx::PackedScene::995332046541965077::1797422097::1797422158::1::::<><><>0<>0<>e115a377461c13534760a660bba26236<>res://.godot/imported/Firetruck.fbx-15cf4684634578d1265f9bb27b0defd4.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Hatchback/::1797422097
-Hatchback.fbx::PackedScene::1348687319773924539::1797422097::1797422158::1::::<><><>0<>0<>7e6e16a25e7b9219891a442659eda6ec<>res://.godot/imported/Hatchback.fbx-9ec1a1623bc135e9bcad76c9ac43a88a.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Limousine/::1797422097
-Limousine.fbx::PackedScene::3825875106127430851::1797422097::1797422158::1::::<><><>0<>0<>e6142b04408c7b56dbb4d674875fc791<>res://.godot/imported/Limousine.fbx-ec5d9629f46e23b2a9a61d5abb2f5ef0.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Monster Truck/::1797422097
-Monster Truck.fbx::PackedScene::472370655198646212::1797422097::1797422158::1::::<><><>0<>0<>d77dd281c6eafda5b18cf2ad7f8807c2<>res://.godot/imported/Monster Truck.fbx-605b3ddddc4b61134d347bc426bb0d3d.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Muscle/::1797422097
-Muscle.fbx::PackedScene::8468204423372946700::1797422097::1797422158::1::::<><><>0<>0<>ec49d26909e3c961335ccc367e47f5b7<>res://.godot/imported/Muscle.fbx-c5cee8b005712bfa6bdd330a64ffff5f.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Muscle 2/::1797422097
-Muscle 2.fbx::PackedScene::1440603057054310976::1797422097::1797422158::1::::<><><>0<>0<>5cde111b4bee785300295197cfc20781<>res://.godot/imported/Muscle 2.fbx-a13aa9c034302661371d4ae19ec35f01.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Pickup/::1797422097
-Pickup.fbx::PackedScene::6568763151788182508::1797422097::1797422158::1::::<><><>0<>0<>1dad44c1b5143ba444ac997a707824a5<>res://.godot/imported/Pickup.fbx-2fbaa742eab96a77d0f478c58d2cd189.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Police Muscle/::1797422097
-Police Muscle.fbx::PackedScene::1588506461368195489::1797422097::1797422158::1::::<><><>0<>0<>cf709605035d320482f4c160b270ab2e<>res://.godot/imported/Police Muscle.fbx-cf92e6b87ffb4ef3aa825774fe20dfb3.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Police Sedan/::1797422097
-Police Sedan.fbx::PackedScene::3437046258809393177::1797422097::1797422158::1::::<><><>0<>0<>742a255f84cafb89a95e39ae5085d694<>res://.godot/imported/Police Sedan.fbx-49588ab49fc61e58c73c019452ec1fc3.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Police Sports/::1797422097
-Police Sports.fbx::PackedScene::1014811522605888617::1797422097::1797422158::1::::<><><>0<>0<>68cd070785d3c69dc61c9e138fd95e33<>res://.godot/imported/Police Sports.fbx-aa1531d10b5c0153dbedfd2be9225ab9.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Police SUV/::1797422097
-Police SUV.fbx::PackedScene::1263486486712611762::1797422097::1797422158::1::::<><><>0<>0<>cc31e863b9d8661a6b84df29ebdebb98<>res://.godot/imported/Police SUV.fbx-254fd2eb72d1b3f76e5592d0199a1315.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Roadster/::1797422097
-Roadster.fbx::PackedScene::2785705983338980948::1797422097::1797422158::1::::<><><>0<>0<>e8fd73d66610777e1e360cfb06c12238<>res://.godot/imported/Roadster.fbx-f6e3a9fd0b2f53107bbcd132c8f37cf4.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Sedan/::1797422097
-Sedan.fbx::PackedScene::3306649890893243554::1797422097::1797422158::1::::<><><>0<>0<>ea83d2a89f0a5844160396f4493e23d2<>res://.godot/imported/Sedan.fbx-eff2af6c2749387d64375126c1235b40.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Sports/::1797422097
-Sports.fbx::PackedScene::817605674601387838::1797422097::1797422158::1::::<><><>0<>0<>72ee7776e9cc4e2e470823138e4ae1b5<>res://.godot/imported/Sports.fbx-16581f217760c4bc7007a97dbbb7ebdf.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/SUV/::1797422097
-SUV.fbx::PackedScene::5295698835537034834::1797422097::1797422158::1::::<><><>0<>0<>12e916ad0adc2c7be13a8a260f3ffe70<>res://.godot/imported/SUV.fbx-b5e1b62d2ccdf265c755230c1188b1ad.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Taxi/::1797422097
-Taxi.fbx::PackedScene::2688748510474340676::1797422097::1797422157::1::::<><><>0<>0<>40a032ab9b5752b05d7709647ff362a4<>res://.godot/imported/Taxi.fbx-e7b8ca0eab7588dfe9048fb92d0daacf.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Truck/::1797422097
-Truck.fbx::PackedScene::6129408175068330726::1797422097::1797422157::1::::<><><>0<>0<>0f3c104a4cb5d0010633c0e1ccc7dc5b<>res://.godot/imported/Truck.fbx-2c724eae68e91e873c38d65cf007cb79.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Truck with trailer/::1797422097
-Truck with trailer.fbx::PackedScene::395828766931776004::1797422097::1797422157::1::::<><><>0<>0<>1dc79462612e43c70b5a9c7195753651<>res://.godot/imported/Truck with trailer.fbx-5c08701ae2ee2c9ebe9ab6cac6b91a2b.scn::
-::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Van/::1797422097
-Van.fbx::PackedScene::6582111126743939901::1797422097::1797422157::1::::<><><>0<>0<>3caf0de59b7a4ce4d97eee6a2d8bf102<>res://.godot/imported/Van.fbx-ad0430831ffe79a6e6db385a34a202ba.scn::
-::res://assets/cars/velocity_raw/::1797421967
-ZF_Car_07_Ravelle_Tempest.fbx::PackedScene::5472555150120867978::1797421967::1797422157::1::::<><><>0<>0<>0a257fd33ace70fc95ed8de9739dae2b<>res://.godot/imported/ZF_Car_07_Ravelle_Tempest.fbx-b937ac3b764c33d7668dcb5b65fb554f.scn::
-ZF_Car_36_Kaiden_Yukon.fbx::PackedScene::5949910440919062432::1797421967::1797422157::1::::<><><>0<>0<>81f62965c67764666a58b8cdad1bed1e<>res://.godot/imported/ZF_Car_36_Kaiden_Yukon.fbx-bac480587633132f5746bef4697f0afb.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Ambulance/::1797422158
+Ambulance.fbx::PackedScene::110426511676578429::1797422097::1797423821::1::::<><><>0<>0<>e3a3406fd2b319af0c1c88899c4a5e76<>res://.godot/imported/Ambulance.fbx-f8dada49a8943607a397f52d1ffec85d.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Bus/::1797422158
+Bus.fbx::PackedScene::3068275222343492760::1797422097::1797423821::1::::<><><>0<>0<>02547f37dc5b021d1b49987bffcdf456<>res://.godot/imported/Bus.fbx-a976685245d11e04dbda029bc42a2625.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Firetruck/::1797422158
+Firetruck.fbx::PackedScene::995332046541965077::1797422097::1797423821::1::::<><><>0<>0<>e115a377461c13534760a660bba26236<>res://.godot/imported/Firetruck.fbx-15cf4684634578d1265f9bb27b0defd4.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Hatchback/::1797422158
+Hatchback.fbx::PackedScene::1348687319773924539::1797422097::1797423821::1::::<><><>0<>0<>7e6e16a25e7b9219891a442659eda6ec<>res://.godot/imported/Hatchback.fbx-9ec1a1623bc135e9bcad76c9ac43a88a.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Limousine/::1797422158
+Limousine.fbx::PackedScene::3825875106127430851::1797422097::1797423822::1::::<><><>0<>0<>e6142b04408c7b56dbb4d674875fc791<>res://.godot/imported/Limousine.fbx-ec5d9629f46e23b2a9a61d5abb2f5ef0.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Monster Truck/::1797422158
+Monster Truck.fbx::PackedScene::472370655198646212::1797422097::1797423822::1::::<><><>0<>0<>d77dd281c6eafda5b18cf2ad7f8807c2<>res://.godot/imported/Monster Truck.fbx-605b3ddddc4b61134d347bc426bb0d3d.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Muscle/::1797422158
+Muscle.fbx::PackedScene::8468204423372946700::1797422097::1797423822::1::::<><><>0<>0<>ec49d26909e3c961335ccc367e47f5b7<>res://.godot/imported/Muscle.fbx-c5cee8b005712bfa6bdd330a64ffff5f.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Muscle 2/::1797422158
+Muscle 2.fbx::PackedScene::1440603057054310976::1797422097::1797423822::1::::<><><>0<>0<>5cde111b4bee785300295197cfc20781<>res://.godot/imported/Muscle 2.fbx-a13aa9c034302661371d4ae19ec35f01.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Pickup/::1797422158
+Pickup.fbx::PackedScene::6568763151788182508::1797422097::1797423822::1::::<><><>0<>0<>1dad44c1b5143ba444ac997a707824a5<>res://.godot/imported/Pickup.fbx-2fbaa742eab96a77d0f478c58d2cd189.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Police Muscle/::1797422158
+Police Muscle.fbx::PackedScene::1588506461368195489::1797422097::1797423822::1::::<><><>0<>0<>cf709605035d320482f4c160b270ab2e<>res://.godot/imported/Police Muscle.fbx-cf92e6b87ffb4ef3aa825774fe20dfb3.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Police Sedan/::1797422158
+Police Sedan.fbx::PackedScene::3437046258809393177::1797422097::1797423822::1::::<><><>0<>0<>742a255f84cafb89a95e39ae5085d694<>res://.godot/imported/Police Sedan.fbx-49588ab49fc61e58c73c019452ec1fc3.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Police Sports/::1797422158
+Police Sports.fbx::PackedScene::1014811522605888617::1797422097::1797423822::1::::<><><>0<>0<>68cd070785d3c69dc61c9e138fd95e33<>res://.godot/imported/Police Sports.fbx-aa1531d10b5c0153dbedfd2be9225ab9.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Police SUV/::1797422158
+Police SUV.fbx::PackedScene::1263486486712611762::1797422097::1797423822::1::::<><><>0<>0<>cc31e863b9d8661a6b84df29ebdebb98<>res://.godot/imported/Police SUV.fbx-254fd2eb72d1b3f76e5592d0199a1315.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Roadster/::1797422158
+Roadster.fbx::PackedScene::2785705983338980948::1797422097::1797423822::1::::<><><>0<>0<>e8fd73d66610777e1e360cfb06c12238<>res://.godot/imported/Roadster.fbx-f6e3a9fd0b2f53107bbcd132c8f37cf4.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Sedan/::1797422158
+Sedan.fbx::PackedScene::3306649890893243554::1797422097::1797423822::1::::<><><>0<>0<>ea83d2a89f0a5844160396f4493e23d2<>res://.godot/imported/Sedan.fbx-eff2af6c2749387d64375126c1235b40.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Sports/::1797422158
+Sports.fbx::PackedScene::817605674601387838::1797422097::1797423822::1::::<><><>0<>0<>72ee7776e9cc4e2e470823138e4ae1b5<>res://.godot/imported/Sports.fbx-16581f217760c4bc7007a97dbbb7ebdf.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/SUV/::1797422158
+SUV.fbx::PackedScene::5295698835537034834::1797422097::1797423822::1::::<><><>0<>0<>12e916ad0adc2c7be13a8a260f3ffe70<>res://.godot/imported/SUV.fbx-b5e1b62d2ccdf265c755230c1188b1ad.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Taxi/::1797422157
+Taxi.fbx::PackedScene::2688748510474340676::1797422097::1797423822::1::::<><><>0<>0<>40a032ab9b5752b05d7709647ff362a4<>res://.godot/imported/Taxi.fbx-e7b8ca0eab7588dfe9048fb92d0daacf.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Truck/::1797422157
+Truck.fbx::PackedScene::6129408175068330726::1797422097::1797423822::1::::<><><>0<>0<>0f3c104a4cb5d0010633c0e1ccc7dc5b<>res://.godot/imported/Truck.fbx-2c724eae68e91e873c38d65cf007cb79.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Truck with trailer/::1797422157
+Truck with trailer.fbx::PackedScene::395828766931776004::1797422097::1797423822::1::::<><><>0<>0<>1dc79462612e43c70b5a9c7195753651<>res://.godot/imported/Truck with trailer.fbx-5c08701ae2ee2c9ebe9ab6cac6b91a2b.scn::
+::res://assets/cars/oga_raw/Free Low Poly Vehicles Pack by Rgsdev/Van/::1797422157
+Van.fbx::PackedScene::6582111126743939901::1797422097::1797423822::1::::<><><>0<>0<>3caf0de59b7a4ce4d97eee6a2d8bf102<>res://.godot/imported/Van.fbx-ad0430831ffe79a6e6db385a34a202ba.scn::
+::res://assets/cars/velocity_raw/::1797422157
+ZF_Car_07_Ravelle_Tempest.fbx::PackedScene::5472555150120867978::1797421967::1797423822::1::::<><><>0<>0<>0a257fd33ace70fc95ed8de9739dae2b<>res://.godot/imported/ZF_Car_07_Ravelle_Tempest.fbx-b937ac3b764c33d7668dcb5b65fb554f.scn::
+ZF_Car_36_Kaiden_Yukon.fbx::PackedScene::5949910440919062432::1797421967::1797423821::1::::<><><>0<>0<>81f62965c67764666a58b8cdad1bed1e<>res://.godot/imported/ZF_Car_36_Kaiden_Yukon.fbx-bac480587633132f5746bef4697f0afb.scn::
 ::res://assets/roads/::1797419078
 ::res://assets/terrain/::1797419078
-::res://assets/textures/::1797422138
+::res://assets/textures/::1797423496
+road_color.jpg::CompressedTexture2D::2093045258429710612::1797423487::1797423820::1::::<><><>0<>0<>01ed63332da1f097e8bc93d20b3ef114<>res://.godot/imported/road_color.jpg-6afc8b88950a30cd60110087af8ed0cf.ctex::
+road_normal.jpg::CompressedTexture2D::4881008193454683685::1797423488::1797423819::1::::<><><>0<>0<>e244499e099038ec1f1386e04655df4d<>res://.godot/imported/road_normal.jpg-132832704fbf89d7d9c24759e695d3a2.ctex::
+rock_color.jpg::CompressedTexture2D::5433913404307922134::1797423488::1797423816::1::::<><><>0<>0<>e251f2eb651164e349f18ff5a6160516<>res://.godot/imported/rock_color.jpg-43335a802ebfd88e25b275ad07e81fd7.ctex::
 ::res://assets/ui/::1797419078
 ::res://saves/::1797419078
-::res://scenes/::1797420743
+::res://scenes/::1797423518
 garage.tscn::PackedScene::-1::1797420724::0::1::::<><><>0<>0<><>::res://scripts/garage.gd
+graphics_settings.tscn::PackedScene::-1::1797423518::0::1::::<><><>0<>0<><>::res://scripts/graphics_settings.gd
 race.tscn::PackedScene::-1::1797419176::0::1::::<><><>0<>0<><>::res://scripts/race_builder.gd<>res://scripts/hud.gd
 results.tscn::PackedScene::-1::1797420743::0::1::::<><><>0<>0<><>::res://scripts/results.gd
 title_screen.tscn::PackedScene::-1::1797419176::0::1::::<><><>0<>0<><>::res://scripts/title.gd
-::res://scripts/::1797421029
+::res://scripts/::1797423518
 ai_racer.gd::GDScript::6689465406804140204::1797419146::0::1::::<>VehicleBody3D<><>0<>0<><>::
 audio_manager.gd::GDScript::9117797263240858638::1797422153::0::1::::<>Node<><>0<>0<><>::
 game_state.gd::GDScript::2874288600721508394::1797422122::0::1::::<>Node<><>0<>0<><>::
 garage.gd::GDScript::8371877430875306170::1797420724::0::1::::<>Control<><>0<>0<><>::
+graphics_manager.gd::GDScript::6110309865795104943::1797423518::0::1::::<>Node<><>0<>0<><>::
+graphics_settings.gd::GDScript::6503681681644556196::1797423518::0::1::::<>Control<><>0<>0<><>::
 hud.gd::GDScript::2810148797587360926::1797419209::0::1::::<>CanvasLayer<><>0<>0<><>::
-race_builder.gd::GDScript::8053481145077467510::1797422122::0::1::::<>Node3D<><>0<>0<><>::
+race_builder.gd::GDScript::8053481145077467510::1797423759::0::1::::<>Node3D<><>0<>0<><>::
 race_flow.gd::GDScript::6395257920604123560::1797420743::0::1::::<>Node<><>0<>0<><>::
 results.gd::GDScript::998266207578581737::1797420749::0::1::::<>Control<><>0<>0<><>::
 title.gd::GDScript::8701012609010608830::1797420724::0::1::::<>Control<><>0<>0<><>::
