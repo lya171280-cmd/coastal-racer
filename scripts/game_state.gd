@@ -6,7 +6,9 @@ var best_lap := 0.0
 var event_won := false
 var upgrades := {"engine": 0, "tires": 0, "nitro": 0, "armor": 0}
 var car_prices := [0, 3500, 5000, 7500]
-var car_names := ["Mini Pickup", "Sport Coupe", "Rally GT", "Super Hyper"]
+var upgrade_effects := {"engine": 0, "tires": 0, "nitro": 0, "armor": 0}
+var car_names := ["Mini Pickup", "Ravelle Tempest", "Kaiden Yukon", "Sport Sedan"]
+var car_files := ["car_01_pickup.glb", "ZF_Car_07_Ravelle_Tempest.glb", "ZF_Car_36_Kaiden_Yukon.glb", "car_oga_sedan.glb"]
 
 func save_game():
 	var cfg = ConfigFile.new()

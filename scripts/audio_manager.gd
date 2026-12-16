@@ -3,7 +3,26 @@ extends Node
 var engine_player: AudioStreamPlayer
 var engine_pitch := 1.0
 
+var music_player: AudioStreamPlayer
+
 func _ready():
+	# MUSIC!
+	music_player = AudioStreamPlayer.new()
+	var stream = AudioStreamWAV.new()
+	var f = FileAccess.open("res://assets/audio/music.wav", FileAccess.READ)
+	if f:
+		f.get_buffer(12)  # skip to fmt
+		stream.format = AudioStreamWAV.FORMAT_16_BITS
+		stream.mix_rate = 22050
+		f.seek(44)
+		stream.data = f.get_buffer(f.get_length() - 44)
+		f.close()
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	stream.loop_end = stream.data.size() / 2
+	music_player.stream = stream
+	music_player.volume_db = -18
+	music_player.play()
+	add_child(music_player)
 	# engine sound (generated loop!)!
 	engine_player = AudioStreamPlayer.new()
 	engine_player.stream = _make_engine_loop()

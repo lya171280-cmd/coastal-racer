@@ -175,12 +175,17 @@ func _build_player():
 	player = preload("res://scripts/vehicle_controller.gd").new()
 	player.name = "Player"
 	# body mesh (from GLB!)!
-	var glb = load("res://assets/cars/car_01_pickup.glb")
+	var gs = get_node("/root/GameState")
+	var car_file = "res://assets/cars/" + gs.car_files[gs.current_car]
+	var glb = load(car_file)
 	if glb:
 		var model = glb.instantiate()
 		model.scale = Vector3(1.2, 1.2, 1.2)
 		model.position = Vector3(0, 0.6, 0)
 		player.add_child(model)
+	# apply upgrades!
+	player.engine_force_max = 280 + gs.upgrades.engine * 40
+	player.nitro_boost = 1.6 + gs.upgrades.nitro * 0.15
 	# collision!
 	var col = CollisionShape3D.new()
 	var shape = BoxShape3D.new()
