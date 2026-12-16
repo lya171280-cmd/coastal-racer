@@ -15,7 +15,7 @@ func _ready():
 	sub.add_theme_font_size_override("font_size", 32)
 	add_child(sub)
 	_make_button("DRIVE!", Vector2(500, 380), func(): get_tree().change_scene_to_file("res://scenes/race.tscn"))
-	_make_button("GARAGE", Vector2(500, 470), func(): print("GARAGE!"))
+	_make_button("GARAGE", Vector2(500, 470), func(): get_tree().change_scene_to_file("res://scenes/garage.tscn"))
 	_make_button("QUIT", Vector2(500, 560), func(): get_tree().quit())
 
 func _make_button(text: String, pos: Vector2, action: Callable):

@@ -10,6 +10,7 @@ var checkpoint_idx := 0
 var race_started := false
 var race_time := 0.0
 var positions := []
+var flow = preload("res://scripts/race_flow.gd").new()
 
 func _ready():
 	_build_environment()
@@ -19,6 +20,12 @@ func _ready():
 	_build_checkpoints()
 	_build_camera()
 	_build_touch_ui()
+	add_child(flow)
+	var audio = preload("res://scripts/audio_manager.gd").new()
+	audio.name = "Audio"
+	add_child(audio)
+	flow.start_countdown()
+	_countdown_ui()
 	print("RACE_READY!")
 	# screenshot evidence!
 	await get_tree().create_timer(2.0).timeout
@@ -48,6 +55,72 @@ func _build_environment():
 	sun.light_energy = 1.3
 	sun.shadow_enabled = true
 	add_child(sun)
+	# SEA (coastal!)!
+	var sea = MeshInstance3D.new()
+	var sea_mesh = PlaneMesh.new()
+	sea_mesh.size = Vector2(800, 800)
+	sea.mesh = sea_mesh
+	var sea_mat = StandardMaterial3D.new()
+	sea_mat.albedo_color = Color(0.1, 0.35, 0.55)
+	sea_mat.metallic = 0.3
+	sea_mat.roughness = 0.1
+	sea.material_override = sea_mat
+	sea.position = Vector3(0, -2, 0)
+	add_child(sea)
+	# MOUNTAINS (ring around track!)!
+	var mtn_mat = StandardMaterial3D.new()
+	mtn_mat.albedo_color = Color(0.5, 0.45, 0.38)
+	mtn_mat.roughness = 0.9
+	for i in range(16):
+		var a = i * TAU / 16
+		var m = MeshInstance3D.new()
+		var cone = CylinderMesh.new()
+		cone.top_radius = 5 + randf() * 15
+		cone.bottom_radius = 40 + randf() * 30
+		cone.height = 30 + randf() * 50
+		m.mesh = cone
+		m.material_override = mtn_mat
+		m.position = Vector3(cos(a) * 260, 10, sin(a) * 260)
+		add_child(m)
+	# TREES along road!
+	var tree_trunk = StandardMaterial3D.new()
+	tree_trunk.albedo_color = Color(0.4, 0.28, 0.15)
+	var tree_leaf = StandardMaterial3D.new()
+	tree_leaf.albedo_color = Color(0.15, 0.45, 0.18)
+	for i in range(40):
+		var a = i * TAU / 40
+		var r = 155 + randf() * 30
+		var trunk = MeshInstance3D.new()
+		var tm = CylinderMesh.new()
+		tm.top_radius = 0.3
+		tm.bottom_radius = 0.5
+		tm.height = 4
+		trunk.mesh = tm
+		trunk.material_override = tree_trunk
+		trunk.position = Vector3(cos(a) * r, 2, sin(a) * r)
+		add_child(trunk)
+		var leaf = MeshInstance3D.new()
+		var lm = SphereMesh.new()
+		lm.radius = 2.5
+		lm.height = 5
+		leaf.mesh = lm
+		leaf.material_override = tree_leaf
+		leaf.position = trunk.position + Vector3(0, 4.5, 0)
+		add_child(leaf)
+	# ROAD MARKINGS (center line!)!
+	var line_mat = StandardMaterial3D.new()
+	line_mat.albedo_color = Color(0.95, 0.95, 0.9)
+	for i in range(48):
+		var a = i * TAU / 48
+		var r = 120 + 30 * sin(a * 2)
+		var mark = MeshInstance3D.new()
+		var mm = BoxMesh.new()
+		mm.size = Vector3(0.4, 0.05, 3)
+		mark.mesh = mm
+		mark.material_override = line_mat
+		mark.position = Vector3(cos(a) * r, 0.8, sin(a) * r)
+		mark.look_at_from_position(mark.position, Vector3(cos(a + 0.15) * r, 0.8, sin(a + 0.15) * r), Vector3.UP)
+		add_child(mark)
 	# ground (coastal plain!)!
 	var ground = StaticBody3D.new()
 	var gm = MeshInstance3D.new()
@@ -165,11 +238,45 @@ func _build_checkpoints():
 		checkpoints.append(cp)
 
 func _on_checkpoint(body, idx):
-	if body == player and idx == checkpoint_idx:
-		checkpoint_idx = (checkpoint_idx + 1) % 8
-		if checkpoint_idx == 0:
-			lap += 1
-			print("LAP_COMPLETE: ", lap)
+	if body == player and flow.racing and not flow.finished:
+		if flow.checkpoint_hit(idx):
+			_finish_race()
+		lap = flow.player_lap
+		checkpoint_idx = flow.player_checkpoint
+		print("CHECKPOINT: ", idx, " LAP: ", flow.player_lap)
+
+func _countdown_ui():
+	var lbl = Label.new()
+	lbl.name = "Countdown"
+	lbl.position = Vector2(580, 300)
+	lbl.add_theme_font_size_override("font_size", 96)
+	add_child(lbl)
+	var hud_layer = get_node("HUD")
+	if hud_layer:
+		hud_layer.add_child(lbl)
+	# countdown timer!
+	var t = 3
+	while t > 0:
+		lbl.text = str(t)
+		await get_tree().create_timer(1.0).timeout
+		t -= 1
+	lbl.text = "GO!"
+	flow.racing = true
+	await get_tree().create_timer(1.0).timeout
+	lbl.queue_free()
+
+func _finish_race():
+	var pos = flow.player_pos
+	var reward = flow.give_reward(pos)
+	get_node("/root/GameState").credits += reward
+	get_node("/root/GameState").save_game()
+	# go to results!
+	var results = preload("res://scenes/results.tscn").instantiate()
+	results.race_position = pos
+	results.reward = reward
+	results.lap_time = flow.best_lap_time
+	get_tree().root.add_child(results)
+	get_tree().current_scene.queue_free()
 
 func _build_camera():
 	var cam = Camera3D.new()
