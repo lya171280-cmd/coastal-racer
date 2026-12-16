@@ -138,6 +138,27 @@ func _build_environment():
 		mark.position = Vector3(cos(a) * r, 0.8, sin(a) * r)
 		mark.look_at_from_position(mark.position, Vector3(cos(a + 0.15) * r, 0.8, sin(a + 0.15) * r), Vector3.UP)
 		add_child(mark)
+	# REAL TERRAIN (heightmap!)!
+	var wg = preload("res://scripts/world_geometry.gd").new()
+	var terrain = wg.build_terrain()
+	add_child(terrain)
+	# OCEAN (animated!)!
+	var waves = wg.build_waves()
+	waves.name = "Ocean"
+	add_child(waves)
+	# ROCKS (detailed!)!
+	for i in range(24):
+		var a = i * TAU / 24 + 0.13
+		var r = 175 + randf() * 60
+		add_child(wg.build_rock(Vector3(cos(a) * r, 3 + randf() * 4, sin(a) * r), 3 + randf() * 7))
+	# GUARDRAILS!
+	var rail_pts = []
+	for i in range(24):
+		var a = i * TAU / 24
+		var r = 120 + 30 * sin(a * 2)
+		rail_pts.append(Vector3(cos(a) * r, 0.5, sin(a) * r))
+	for rail in wg.build_guardrail(rail_pts):
+		add_child(rail)
 	# ground (coastal plain!)!
 	var ground = StaticBody3D.new()
 	var gm = MeshInstance3D.new()
@@ -324,6 +345,10 @@ func _build_touch_ui():
 	pass
 
 func _process(delta):
+	# animate ocean waves!
+	var ocean = get_node_or_null("Ocean")
+	if ocean:
+		ocean.position.y = -1.5 + sin(Time.get_ticks_msec() * 0.001) * 0.4
 	# chase camera!
 	var cam = get_node_or_null("ChaseCam")
 	if cam and player:
