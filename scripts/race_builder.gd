@@ -36,6 +36,13 @@ func _ready():
 func _build_environment():
 	# sky + light!
 	var sky_mat = ProceduralSkyMaterial.new()
+	# HDRI sky (AAA library!)!
+	var hdri = load("res://assets/sky/sky.hdr")
+	if hdri:
+		var sky_pan = PanoramaSkyMaterial.new()
+		sky_pan.sky_panorama = hdri
+		var sky2 = Sky.new()
+		sky2.sky_material = sky_pan
 	sky_mat.sky_top_color = Color(0.35, 0.55, 0.85)
 	sky_mat.sky_horizon_color = Color(0.75, 0.82, 0.92)
 	var sky = Sky.new()
@@ -146,11 +153,27 @@ func _build_environment():
 	var waves = wg.build_waves()
 	waves.name = "Ocean"
 	add_child(waves)
-	# ROCKS (detailed!)!
-	for i in range(24):
-		var a = i * TAU / 24 + 0.13
+	# REAL PBR ROCKS (Poly Haven CC0!)!
+	var boulder = load("res://assets/vegetation/boulder_01_final.glb")
+	var coast_rock = load("res://assets/vegetation/coast_rocks_01_final.glb")
+	for i in range(20):
+		var a = i * TAU / 20 + 0.13
 		var r = 175 + randf() * 60
-		add_child(wg.build_rock(Vector3(cos(a) * r, 3 + randf() * 4, sin(a) * r), 3 + randf() * 7))
+		var src = boulder if i % 2 == 0 else coast_rock
+		if src:
+			var rock = src.instantiate()
+			rock.position = Vector3(cos(a) * r, 1, sin(a) * r)
+			rock.rotation.y = randf() * TAU
+			rock.scale = Vector3.ONE * (2.0 + randf() * 3.5)
+			add_child(rock)
+	# coastal rocks near sea!
+	if coast_rock:
+		for i in range(10):
+			var rock = coast_rock.instantiate()
+			rock.position = Vector3(-150 - randf() * 30, -1, -60 + i * 14)
+			rock.rotation.y = randf() * TAU
+			rock.scale = Vector3.ONE * (1.5 + randf() * 2.5)
+			add_child(rock)
 	# GUARDRAILS!
 	var rail_pts = []
 	for i in range(24):
