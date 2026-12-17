@@ -1,148 +1,135 @@
-# 🗺️ DEVELOPMENT ROADMAP — Coastal Racer → AAA-style Open-World Mobile Racer
+# 🗺️ DEVELOPMENT ROADMAP (REV 2) — Coastal Racer → AAA-style Open-World Mobile Racer
 
-**Companion to `AUDIT_REPORT.md`** (read its §2.4–2.6 defect list D1–D7 and §5 plugin verdicts first).
-**Rule for every phase:** independently testable · measurable acceptance criteria · **GitHub checkpoint saved before the next phase starts** · no feature claimed without a test log/screenshot/APK. **Audit ≠ Phase 1: Phase 1 starts only on your approval.**
+| | |
+|---|---|
+| **Revision** | Rev 2 — 2026-12-18 (branch `roadmap/revision-2026-12-18`, base `main` @ `4eb097c`). Supersedes Rev 1. Changes: see `ROADMAP_CHANGELOG.md`. |
+| **Baseline** | Godot **4.8-stable**, project `lya171280-cmd/coastal-racer`, audit merged to `main` (PR #1, commit `4eb097c`). Audit evidence: `AUDIT_REPORT.md` + `audit_evidence/`. GitHub write access verified (`push: true`) — see `GITHUB_ACCESS_VERIFICATION.md`. |
+| **Status** | ⛔ **DOCUMENTATION ONLY — awaiting explicit approval. Phase 1 has NOT started.** |
 
-**Renumbering note:** the old coastal history used "Phase 5/6" for asset-integration pushes. This roadmap **restarts at Phase 1 = baseline**, so future reports never collide with the old numbering. Old claims are re-verified, not inherited.
+**Execution rules (binding for every phase):** independently testable · measurable acceptance criteria · evidence (screenshots/logs/recordings) · known-issues updated · **verified GitHub checkpoint before the next phase** · no claim without a test · never silently downgrade quality/scope · never delete original assets (cleanup = verified temp/generated files only, after a verified remote backup).
 
----
-
-## 1. Target architecture (what "done" looks like)
-
-- **Engine:** Godot **4.8-stable** (pinned), **Mobile renderer** (standing rule 1; Forward+ only if Phase 1 A/B proves otherwise with numbers), Jolt physics (4.8 default / JoltKit ✅ tested).
-- **Vehicles:** downloaded GLB bases → Blender pipeline (correct scale, materials, LODs) → Godot scenes with **separate wheel nodes spun/steered by code**, per-car physics profiles that actually change behaviour.
-- **Vehicle physics:** winner of a Phase 3 A/B — enhanced `VehicleBody3D`+Jolt **vs** GEVP raycast system (✅ tested loads). No hand-waved "realistic".
-- **World:** one coastal region (~1–2 km²): heightmap terrain (Terrain3D if GUI retest passes, else HTerrain), ribbon-mesh road network (not boxes), ProtonScatter ✅ vegetation/rocks/poles (MultiMesh), Poly Haven buildings/rocks (CC0), 2K HDRI sky (wired correctly), animated ocean shader plane, village/cluster + beach + mountain ring.
-- **Race systems:** laps/checkpoints with correct progress maths, live positions, AI drivers with visible cars + wheels + path/avoidance, traffic, minimap, reset/wrong-way.
-- **Audio:** real looped engine (RPM xfade), skid, wind, surfaces (asphalt/gravel/sand), crashes, licensed music loop.
-- **Android:** arm64-v8a APK, minSdk per 4.8 template (24 observed), targetSdk 36, **debug-signed** (standing rules), ETC2/ASTC imports, quality tiers measured on device-class targets.
-- **Quality bar:** photoreal-leaning PBR look using CC0 Poly Haven/ambientCG content. Stylized free assets (Kenney/Quaternius) only where they don't break the look (traffic tier, distant props) — **no low-poly hero cars without your explicit approval** (standing rule 9).
+> **Renumbering note:** phases below restart at Phase 1 = baseline (the old in-repo "Phase 5/6" history does not map 1:1). Old claims are re-verified, never inherited.
 
 ---
 
-## 2. The eight phases
+## 1. Scope tiers — what "done" means at each level (no silent downgrades)
 
-### PHASE 1 — Baseline, toolchain & repo hygiene *(fixes the past before building the future)*
-**Goal:** a clean, reproducible, error-free baseline of the *existing* game. No new content.
-**Work:**
-1. Pin & script the toolchain (fresh-machine recipe): Godot 4.8-stable, Temurin JDK 17, Android SDK `platforms;android-36` + `build-tools;36.1.0` + `platform-tools`, export templates 4.8 (flatten `templates/`), Blender 5.3.x (4.5.9 LTS fallback proven), ffmpeg static. Record all versions+URLs in `docs/TOOLCHAIN.md`.
-2. Branch `audit/baseline` from `35dcca15`. Add `.gitignore` (`.godot/`, `*.apk`, `_builds/`, `shots/` binaries policy) — **stop committing caches; do not delete files** (untracking already-committed `.godot/` via `git rm --cached` keeps files on disk; needs your sign-off at this checkpoint). Rewrite `export_presets.cfg` from the 4.8 template (arm64-only, ETC2 on, debug signing keystore path documented, **no secrets in repo**).
-3. Renderer decision test: same scene on Forward+ vs Mobile → screenshot set + frame-time log (llvmpipe for stills, device/emulator for numbers when available).
-4. Fix the "lying baseline" defects that block truthful testing: screenshot path → `user://evidence/` with directory creation; wire the dead HDRI assignment **or** remove the dead code path explicitly; guard every `load()` with existence checks that **log once, loudly**; restore missing companions from TOOLKIT (`island_tree_01.bin` etc.) **or** explicitly disable those spawns — no silent failures; fix audio play-after-`add_child` order; fix countdown parenting; create Terrain3D GUI retest *here* (editor UI + one terrain stamp + export) → keep-or-fallback decision recorded in `DECISIONS.md`.
-5. Adopt test framework: enable **gdUnit4** (chosen over GUT — one only) headless; seed with 5 smoke tests (boot, garage scene loads, race scene builds, save/load round-trip, graphics presets apply).
-6. Plugin shortlist into project (copies, pinned versions): ProtonScatter ✅, PhantomCamera ✅, JoltKit ✅, GEVP ✅ (as *candidate*, not yet wired), Terrain3D ⚠ only if step 4 passes.
-**Acceptance tests (all must pass, logs attached):**
-- Fresh clone → `--import` → headless run of title **and** race scenes: **0 ERROR lines** (warnings itemised), `RACE_READY` reached.
-- Xvfb screenshot of race start saved via fixed path (PNG >0 bytes, correct 1280×720).
-- Debug APK builds from the *real* project preset; `aapt2 dump badging` shows `com.coastal.racer`, arm64; `apksigner verify` **passes** (debug cert).
-- gdUnit4 headless run: 5/5 pass.
-- `DECISIONS.md` entries: renderer choice, terrain engine choice, test framework choice — each with evidence link.
-**Checkpoint:** tag `audit-baseline-v0.3.0` + `phase1-baseline-v0.3.0` (see §4).
+| Tier | Definition | Includes |
+|---|---|---|
+| **A. Vertical slice** (end of Phase 3) | One polished, playable loop on a test track: best hero car(s), proven driving feel, chase camera, touch+keyboard, HUD, debug-signed APK installed on a device/emulator. | Driving model, 1 hero car minimum, title→race→results loop, fixed baseline defects. |
+| **B. Complete open-world game** (end of Phase 8) | The full coastal region, multiple events, traffic + AI opponents, weather & day/night, garage/economy/save completed, audio finished, mobile-optimised, signed release APK + delivery docs. | Everything in §2–§7. |
+| **C. Needs extra resources/decisions** | Valuable but gated: photoreal hero-car roster beyond downloaded bases (needs asset sourcing/polish time), cockpit interiors for every car, release (non-debug) signing keystore custody, extra biomes/city districts, full weather variety (snow/storm). | Each item appears in `APPROVAL_REQUIRED.md` with its gate; none is quietly dropped or quietly promised. |
 
-### PHASE 2 — Vehicle roster: inspect, license, wire the wheels
-**Goal:** 4–6 hero cars you can legally ship, that *look* like cars and whose wheels move.
-**Work:** reassemble & Blender-inspect Fab candidates (`ARCADE_Free_Racing_Car`, `Cars_for_Arcade_Demolition_Racing`, `Mobile_Optimize_Free_Low_Poly_Cars`, `Free_Pack_Car`, Velocity Vault…) + current ZF/pickup; per-car sheet: tris, materials/textures, wheel-node names, cockpit?, scale, **license verdict** (incl. resolving pickup/ZF/music provenance — replace anything unverifiable). Pipeline per adopted car: Blender fix (axis/scale ≈4.4 m, origin at ground centre, name wheels `Wheel_FL…`), PBR polish (ambientCG maps ≤2K, clearcoat-style paint via StandardMaterial3D params), export GLB with LODs. Godot: car scenes with body + spinning/steering wheel rigs, brake-light emissive hookup, per-car `CarProfile` resource (mass, dimensions, collider sized per car — no more uniform 2×1.2×4.4/1.2× scale). 3D garage preview (SubViewport) + per-car stats **wired to profiles** (delete fake numbers).
-**Acceptance:**
-- Inspection sheet per candidate (Blender screenshot + tri/material counts) and a **license line per adopted car** in `docs/ASSET_LEDGER.md`; unverifiable assets quarantined, not shipped.
-- In-game: drive each car 5 s → wheel-spin/steer evidence (screenshot sequence or Movie Maker clip, §3).
-- 0–100 km/h measured per car (headless physics log or device timer): **spread ≥8% between slowest/fastest** (profiles really differ).
-- No car exceeds budget: LOD0 ≤35k tris hero / texture VRAM per car ≤8 MB ASTC (import report attached).
-**Checkpoint:** `phase2-vehicles-v0.4.0`.
+## 2. Hero vehicles (binding standards)
 
-### PHASE 3 — Driving feel: physics A/B, inputs, camera
-**Goal:** handling with numbers, on keyboard **and** touch **and** gamepad.
-**Work:** build one closed test loop (flat + hairpin + hill + gravel strip). A/B: (a) enhanced VehicleBody3D+Jolt (torque curve/gears or RPM model, per-wheel grip, suspension/stiffness, drift via handbrake+tire lateral friction) vs (b) GEVP raycast (`arcade_car`/`drift_car` presets). Unify input: read the existing actions properly (`Input.get_axis…`) + touch HUD + gamepad; steering by speed (less lock at high speed), camera = PhantomCamera chase (lag, FOV kick with nitro, look-ahead into corners). Visual wheel/suspension animation from physics state.
-**Acceptance (test-loop log table, same driver inputs):**
-- 100→0 km/h braking distance, slalom cone time, hairpin exit speed, drift initiation→recovery: recorded for both systems; winner chosen in `DECISIONS.md` with the table.
-- Keyboard-only lap completable; touch-only lap completable; gamepad steer axis verified (or "no pad available" honestly recorded).
-- Camera: no look_at errors in log; FOV kick measurable (`camera.fov` trace during nitro).
-**Checkpoint:** `phase3-driving-v0.5.0`.
+- **Source order:** inspect existing GitHub assets first (`coastal-racer` cars → `GODOT_UNIVERSAL_TOOLKIT` `car_kit`/PHOTOREALISTIC → `FAB_ASSETS_VAULT` candidates), *then* consider new downloads (incl. optionally Tripo-generated bases via the saved `TRIPO_3D_MCP`, subject to its API-key/Blender-addon prerequisites — availability is an approval item).
+- **Hero-car minimums** (acceptance-tested in Phase 2): separate named wheel nodes (FL/FR/RL/RR) that spin/steer in code · PBR materials (≤2K maps, ASTC budget ≤8 MB VRAM/car) · LOD0 ≤35k tris (plus generated LOD1/2) · correct real-world scale/collision per car · brake-light + glass/paint material separation · documented Blender inspection (screenshot sheet + tri/material counts) before adoption.
+- **No crude low-poly hero vehicles without your explicit written approval.** Kenney/Quaternius-tier models are approved *only* for traffic/parked props where they don't represent the player's car.
+- Every missing asset class is documented in `docs/ASSET_LEDGER.md` with proposed alternatives and a decision state (adopt / polish-in-Blender / replace / pending-approval).
 
-### PHASE 4 — Open coastal world (the Horizon part)
-**Goal:** replace the box oval with a real coastal region you can roam.
-**Work:** terrain engine from P1 decision (Terrain3D/HTerrain): 1–2 km² heightmap (coast shelf, beach, hills, mountain ring), flattened road corridors; **ribbon road mesh** along splines (PBR asphalt 2K ASTC + edge lines/curbs + sign/light props), dirt/gravel branches; ProtonScatter clusters (island trees with restored `.bin`s, Poly Haven rocks, poles, bushes — MultiMesh, distance-culled); village cluster (apartments façade + Kenney commercial billboards-tier buildings placed as *buildings*, roofs treated), petrol/signage props from city kits; correctly-wired **2K HDRI sky** + sun/ACES/fog tuned for Mobile renderer; ocean: large plane + vertex-wave shader (real displacement, shore foam faked by beach geometry); LOD/billboard policy per prop class. **Primitives retired deliberately**: cone mountains/sphere trees/box road removed *only after* their replacements are screenshot-verified (your no-placeholder rule, applied in order).
-**Acceptance:**
-- 6 fixed viewpoints (beach→mountains vista, village street, hairpin, forest road, harbour/coast, night-dusk same vista) — screenshot set per §3, all with real assets, zero primitive placeholders visible.
-- Drivable loop ≥3 km without falling through terrain or hitting invisible walls (drive log / minimap trace).
-- Frame stats screenshot (debug HUD: draw calls, tris, VRAM-ish texture memory) at MEDIUM tier recorded; scatter uses MultiMesh (instance count printed).
-**Checkpoint:** `phase4-world-v0.6.0`.
+## 3. Asset licenses & protection (binding)
 
-### PHASE 5 — Race systems & AI (make it a game again, in the big world)
-**Goal:** complete races worth playing, with visible opponents.
-**Work:** fix progress maths (checkpoint index + segment fraction — deletes D1–D3 class bugs); lap timing/best-lap; live positions (1 Hz update + HUD + minimap); AI drivers: visible cars (P2 roster/Kenney traffic tier), wheels + spin, spline-following with speed profiles per corner, simple avoidance/overtake, rubber-band *optional & measured*; parked/moving traffic on open roads; wrong-way + reset-to-track; countdown→race→results flow on the new track(s); events config (circuit coast loop, beach sprint checkpoint run).
-**Acceptance:**
-- 4-car race start→finish headless/device run: positions change over time (log), player finish triggers results, reward/save verified.
-- AI completes a lap with **no teleports** (remove `y<-2` hack; log max deviation from spline <5 m), no invisible cars (screenshot pack).
-- Wrong-way warning fires; reset puts car on road heading correctly.
-**Checkpoint:** `phase5-race-v0.7.0`.
+- **Per-asset ledger before inclusion:** every shipped asset gets source, exact license text/spdx, attribution need, and distributable-APK verdict in `docs/ASSET_LEDGER.md`. No ledger entry → not in the APK.
+- **Quarantined until resolved** (from audit §7): `car_01_pickup.glb` (Sketchfab "Mini Pickup Truck 2" — license unverified), `ZF_Car_07_*` / `ZF_Car_36_*` (provenance undocumented), `assets/audio/music.wav` (provenance undocumented), and **all Fab-vault items** (mixed CC-BY / Fab Standard — per-item verification required; nothing Fab-derived ships on assumption).
+- **Never redistribute Fab assets** without a license that permits it. **Never change any repository's visibility/permissions** (incl. the public `FAB_ASSETS_VAULT`) without your permission. (Its current public state is flagged in `APPROVAL_REQUIRED.md` — decision yours, no action taken.)
+- **Originals are preserved:** source downloads and upstream repos are never deleted/moved/overwritten. Project copies are *derived* (Blender-exported GLBs) with the original retained and referenced in the ledger.
 
-### PHASE 6 — Audio & feel polish
-**Goal:** sound like a car, feel like a car.
-**Work:** engine loops (GEVP `4000.wav` base + Fab Vehicle SFX candidates — license-checked): idle/low/mid/high crossfade by RPM/throttle, per-profile pitch; skid (lateral-slip driven), wind (speed), surface loops (asphalt/gravel/sand by terrain tag), crash thuds (Kenney impacts), nitro whoosh, UI clicks; licensed music loop (replace undocumented `music.wav` or document it); fix audio manager (real WAV/OGG loading via `AudioStream` resources — delete hand-rolled header parser); Android haptics (rumble on crash/offroad, gated by setting); damage visuals: condition → smoke/sparks particles + handling penalty already stubbed, now visible.
-**Acceptance:**
-- `docs/ASSET_LEDGER.md` audio section: every file with source+license; ffmpeg `astats` loudness table (integrated target −16 LUFS ±2, true-peak ≤ −1 dBFS) attached.
-- RPM→pitch trace during a scripted drive (log) proves crossfade follows throttle, not just speed.
-- All sounds start/stop cleanly: zero audio ERRORs in a 60 s mixed-surface drive log.
-**Checkpoint:** `phase6-audio-v0.8.0`.
+## 4. Engine, Blender & plugins
 
-### PHASE 7 — Mobile optimisation & Android release discipline
-**Goal:** smooth on a mid-range phone, installable, reproducible.
-**Work:** Mobile renderer + per-tier settings actually mapped to hardware tiers (ULTRA/HIGH/MEDIUM/LOW measured, auto-detect by `OS` features + first-run FPS probe); texture budgets (ground 2K, props 1K, heroes ≤2K maps, ASTC levels per tier, mipmaps on); mesh LODs + shadow atlas sizing per tier (kill SSAO/MSAA4X on MEDIUM/LOW); ProtonScatter culling distances; particle caps; APK size diet (report top-20 largest APK entries, strip unused locales/assets); **signed debug APK** from clean checkout (documented keystore generation, secrets out of git); cold-start + 10-minute thermal loop test.
-**Acceptance:**
-- On target device (or arm64 emulator, device preferred): **MEDIUM tier ≥30 FPS average at 720p over a 3-minute mixed driving loop** (Performance FPS + frame-time p95 logged; device model recorded — llvmpipe numbers explicitly *not* accepted).
-- Memory: `adb shell dumpsys meminfo` PSS recorded; no OOM in loop; APK ≤150 MB (or budget waiver in DECISIONS with entry-size table).
-- Clean-checkout rebuild: clone tag → documented commands → APK → `apksigner verify` passes → installs (adb install log).
-**Checkpoint:** `phase7-mobile-v0.9.0`.
+- **Godot 4.8-stable** is the pinned baseline. **Mobile Renderer vs Forward+** is decided in Phase 1 by a measured A/B (same scene; screenshots + frame-time/variance on available hardware, labelled by platform per §7) and recorded in `DECISIONS.md` — standing rules prefer Mobile; evidence rules the final pick.
+- **Blender is in the real workflow for every adopted 3D asset:** import → inspect (scale/normals/wheels/materials) → optimise (decimate/LOD plan, texture ≤2K) → export GLB → Godot import. Evidence per asset: Blender screenshot + before/after tri counts in the ledger. (Proven in audit: Blender 4.5.9 round-trip of a hero GLB matched triangle counts exactly; Phase 1 pins the exact Blender version — 5.3.x per standing rules or the proven 4.5.9 LTS.)
+- **Plugins must earn their place:** each adopted plugin gets a row `plugin → actual contribution in-game → evidence (log/screenshot/test) → status`. Compatibility is tested *before* dependency status (editor load + runtime smoke + APK export where native code exists, per audit §5):
+  - ✅ Tested in audit: **ProtonScatter** (scatter/MultiMesh — Phase 4), **PhantomCamera** (chase cam — Phase 3), **JoltKit/native Jolt** (physics — Phase 3), **GEVP** (vehicle-system candidate — Phase 3 A/B).
+  - ⚠️ Partial: **Terrain3D** (loads + Android lib bundles, but editor/export-plugin script errors — Phase 1 GUI retest decides Terrain3D vs HTerrain fallback).
+  - ◐ Present, untested — candidates only with Phase-appropriate tests: LimboAI/Beehave/State Charts (Phase 5 AI), gdUnit4 (Phase 1, chosen test framework), Cyclops/WiggleBone (optional), DebugDraw3D (dev-only, stripped from release).
+  - Explicitly out: GodotSteam, dialogue/quest/inventory/SQLite stacks, character controllers, Dialogic (incompatible folder). Installing ≠ using.
 
-### PHASE 8 — Content complete, QA & release candidate
-**Goal:** a finished, tested slice ready to hand over.
-**Work:** events: coast circuit (laps), beach checkpoint sprint, drift challenge (score by angle/time — Phase 3 drift model); garage economy fully wired (all upgrades affect profiles measurably — tires/armor included, or removed UI honestly); settings screen reachable + persisted (graphics/audio/input), pause menu with resume; save versioning + migration; credits/licenses screen (ASSET_LEDGER rendered); automated suite grown (physics sanity, race-flow, save, garage purchase) green in headless CI; final visual evidence pack (§3) + 30–60 s Movie Maker/device gameplay clip; known-issues list with severities.
-**Acceptance:**
-- gdUnit4 suite: **all tests pass headless** (count reported), zero ERRORs in boot/race/results logs on final APK build tree.
-- Every event completable start→finish (logs), every garage button functional (tap-through checklist signed).
-- Final APK + evidence pack + tag `phase8-rc-v1.0.0`; recovery drill (§4) executed once from the tag on a clean folder.
-**Checkpoint:** `phase8-rc-v1.0.0` (+ `git bundle` backup).
+## 5. World, weather & game systems
 
----
+**Open world:** heightmap coastal terrain (beach→hills→mountain ring, ~1–2 km², road corridors flattened), ribbon-mesh road network with PBR asphalt/markings/props (no box-segment roads in final content), ProtonScatter vegetation/rocks/poles (MultiMesh + culling), village/building clusters, drivable off-road, LOD/streaming discipline. Primitive placeholders (cone mountains, sphere trees, box ground) are retired **only after** screenshot-verified replacements — never before.
 
-## 3. Visual testing workflow (screenshots & recordings — implemented Phase 1, used every phase)
+**Weather & day/night (restored to scope — Rev 2):**
 
-**Principle:** if it isn't captured, it didn't happen (standing rule 17). Two capture paths, both honest about their limits:
+| System | Implementation phase | Technical approach | Perf budget (MEDIUM tier, real device) | Acceptance |
+|---|---|---|---|---|
+| Dynamic day/night cycle + sun/sky | **Phase 4** (core), polished Phase 6 | Time-of-day drives sun angle/colour, sky (2K HDRI panorama blended by elevation or ProceduralSky gradient), fog colour/density, ambient; Environment tonemap ACES kept; night = dim sun + headlights (spotlights limited to player) | ≤ +1 ms GPU frame vs fixed-noon baseline (measured §7 protocol) | Screenshots at 06:00/12:00/18:00/22:00 from one fixed vista; sun-shadow direction matches clock log |
+| Weather transitions (clear↔cloudy) | **Phase 4** (cloud/fog states), events in Phase 6 | Weather state machine (clear → overcast → rain), fog density + sky desaturation transitions over 10–20 s, cloud layer via sky/fog settings (no volumetric clouds on mobile) | Fog/sky changes ≤ +0.5 ms | Transition clip/log: state timestamps + 3 screenshots (clear/overcast/rain) |
+| Rain + wet roads | **Phase 6** | GPU particle rain around camera (pooled, quality-scaled), road material wetness: roughness ↓ + albedo darkened + env reflection ↑ via a wetness uniform blended by weather state; puddle mask on asphalt texture; tire spray particles | Rain tier ≤ +2 ms GPU on MEDIUM; auto-off on LOW | Dry-vs-wet same-corner screenshots (reflection/roughness visibly different) + skid/audio change log; LOW tier disables rain cleanly |
+| Lighting/shadow discipline | Phases 4 & 7 | Single directional shadow (atlas scaled per tier), no SSAO on MEDIUM/LOW, headlight shadows off | Per Phase 7 tier budgets | Tier table with shadow/MSAA settings recorded and screenshot-verified |
 
-1. **In-engine stills (Godot):** fixed screenshot helper — writes `user://evidence/` (directory auto-created), PNG named `p{phase}_{scene}_{viewpoint}_{gitSHA8}.png`; refuses silently-null textures (headless dummy) with a loud log. Standard shot list per phase: title, garage (each car ¾-front), race start, chase cam, reverse cam, cockpit (if fitted), drift moment, crash moment, vista points (P4+). Fixed debug viewpoints via an `evidence` scene that teleports camera/car to preset transforms (deterministic comparisons across phases).
-2. **Sandbox stills:** Xvfb + llvmpipe (✅ proven renders Forward+/Mobile frames) — good for *composition/asset-load verification*, labelled `llvmpipe` in filenames; **never** used for FPS claims.
-3. **Gameplay video:** (a) Godot **Movie Maker** mode (`--write-movie`) on the workstation for deterministic clips; (b) `adb exec-out screencap -p` / `screenrecord` on device for truth; (c) ffmpeg (free static build, Phase 1) for contact sheets/trimming. Clips named like stills + `.mp4`.
-4. **Comparison discipline:** each phase's evidence folder gets a one-page `VISUAL_NOTES.md` (what changed vs previous tag, viewpoint-by-viewpoint). Prior-phase PNGs are never overwritten — new tag, new folder.
-5. **Performance overlay:** debug HUD toggle (FPS, frame ms, draw calls, tris, physics ticks) forced ON in every performance screenshot — a pretty still without stats proves nothing about optimisation.
+**Systems preserved (all phases):** traffic + **visible** AI opponents (meshes+wheels, no teleports) · vehicle physics/handling (Phase 3 A/B winner) · racing events & progression (circuit, sprint, drift) · professional HUD/menus (anchored layouts, all screens reachable, pause with resume) · audio & environmental effects (engine/skid/wind/surfaces/rain) · save system with versioning + player progression (garage/economy where every upgrade measurably works or is removed from UI).
 
-*Reality note from the audit:* the current screenshot code (absolute `/home/user/shots`, no mkdir, headless-null) is replaced in Phase 1 step 4; until then, no phase may cite screenshots.
+## 6. The eight phases
 
----
+### PHASE 1 — Baseline, toolchain, licences & repo hygiene
+**Deliverables:** pinned toolchain recipe (`docs/TOOLCHAIN.md`: Godot 4.8-stable · Temurin JDK 17 · SDK `platform-36`+`build-tools;36.1.0` · templates 4.8 · Blender pinned version · ffmpeg); branch `phase1/baseline` from current `main`; `.gitignore` for caches/builds (untracking committed `.godot/` via `git rm --cached` **only with your approval** — files stay on disk); rewritten complete `export_presets.cfg` (arm64, ETC2/ASTC, signing config without secrets in git); renderer A/B (Mobile vs Forward+); baseline defect fixes that block truthful testing (screenshot path→`user://evidence/`+mkdir, missing-file guards that log loudly, restore-or-disable broken `.bin` companions, audio ordering, countdown parenting); gdUnit4 wired with 5 smoke tests; Terrain3D GUI retest → terrain-engine decision; shortlist plugins copied **unenabled until their integration phase** (ProtonScatter/PhantomCamera/JoltKit/GEVP; Terrain3D only if retest passes); `docs/ASSET_LEDGER.md` v1 with quarantine list (§3); `DECISIONS.md` (renderer, terrain engine, test framework, Blender version).
+**Tests & acceptance:** clean clone → import → headless title+race runs with **0 ERRORs**; Xvfb screenshot saved via fixed path; debug-signed APK from the real preset builds, `aapt2` badging OK, `apksigner verify` PASS; gdUnit4 5/5 headless; renderer A/B table + decision recorded; Terrain3D keep/fallback decision recorded with evidence.
+**Evidence:** logs, screenshot set, APK badging+signature output, A/B table. **Known issues:** list updated in phase report (template: `docs/PHASE_REPORT_TEMPLATE.md`). **Checkpoint:** branch merged only on approval → tag `phase1-baseline-v0.3.0` + bundle + Drive mirror (§8).
 
-## 4. GitHub checkpoint & recovery strategy (used after every phase)
+### PHASE 2 — Hero vehicle roster (inspect → license → wire wheels)
+**Deliverables:** Blender inspection sheets for current 5 cars + reassembled Fab candidates + toolkit kits; license verdict per car (quarantine unresolved ones — §3); adopted roster (target 4–6) processed through the Blender workflow with PBR polish (≤2K), LODs, correct scale/colliders, named spinning/steering wheels, brake-light hooks; `CarProfile` resources actually driving physics/UI stats; 3D garage preview. Missing-asset proposals documented (§2).
+**Tests & acceptance:** per-car sheet (tris/materials/wheels/cockpit) + ledger license line; in-game wheel spin/steer evidence (screenshot sequence/clip); measured 0–100 km/h per car with ≥8% spread slowest→fastest; budgets honoured (LOD0 ≤35k tris, ≤8 MB ASTC/car); car_oga_sports either adopted properly or removed from *project content* (original download preserved in vaults).
+**Evidence:** Blender sheets, garage screenshots, timing logs. **Checkpoint:** `phase2-vehicles-v0.4.0`.
 
-**Branching:** `main` = last checkpointed phase only. Work on `phaseN/<slug>` branches; merge to `main` **only after acceptance tests pass**. Audit baseline branch: `audit/baseline`.
+### PHASE 3 — Driving feel: physics A/B, inputs, camera *(= Tier A vertical slice)*
+**Deliverables:** closed test loop (flat/hairpin/hill/gravel); A/B — enhanced VehicleBody3D+Jolt (torque curve, per-wheel grip, suspension, drift model) vs GEVP raycast (arcade/drift/simcade presets); unified Input (keyboard actions, touch HUD, gamepad); speed-sensitive steering; PhantomCamera chase (lag, FOV kick, look-ahead); visual wheel/suspension animation.
+**Tests & acceptance:** same-input table for both systems — braking 100→0 distance, slalom time, hairpin exit speed, drift start/recovery; winner + numbers in `DECISIONS.md`; keyboard-only and touch-only laps completed (gamepad if hardware available, else honestly recorded); camera log error-free; FOV-kick trace. **Tier A exit:** one hero car, one loop, installed APK playable end-to-end (label platform of every result, §7).
+**Evidence:** timing tables, input traces, clip. **Checkpoint:** `phase3-driving-v0.5.0`.
 
-**Per-phase checkpoint ritual (no exceptions):**
-1. Tests green (headless logs + evidence pack committed under `docs/evidence/phaseN/` — PNGs small; videos kept out of git, referenced by bundle/Drive link).
-2. `docs/ASSET_LEDGER.md` updated (every new asset: source URL/repo path, license, SHA256, tri/texture budget).
-3. Commit message format: `phaseN: <summary> | tests: <log links> | evidence: <shot ids>`.
-4. Tag: `phaseN-<slug>-vX.Y.Z` (semver: minor per phase) **and** push branch+tag (`git push origin main phaseN/... --tags`).
-5. Full backup: `git bundle create backups/coastal_phaseN_vX.Y.Z.bundle --all` + copy to Google Drive (standing rule 13) + SHA256 manifest (`sha256sum` of bundle + APK). APKs named `coastal_racer_pN_vX.Y.Z.apk` stored **outside** the repo (`_builds/` gitignored) and mirrored with the bundle — never committed (size).
-6. `CHANGELOG.md` entry: added/fixed/known-issues vs previous tag.
+### PHASE 4 — Open coastal world + day/night core
+**Deliverables:** terrain (engine per Phase-1 decision; heightmap coast/beach/hills/mountains, road corridors); ribbon roads (PBR asphalt 2K ASTC, markings, signs/lights); ProtonScatter nature/rocks/poles (MultiMesh, cull distances); village/buildings with roof/side treatment; **day/night cycle + sun/sky + clear/overcast weather states (§5)**; ocean vertex-wave shader (real displacement, not bobbing); placeholder retirement **after** screenshot proof; LOD policy per prop class.
+**Tests & acceptance:** 6 fixed viewpoints incl. same-vista 4×time-of-day set; ≥3 km drivable loop, no fall-through/invisible walls (drive trace); draw-call/tri/particle stats screenshot at MEDIUM; day/night perf delta ≤ budget (§5); weather-state transition log.
+**Evidence:** viewpoint pack, stats HUD shots, transition log. **Checkpoint:** `phase4-world-v0.6.0`.
 
-**Recovery (tested once in Phase 8):** fresh folder → `git clone` (or `git bundle verify/open` if offline) → checkout tag → run `docs/TOOLCHAIN.md` recipe (pinned Godot/JDK/SDK/templates/Blender) → `--import` → `--export-release` → verify APK signature. Target: first playable build ≤30 min on the workstation. **Rollback** = checkout previous tag; asset folders are additive (nothing deleted), so rollback never loses downloaded content.
+### PHASE 5 — Race systems, traffic & visible AI
+**Deliverables:** correct progress maths (checkpoint + segment fraction), lap/best-lap timing, live positions (HUD+minimap), countdown→race→results on world tracks; AI drivers (visible roster cars, wheels spinning, spline following with per-corner speeds, avoidance/overtake; rubber-band only if measured & documented); road traffic; wrong-way + reset; events config (coast circuit laps, beach sprint).
+**Tests & acceptance:** 4-car race start→finish (positions change over time in log); AI lap with **zero teleports**, max spline deviation <5 m; wrong-way fires; reset heading correct; results→reward→save verified.
+**Evidence:** race logs, minimap screenshots, clip. **Checkpoint:** `phase5-race-v0.7.0`.
 
-**Repo-size hygiene:** `.godot/` gitignored from Phase 1 (untrack-with-files-kept requires your approval); hero GLBs/textures committed normally while each <100 MB; evaluate **Git LFS** before any single asset >50 MB enters the game repo (the 20 GiB Fab vault stays a *separate* archive repo — and per audit §7, its public/private status is your decision).
+### PHASE 6 — Weather completion, audio & feel polish
+**Deliverables:** **rain system + wet-road materials + spray (§5 budgets)**, weather event scheduling; real engine loops (idle/low/mid/high xfade by RPM — GEVP sample + license-checked Fab SFX candidates), skid/wind/surface (asphalt/gravel/sand/rain) audio, crashes, nitro, UI; licensed music replacing/documenting `music.wav`; audio manager rebuilt on proper `AudioStream` loading (hand-rolled WAV parser removed); Android haptics; damage visuals (smoke/sparks + handling effects); day/night polish (dawn/dusk grading).
+**Tests & acceptance:** asset-ledger audio section complete; ffmpeg `astats` loudness table (−16 LUFS ±2, peaks ≤−1 dBFS); RPM→pitch trace follows throttle; dry/wet corner comparison + rain perf within §5 budget; 60 s mixed-surface+weather drive with zero audio errors.
+**Evidence:** audio analysis, wet/dry screenshots, logs/clip. **Checkpoint:** `phase6-audio-v0.8.0`.
 
-**Credentials note:** this sandbox session has no GitHub credentials/`gh`. Checkpoints above are executed either (a) by you from your workstation with the exact commands in `docs/TOOLCHAIN.md`, or (b) here if you grant access. Reports and evidence are generated to be commit-ready either way.
+### PHASE 7 — Mobile optimisation & Android delivery *(real phone first)*
+**Deliverables:** renderer/tier settings mapped to real hardware tiers with auto-detect (first-run FPS probe); texture budgets (ground 2K, props 1K, heroes ≤2K, ASTC per tier, mipmaps); LOD/shadow/MSAA policy per tier; scatter/particle caps; APK size diet (top-20 entries report); **export config pinned** (SDK 36 / build-tools 36.1.0 / JDK 17 / templates 4.8 — from audit-proven values); **signing done correctly**: debug keystore for dev builds; release signing only with a user-provided keystore kept *outside* git (passwords never committed); install verification (`adb install` log).
+**Real-device protocol (priority — simulator/headless only as supplements, always labelled):** for the target phone record **device model, chipset/GPU, screen resolution, Android version**, then per tier: **average FPS, frame-time p95, memory (PSS via `dumpsys meminfo`), temperature + throttling behaviour over a 10-min loop, stability/crash results**. Every published number carries its platform label: `[real device: model]` / `[emulator: image]` / `[headless/Xvfb: llvmpipe]`.
+**Tests & acceptance:** MEDIUM tier **≥30 FPS avg @720p over a 3-min mixed loop on the real target phone**, p95 frame ≤33 ms target recorded (waivers explicit); no OOM/crash in loop; APK ≤150 MB (or documented waiver); clean-checkout rebuild → signed APK → `apksigner verify` PASS → installs → launches (log).
+**Evidence:** device report (§7 table filled), perf overlay screenshots, install/launch logs. **Checkpoint:** `phase7-mobile-v0.9.0`.
 
----
+### PHASE 8 — Content complete, QA & release candidate *(= Tier B)*
+**Deliverables:** all events finished (circuit/sprint/drift with scoring); garage economy fully wired (every upgrade measurably effective or UI removed); settings reachable+persisted, pause with resume, save versioning/migration; credits/licences screen generated from the ledger; automated suite grown (physics sanity, race flow, save, garage) green headless; final evidence pack + 30–60 s gameplay recording **on the real phone**; delivery documentation (`docs/DELIVERY.md`: build recipe, signing custody, known issues, device results).
+**Tests & acceptance:** gdUnit4 all-pass headless (count reported); zero ERRORs in boot/race/results on the release build tree; every event completable; every garage/settings control tap-through verified; final APK = **signed + install-verified + device-tested** (an unsigned or untested APK is never called a release); recovery drill from tag (§8) executed once.
+**Evidence:** test report, device gameplay clip, delivery doc. **Checkpoint:** `phase8-rc-v1.0.0` + bundle + Drive mirror.
 
-## 5. Explicitly NOT in this roadmap (scope guards)
+## 7. Testing & evidence standards (all phases)
 
-Steam/multiplayer/ads/IAP/analytics (standing rules: debug keystore only, none of these) · character on-foot gameplay · weather/day-night cycle (Phase 4 sky is fixed-time-of-day unless you approve scope) · damage deformation modelling (particles+handling only) · any asset whose license can't be verified · low-poly hero-car style without your explicit approval.
+- Every result is labelled with its platform: `[real device: <model, resolution>]`, `[emulator: <image>]`, `[desktop GPU: <model>]`, `[headless/Xvfb llvmpipe]` — llvmpipe/headless numbers are **never** presented as performance proof.
+- Per-phase report (mandatory, `docs/PHASE_REPORT_TEMPLATE.md`): deliverables · tests run · **measured results** · evidence links (screenshots/logs/recordings with git SHA in filenames) · known issues · remaining work · checkpoint tag/SHA.
+- Visual workflow: in-engine stills via `user://evidence/` (fixed Phase 1), fixed viewpoint presets for cross-phase comparison, debug perf overlay in performance shots, Movie Maker mode for deterministic clips on workstation, `adb screencap/screenrecord` + ffmpeg contact sheets on device. No evidence file is ever overwritten — new tag, new folder.
+- **Phase 7 device record (exact fields):** device model · chipset/GPU · screen resolution · Android version · tier · avg FPS · frame-time p95 · PSS memory · temperature delta + throttling notes · crashes/ANRs · loop route/duration.
+
+## 8. GitHub workflow, checkpoints & backups (binding)
+
+- **Branches:** `main` = last approved checkpoint. Work on `phaseN/<slug>` (docs: `roadmap/revision-*`, `audit/*`). **No merges to `main` without your approval.** Push ≠ merge.
+- **Per-phase checkpoint ritual:** tests green → evidence committed (`docs/evidence/phaseN/`, small PNGs/logs only) → `ASSET_LEDGER.md` updated → commit format `phaseN: <summary> | tests: <links> | evidence: <ids>` → tag `phaseN-<slug>-vX.Y.Z` → push branch+tag → `git bundle` backup + SHA256 manifest → Google Drive mirror (standing rules) → `CHANGELOG.md` entry. APKs are **never** committed; they are named `coastal_racer_pN_vX.Y.Z.apk`, stored in gitignored `_builds/`, and mirrored with the bundle.
+- **Recovery:** fresh folder → clone/bundle → checkout tag → `docs/TOOLCHAIN.md` recipe → import → export → verify signature. Target ≤30 min to first playable build on the workstation. Rollback = previous tag; content is additive, so rollback never loses downloads.
+- **Cleanup rules:** originals/source files/assets are **never** deleted. Cleanup may remove only verified temporary/generated files (caches, comp/texture intermediates, scratch clones) **after** a verified remote backup exists. `.godot/` untracking (Phase 1) keeps files on disk and needs approval. Repo visibility/permissions are never changed by the agent.
+- **Repo hygiene:** hero assets committed normally while <100 MB; evaluate Git LFS before any single file >50 MB enters the game repo. Secrets (signing passwords, API keys incl. Tripo) never enter git.
+
+## 9. Android delivery checklist (final gate — all must be true to call it a release)
+
+- [ ] Export preset complete & pinned (arm64-v8a, ETC2/ASTC on, SDK 36 / build-tools 36.1.0, JDK 17, templates 4.8)
+- [ ] Correct signing configured (`apksigner verify` PASS; keystore custody documented, secrets outside git)
+- [ ] APK installs and launches on a real phone (`adb install` log attached)
+- [ ] Real-device gameplay + performance/stability results recorded per §7 (model/resolution/FPS/p95/memory/thermal/crashes)
+- [ ] Delivery documentation complete (`docs/DELIVERY.md`)
+- [ ] An **unsigned or untested APK is a development artifact only** — never described as a finished release.
+
+## 10. Scope guards (explicit exclusions unless you approve otherwise)
+
+Steam/multiplayer/ads/IAP/analytics · on-foot character gameplay · snow/storm weather (rain is in; snow is Tier C) · full damage deformation modelling (particles+handling only) · any asset failing the §3 licence gate · low-poly hero cars · changing repository visibility.
 
 ---
 
-**Approval gate:** reply go/no-go (and any reprioritisation — e.g. licence decisions in audit §7, Terrain3D-vs-HTerrain fallback comfort, target device for Phase 7) and Phase 1 begins exactly as written above.
+**Approval gate:** this revision (branch `roadmap/revision-2026-12-18`) awaits your review together with `ROADMAP_CHANGELOG.md` and `APPROVAL_REQUIRED.md`. **No development starts until you explicitly approve Phase 1.**
