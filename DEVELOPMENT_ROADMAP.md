@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| **Revision** | Rev 2 — 2026-12-18 (branch `roadmap/revision-2026-12-18`, base `main` @ `4eb097c`). Supersedes Rev 1. Changes: see `ROADMAP_CHANGELOG.md`. |
+| **Revision** | Rev 2.1 — 2026-12-18 (branch `roadmap/revision-2026-12-18`, base `main` @ `4eb097c`). Supersedes Rev 1; Rev 2.1 adds the mandatory `GITHUB_SAVE_POLICY.md` (v1.0) across all phases. Changes: see `ROADMAP_CHANGELOG.md`. |
 | **Baseline** | Godot **4.8-stable**, project `lya171280-cmd/coastal-racer`, audit merged to `main` (PR #1, commit `4eb097c`). Audit evidence: `AUDIT_REPORT.md` + `audit_evidence/`. GitHub write access verified (`push: true`) — see `GITHUB_ACCESS_VERIFICATION.md`. |
 | **Status** | ⛔ **DOCUMENTATION ONLY — awaiting explicit approval. Phase 1 has NOT started.** |
 
-**Execution rules (binding for every phase):** independently testable · measurable acceptance criteria · evidence (screenshots/logs/recordings) · known-issues updated · **verified GitHub checkpoint before the next phase** · no claim without a test · never silently downgrade quality/scope · never delete original assets (cleanup = verified temp/generated files only, after a verified remote backup).
+**Execution rules (binding for every phase):** independently testable · measurable acceptance criteria · evidence (screenshots/logs/recordings) · known-issues updated · **verified GitHub checkpoint before the next phase** · no claim without a test · never silently downgrade quality/scope · never delete original assets (cleanup = verified temp/generated files only, after a verified remote backup) · **`GITHUB_SAVE_POLICY.md` (v1.0) is mandatory in all eight phases — no task or phase is complete until its work is committed, pushed, and remotely verified (§8.1).**
 
 > **Renumbering note:** phases below restart at Phase 1 = baseline (the old in-repo "Phase 5/6" history does not map 1:1). Old claims are re-verified, never inherited.
 
@@ -112,7 +112,15 @@
 ## 8. GitHub workflow, checkpoints & backups (binding)
 
 - **Branches:** `main` = last approved checkpoint. Work on `phaseN/<slug>` (docs: `roadmap/revision-*`, `audit/*`). **No merges to `main` without your approval.** Push ≠ merge.
-- **Per-phase checkpoint ritual:** tests green → evidence committed (`docs/evidence/phaseN/`, small PNGs/logs only) → `ASSET_LEDGER.md` updated → commit format `phaseN: <summary> | tests: <links> | evidence: <ids>` → tag `phaseN-<slug>-vX.Y.Z` → push branch+tag → `git bundle` backup + SHA256 manifest → Google Drive mirror (standing rules) → `CHANGELOG.md` entry. APKs are **never** committed; they are named `coastal_racer_pN_vX.Y.Z.apk`, stored in gitignored `_builds/`, and mirrored with the bundle.
+- **Per-phase checkpoint ritual:** tests green → evidence committed (`docs/evidence/phaseN/`, small PNGs/logs only) → `ASSET_LEDGER.md` updated → commit format `phaseN: <summary> | tests: <links> | evidence: <ids>` → tag `phaseN-<slug>-vX.Y.Z` → push branch+tag **and verify remote SHA (policy §7–§8 — never claim saved before verification; stop on any push failure, policy §9)** → `git bundle` backup + SHA256 manifest → Google Drive mirror (standing rules) → `CHANGELOG.md` entry. APKs are **never** committed; they are named `coastal_racer_pN_vX.Y.Z.apk`, stored in gitignored `_builds/`, and mirrored with the bundle.
+### 8.1 Mandatory GitHub preservation policy — `GITHUB_SAVE_POLICY.md` (all 8 phases, no exceptions)
+The full policy (15 rules + compliance checklist) is **`GITHUB_SAVE_POLICY.md`** and is incorporated into this roadmap by reference. Its non-negotiables, applied in *every* phase:
+- **Before any task:** fetch and record the latest stable remote commit; branch from verified state (policy §1).
+- **During:** commit every completed meaningful change early, as separate descriptive commits (policy §2/§4); push frequently — including small features/fixes (§3); checkpoint-commit before any stop or task switch (§5).
+- **Phase end:** push *all* changes + tests + reports + documentation + evidence; verify against the actual remote branch/SHA; **never claim "saved" before remote verification succeeds** (§6–§8). On push failure: **stop, fix, re-verify** — unresolved failures are reported verbatim, never papered over (§9).
+- **Milestones:** semver tags (§10) + independent backups (verified bundle + Drive mirror + SHA256 manifest, §11) — GitHub is never the only backup (§14).
+- **Preservation:** originals never deleted without your explicit approval (§12); every ignored/excluded file documented with reason + regeneration (§13 — e.g. `.godot/`, `_builds/` APKs, secrets/keystores); complete commit history preserved, no force-push/history rewrites without approval (§15).
+- Each phase report must include the policy's compliance checklist with the verified remote SHA.
 - **Recovery:** fresh folder → clone/bundle → checkout tag → `docs/TOOLCHAIN.md` recipe → import → export → verify signature. Target ≤30 min to first playable build on the workstation. Rollback = previous tag; content is additive, so rollback never loses downloads.
 - **Cleanup rules:** originals/source files/assets are **never** deleted. Cleanup may remove only verified temporary/generated files (caches, comp/texture intermediates, scratch clones) **after** a verified remote backup exists. `.godot/` untracking (Phase 1) keeps files on disk and needs approval. Repo visibility/permissions are never changed by the agent.
 - **Repo hygiene:** hero assets committed normally while <100 MB; evaluate Git LFS before any single file >50 MB enters the game repo. Secrets (signing passwords, API keys incl. Tripo) never enter git.

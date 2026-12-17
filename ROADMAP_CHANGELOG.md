@@ -3,6 +3,12 @@
 Base: Rev 1 (audit branch `95b3f68`, merged to `main` as PR #1 → `4eb097c`).
 This revision changes **documentation only** — no game files, scenes, or assets were touched, and nothing was merged into `main`.
 
+## Rev 2.1 — 2026-12-18 (GitHub preservation policy — documentation only)
+
+1. **New file `GITHUB_SAVE_POLICY.md` (v1.0, mandatory):** the complete 15-rule GitHub preservation policy (verify remote before starting · commit early · push frequently · separate descriptive commits · checkpoints before stopping · phase-end push of everything · verify every push against remote SHA · never claim "saved" before verification · stop on push failure · milestone tags · independent backups · never delete originals without approval · documented exclusions · GitHub never the only backup · preserve full history), each expanded with procedure, plus a per-phase compliance checklist and a documented exclusions table (`.godot/`, `_builds/`+APKs, large evidence media, venvs/tool installs, secrets/keystores — each with why-safe + how-regenerated).
+2. **`DEVELOPMENT_ROADMAP.md` updated:** revision bumped to Rev 2.1; execution-rules header now cites the policy as binding in all eight phases; §8 gains subsection 8.1 making the policy mandatory phase-by-phase (per-task / per-phase / per-milestone duties) with the rule-zero wording ("not saved until verified on the remote").
+3. **No other roadmap content changed:** scope tiers, eight phases, weather/day-night placement, budgets, licence gates, and Android delivery checklist are untouched by Rev 2.1. No game files modified; `main` not merged to.
+
 ## Corrections & additions in Rev 2
 
 1. **Baseline updated.** Rev 1 was written against `35dcca1`; the audit branch has since been merged (PR #1) and GitHub write access verified (`push: true`, `main` @ `4eb097c`). Rev 2 branches all phases from the *current* `main` and references `GITHUB_ACCESS_VERIFICATION.md`. The verification report (requested separately in MD format) is included on this branch.
