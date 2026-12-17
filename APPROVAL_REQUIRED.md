@@ -1,12 +1,12 @@
 # 🛑 APPROVAL REQUIRED — Unresolved decisions (2026-12-18)
 
-Nothing below blocks the *documentation* revision (branch `roadmap/revision-2026-12-18`). Each item blocks or shapes a specific phase. **No development starts until you approve Phase 1**; items marked ◆ are needed *at* Phase 1, the rest by their phase. My recommendation is given for each — your word overrides it.
+**Status update (2026-12-18): Rev 2.1 is already merged into `main`** — normal merge commit `96885d4b2fa7e9753eefa5cd84390812719c2d83` (branch `roadmap/revision-2026-12-18` → `main`; parents `4eb097c…` + `46bb83c…`). Decisions A–L below are preserved: item A is completed by that merge, and item G records the user's decision that `FAB_ASSETS_VAULT` remains public (no visibility change made). Each remaining item blocks or shapes a specific phase. **No development starts until you approve Phase 1**; items marked ◆ are needed *at* Phase 1, the rest by their phase. My recommendation is given for each — your word overrides it.
 
 ---
 
-## ◆ A. Approve this roadmap revision itself
-- **Decision:** accept Rev 2 (incl. restored weather/day-night scope) and later merge `roadmap/revision-2026-12-18` → `main`? Or request changes first?
-- **Recommendation:** approve with any edits noted; merge only after your review. *(Needed: now, before Phase 1.)*
+## ◆ A. Approve this roadmap revision itself — ✅ COMPLETED (merged 2026-12-18)
+- **Status:** approved and merged. The user instructed the merge of branch `roadmap/revision-2026-12-18` into `main`; it was completed as normal merge commit `96885d4b2fa7e9753eefa5cd84390812719c2d83`. Rev 2.1 (incl. restored weather/day-night scope) is therefore already on `main`. This item is closed and no longer pending.
+- **Note:** closing item A does **not** start Phase 1. Phase 1 still requires its own explicit approval (items B–D are needed at Phase 1).
 
 ## ◆ B. Renderer: Mobile vs Forward+
 - **Context:** standing rules say Mobile; current project uses Forward+. Rev 2 gates this on a Phase-1 measured A/B (labelled platforms).
@@ -61,4 +61,4 @@ Nothing below blocks the *documentation* revision (branch `roadmap/revision-2026
 
 ---
 
-**To proceed:** reply with approvals/edits per item (e.g. "A approved, B approve A/B process, H = <phone model>, rest as recommended") and the words **"start Phase 1"** when ready. Until then: documentation branch only, `main` untouched, no development.
+**To proceed:** reply with approvals/edits for the remaining items B–L (e.g. "B approve A/B process, H = <phone model>, rest as recommended") and the words **"start Phase 1"** when ready. Until then: Rev 2.1 is already on `main` (merge commit `96885d4b2fa7e9753eefa5cd84390812719c2d83`), item G stands as decided (`FAB_ASSETS_VAULT` remains public), and there is no development — **Phase 1 remains NOT STARTED**.

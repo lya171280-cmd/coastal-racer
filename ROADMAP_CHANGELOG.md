@@ -1,13 +1,20 @@
 # 📝 ROADMAP CHANGELOG — Rev 2 (2026-12-18)
 
 Base: Rev 1 (audit branch `95b3f68`, merged to `main` as PR #1 → `4eb097c`).
-This revision changes **documentation only** — no game files, scenes, or assets were touched, and nothing was merged into `main`.
+This revision changed **documentation only** — no game files, scenes, or assets were touched.
+
+## Post-merge correction — 2026-12-18 (Rev 2.1 already merged into `main`)
+
+- **Rev 2.1 is already on `main`.** It was merged from branch `roadmap/revision-2026-12-18` by a normal merge commit: **`96885d4b2fa7e9753eefa5cd84390812719c2d83`** (parents `4eb097c…` = previous `main`, `46bb83c…` = roadmap branch head). The merged diff was five Markdown files only; no game source, scenes, or original assets were changed, moved, or deleted.
+- **Superseded statements:** pre-merge wording in this changelog that described `main` as not yet merged described the branch state *before* that merge and is corrected by this section. There is no pending merge — `main` contains Rev 2.1 at the merge commit above, plus documentation corrections pushed directly to `main` under explicit user instruction.
+- **Decisions A–L preserved:** `APPROVAL_REQUIRED.md` items A–L are kept intact. Item A is now completed (approved & merged). Item G records the user's decision that **`FAB_ASSETS_VAULT` remains public** — no visibility or permission change has been made by the agent.
+- **Phase 1 remains NOT STARTED.** This correction is documentation only and does not authorise any development phase.
 
 ## Rev 2.1 — 2026-12-18 (GitHub preservation policy — documentation only)
 
 1. **New file `GITHUB_SAVE_POLICY.md` (v1.0, mandatory):** the complete 15-rule GitHub preservation policy (verify remote before starting · commit early · push frequently · separate descriptive commits · checkpoints before stopping · phase-end push of everything · verify every push against remote SHA · never claim "saved" before verification · stop on push failure · milestone tags · independent backups · never delete originals without approval · documented exclusions · GitHub never the only backup · preserve full history), each expanded with procedure, plus a per-phase compliance checklist and a documented exclusions table (`.godot/`, `_builds/`+APKs, large evidence media, venvs/tool installs, secrets/keystores — each with why-safe + how-regenerated).
 2. **`DEVELOPMENT_ROADMAP.md` updated:** revision bumped to Rev 2.1; execution-rules header now cites the policy as binding in all eight phases; §8 gains subsection 8.1 making the policy mandatory phase-by-phase (per-task / per-phase / per-milestone duties) with the rule-zero wording ("not saved until verified on the remote").
-3. **No other roadmap content changed:** scope tiers, eight phases, weather/day-night placement, budgets, licence gates, and Android delivery checklist are untouched by Rev 2.1. No game files modified; `main` not merged to.
+3. **No other roadmap content changed:** scope tiers, eight phases, weather/day-night placement, budgets, licence gates, and Android delivery checklist are untouched by Rev 2.1. No game files modified. (At Rev 2.1 branch time `main` had not yet been merged to; that merge was completed on 2026-12-18 — see "Post-merge correction" above.)
 
 ## Corrections & additions in Rev 2
 
@@ -15,7 +22,7 @@ This revision changes **documentation only** — no game files, scenes, or asset
 2. **Weather & day/night restored to scope** (Rev 1 §10 explicitly excluded them — that exclusion is **reversed**). New §5 weather table assigns: day/night cycle + sun/sky + clear/overcast transitions → **Phase 4 core, Phase 6 polish**; rain + wet-road materials/spray → **Phase 6**, each with technical approach, per-tier performance budgets (≤+1 ms day/night, ≤+0.5 ms transitions, ≤+2 ms rain on MEDIUM), and measurable acceptance (4×time-of-day screenshots, dry-vs-wet comparison, transition logs). Snow/storm explicitly Tier C.
 3. **Scope tiers made explicit (§1):** vertical slice (end Phase 3) vs complete open-world game (end Phase 8) vs features needing extra resources/decisions (Tier C list). Rev 1 mentioned these only implicitly; nothing may be silently downgraded between tiers.
 4. **Hero-vehicle standards hardened (§2, Phase 2 rewritten):** inspect existing GitHub assets before searching elsewhere; minimum geometry/PBR/texture/LOD budgets; wheels must spin/steer; **no crude low-poly hero cars without explicit approval**; missing-asset documentation duty. (Rev 1 Phase 2 already required inspection sheets; Rev 2 adds tri/VRAM budgets and the approval gate.)
-5. **Licence gate formalised (§3):** per-asset ledger *before* inclusion in a distributable APK; explicit **quarantine list** carried from the audit (Sketchfab pickup, ZF cars, `music.wav`, all Fab items pending per-item checks); "never redistribute Fab assets without confirming permission"; "never change repository visibility without permission" (the public Fab vault is flagged for *your* decision in `APPROVAL_REQUIRED.md` — no change made).
+5. **Licence gate formalised (§3):** per-asset ledger *before* inclusion in a distributable APK; explicit **quarantine list** carried from the audit (Sketchfab pickup, ZF cars, `music.wav`, all Fab items pending per-item checks); "never redistribute Fab assets without confirming permission"; "never change repository visibility without permission" (`FAB_ASSETS_VAULT` remains public per the user's decision recorded 2026-12-18 in `APPROVAL_REQUIRED.md` item G; no visibility change has been made).
 6. **Blender workflow made evidential (§4):** import → inspect → optimise → export required for *every* adopted asset, with screenshot + tri-count evidence in the ledger; exact Blender version pinned in Phase 1 (5.3.x per standing rules or proven 4.5.9 LTS).
 7. **Plugin contribution evidence (§4):** every plugin needs a `contribution → evidence → status` row; compatibility test *before* dependency status. Audit-tested statuses carried over (ProtonScatter/Phantom/JoltKit/GEVP ✅, Terrain3D ⚠️ with HTerrain fallback, others ◐). Out-of-scope plugins listed explicitly.
 8. **Renderer decision gated by measurement (§4, Phase 1):** Mobile vs Forward+ A/B with labelled platforms; standing-rule preference (Mobile) recorded, evidence decides.
