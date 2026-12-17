@@ -29,10 +29,10 @@ Nothing below blocks the *documentation* revision (branch `roadmap/revision-2026
 - **Context:** no photoreal hero roster exists today (best: 6.5k-tri untextured ZF pair; 12.6k pickup). Options: Blender PBR-polish of downloaded bases (recommended path), Fab candidates after reassembly+inspection, Tripo-generated bases (needs your Tripo API key + Blender addon — server itself is saved & handshake-tested), or — only with your explicit approval — a stylised look.
 - **Recommendation:** polish downloaded bases to PBR standard; keep low-poly heroes out unless you explicitly approve. *(Needed: Phase 2 selection.)*
 
-## G. `FAB_ASSETS_VAULT` is currently PUBLIC
+## G. `FAB_ASSETS_VAULT` is currently PUBLIC — remains public (user decision)
 - **Context:** the vault repo (20 GiB, "NOT FOR REDISTRIBUTION" mixed licences) is public. Rev 2 forbids the agent from changing visibility — this is solely your decision.
-- **Options:** make repo private / restructure / leave as-is with eyes open.
-- **Recommendation:** make it private. *(Needed: your call; no phase depends on it, but release hygiene does.)*
+- **User decision (2026-12-18): leave as-is — `FAB_ASSETS_VAULT` remains public.** No repository visibility or permission change has been made, and none is to be made by the agent without explicit user permission. This decision is preserved as approved.
+- **Recommendation (superseded by user decision):** the earlier recommendation was to make it private; recorded for history only and not actioned.
 
 ## H. Phase 7 target Android device
 - **Context:** Rev 2 requires real-phone results (model/resolution/FPS/p95/memory/thermal/crashes). No device is available in the sandbox; emulator/headless results will be labelled and cannot substitute.
