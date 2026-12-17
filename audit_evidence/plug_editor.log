@@ -1,0 +1,399 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'int'.
+          at: DoubleSlider._ready (res://addons/terrain_3d/src/double_slider.gd:25)
+          GDScript backtrace (most recent call first):
+              [0] _ready (res://addons/terrain_3d/src/double_slider.gd:25)
+              [1] add_setting (res://addons/terrain_3d/src/tool_settings.gd:570)
+              [2] _ready (res://addons/terrain_3d/src/tool_settings.gd:104)
+              [3] _enter_tree (res://addons/terrain_3d/src/ui.gd:106)
+              [4] _enter_tree (res://addons/terrain_3d/src/editor_plugin.gd:73)
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+WARNING: Canceling suspended execution of "_notification" due to a script reload.
+     at: cancel_pending_functions (modules/gdscript/gdscript.cpp:1529)
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (160 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   1% ] [90m[1mupdate_scripts_classes[22m | DebugUI[39m[0m
+[   1% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   2% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   3% ] [90m[1mupdate_scripts_classes[22m | Vehicle[39m[0m
+[   3% ] [90m[1mupdate_scripts_classes[22m | VehicleController[39m[0m
+[   4% ] [90m[1mupdate_scripts_classes[22m | Wheel[39m[0m
+[   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   5% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   6% ] [90m[1mupdate_scripts_classes[22m | JoltKit[39m[0m
+[   6% ] [90m[1mupdate_scripts_classes[22m | JoltKitProjectFile[39m[0m
+[   7% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  10% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  11% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  11% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  13% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  13% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  14% ] [90m[1mupdate_scripts_classes[22m | PhantomCameraDebugger[39m[0m
+[  14% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  16% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  16% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  17% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  18% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  18% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  20% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  21% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  21% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  22% ] [90m[1mupdate_scripts_classes[22m | PhantomCamera2D[39m[0m
+[  22% ] [90m[1mupdate_scripts_classes[22m | PhantomCamera3D[39m[0m
+[  23% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  24% ] [90m[1mupdate_scripts_classes[22m | PhantomCameraNoiseEmitter2D[39m[0m
+[  24% ] [90m[1mupdate_scripts_classes[22m | PhantomCameraNoiseEmitter3D[39m[0m
+[  25% ] [90m[1mupdate_scripts_classes[22m | PhantomCameraTweenDirector[39m[0m
+[  26% ] [90m[1mupdate_scripts_classes[22m | PhantomCameraHost[39m[0m
+[  26% ] [90m[1mupdate_scripts_classes[22m | Camera3DResource[39m[0m
+[  27% ] [90m[1mupdate_scripts_classes[22m | PhantomCameraNoise2D[39m[0m
+[  27% ] [90m[1mupdate_scripts_classes[22m | PhantomCameraNoise3D[39m[0m
+[  28% ] [90m[1mupdate_scripts_classes[22m | TweenDirectorResource[39m[0m
+[  29% ] [90m[1mupdate_scripts_classes[22m | PhantomCameraTween[39m[0m
+[  29% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  30% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  32% ] [90m[1mupdate_scripts_classes[22m | ProtonScatterCache[39m[0m
+[  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  33% ] [90m[1mupdate_scripts_classes[22m | ProtonScatterCacheResource[39m[0m
+[  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  35% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  39% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  39% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  40% ] [90m[1mupdate_scripts_classes[22m | ScatterBaseModifier[39m[0m
+[  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  41% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  43% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  46% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  55% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  59% ] [90m[1mupdate_scripts_classes[22m | ProtonScatterBaseShape[39m[0m
+[  60% ] [90m[1mupdate_scripts_classes[22m | ProtonScatterBoxShape[39m[0m
+[  60% ] [90m[1mupdate_scripts_classes[22m | ProtonScatterPathShape[39m[0m
+[  61% ] [90m[1mupdate_scripts_classes[22m | ProtonScatterSphereShape[39m[0m
+[  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  78% ] [90m[1mupdate_scripts_classes[22m | ProtonScatterModifierStack[39m[0m
+[  78% ] [90m[1mupdate_scripts_classes[22m | ProtonScatter[39m[0m
+[  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  80% ] [90m[1mupdate_scripts_classes[22m | ProtonScatterItem[39m[0m
+[  80% ] [90m[1mupdate_scripts_classes[22m | ProtonScatterShape[39m[0m
+[  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  88% ] [90m[1mupdate_scripts_classes[22m | Terrain3DListContainer[39m[0m
+[  89% ] [90m[1mupdate_scripts_classes[22m | Terrain3DListEntry[39m[0m
+[  90% ] [90m[1mupdate_scripts_classes[22m | DoubleSlider[39m[0m
+[  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  92% ] [90m[1mupdate_scripts_classes[22m | Terrain3DLiveInfoPanel[39m[0m
+[  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  97% ] [90m[1mupdate_scripts_classes[22m | Terrain3DObjects[39m[0m
+[  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (145 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | 4000.wav[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | icon.png[39m[0m
+[   1% ] [90m[1m_update_scan_actions[22m | icon.svg[39m[0m
+[   2% ] [90m[1m_update_scan_actions[22m | PhantomCameraBtnPrimaryDefault.png[39m[0m
+[   2% ] [90m[1m_update_scan_actions[22m | PhantomCameraBtnPrimaryHover.png[39m[0m
+[   3% ] [90m[1m_update_scan_actions[22m | inventory_container.png[39m[0m
+[   4% ] [90m[1m_update_scan_actions[22m | level_spritesheet.png[39m[0m
+[   4% ] [90m[1m_update_scan_actions[22m | phantom_camera_2d_sprite.png[39m[0m
+[   5% ] [90m[1m_update_scan_actions[22m | player_sprite.svg[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | sign_prompt.png[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | checker_pattern_dark.png[39m[0m
+[   7% ] [90m[1m_update_scan_actions[22m | target.png[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | Nunito-Black.ttf[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | Nunito-Regular.ttf[39m[0m
+[   9% ] [90m[1m_update_scan_actions[22m | PriorityOverride.svg[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | Camera2DIcon.svg[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | Camera3DIcon.svg[39m[0m
+[  11% ] [90m[1m_update_scan_actions[22m | SceneTypesIcon.svg[39m[0m
+[  12% ] [90m[1m_update_scan_actions[22m | Select.svg[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | phantom_camera_2d.svg[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | phantom_camera_3d.svg[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | phantom_camera_camera_3d_resource.svg[39m[0m
+[  15% ] [90m[1m_update_scan_actions[22m | phantom_camera_gizmo.svg[39m[0m
+[  15% ] [90m[1m_update_scan_actions[22m | phantom_camera_glow_logo.png[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | phantom_camera_host.svg[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | phantom_camera_logo.png[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | phantom_camera_noise_emitter_2d.svg[39m[0m
+[  18% ] [90m[1m_update_scan_actions[22m | phantom_camera_noise_emitter_3d.svg[39m[0m
+[  19% ] [90m[1m_update_scan_actions[22m | phantom_camera_noise_emitter_gizmo.svg[39m[0m
+[  19% ] [90m[1m_update_scan_actions[22m | phantom_camera_noise_resource.svg[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | phantom_camera_tween.svg[39m[0m
+[  21% ] [90m[1m_update_scan_actions[22m | phantom_camera_tween_director.svg[39m[0m
+[  21% ] [90m[1m_update_scan_actions[22m | phantom_camera_tween_director_resource.svg[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | phantom_camera_updater_panel_icon.svg[39m[0m
+[  23% ] [90m[1m_update_scan_actions[22m | warning.svg[39m[0m
+[  23% ] [90m[1m_update_scan_actions[22m | brick.glb[39m[0m
+[  24% ] [90m[1m_update_scan_actions[22m | bush.glb[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | dead_branch.glb[39m[0m
+[  26% ] [90m[1m_update_scan_actions[22m | fence_planks.glb[39m[0m
+[  26% ] [90m[1m_update_scan_actions[22m | gobot.glb[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | grass.glb[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | grass_2.glb[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | large_rock.glb[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | mushrooms.glb[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | pine_tree.glb[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | small_rock.glb[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | tree.glb[39m[0m
+[  32% ] [90m[1m_update_scan_actions[22m | grid.png[39m[0m
+[  32% ] [90m[1m_update_scan_actions[22m | mushroom.png[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | sky_2.png[39m[0m
+[  34% ] [90m[1m_update_scan_actions[22m | t_bush.png[39m[0m
+[  34% ] [90m[1m_update_scan_actions[22m | t_grass.png[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | t_grass_2.png[39m[0m
+[  36% ] [90m[1m_update_scan_actions[22m | t_leaves_1.png[39m[0m
+[  36% ] [90m[1m_update_scan_actions[22m | t_pine_branch.png[39m[0m
+[  37% ] [90m[1m_update_scan_actions[22m | t_rock.jpg[39m[0m
+[  38% ] [90m[1m_update_scan_actions[22m | t_rock_dirty.png[39m[0m
+[  39% ] [90m[1m_update_scan_actions[22m | t_sand.png[39m[0m
+[  39% ] [90m[1m_update_scan_actions[22m | t_tree_bark.png[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | t_tree_bark_rough.png[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | source.blend[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | progress1.svg[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | progress2.svg[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | progress3.svg[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | progress4.svg[39m[0m
+[  44% ] [90m[1m_update_scan_actions[22m | progress5.svg[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | progress6.svg[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | progress7.svg[39m[0m
+[  46% ] [90m[1m_update_scan_actions[22m | progress8.svg[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | bool.svg[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | curve.svg[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | float.svg[39m[0m
+[  49% ] [90m[1m_update_scan_actions[22m | int.svg[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | string.svg[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | texture.svg[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | vector2.svg[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | vector2i.svg[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | vector3.svg[39m[0m
+[  53% ] [90m[1m_update_scan_actions[22m | vector3i.svg[39m[0m
+[  54% ] [90m[1m_update_scan_actions[22m | add.svg[39m[0m
+[  54% ] [90m[1m_update_scan_actions[22m | arrow_down.svg[39m[0m
+[  55% ] [90m[1m_update_scan_actions[22m | arrow_exp.svg[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | arrow_linear.svg[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | arrow_log.svg[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | arrow_right.svg[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | cache.svg[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | checker.png[39m[0m
+[  59% ] [90m[1m_update_scan_actions[22m | clear.svg[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | close.svg[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | curve_close.svg[39m[0m
+[  61% ] [90m[1m_update_scan_actions[22m | curve_create.svg[39m[0m
+[  62% ] [90m[1m_update_scan_actions[22m | curve_delete.svg[39m[0m
+[  63% ] [90m[1m_update_scan_actions[22m | curve_select.svg[39m[0m
+[  63% ] [90m[1m_update_scan_actions[22m | dice.svg[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | doc.svg[39m[0m
+[  65% ] [90m[1m_update_scan_actions[22m | documentation.svg[39m[0m
+[  65% ] [90m[1m_update_scan_actions[22m | drag_area.svg[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | duplicate.svg[39m[0m
+[  67% ] [90m[1m_update_scan_actions[22m | exclude_path.svg[39m[0m
+[  67% ] [90m[1m_update_scan_actions[22m | global.svg[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | group.svg[39m[0m
+[  69% ] [90m[1m_update_scan_actions[22m | individual_instances.svg[39m[0m
+[  69% ] [90m[1m_update_scan_actions[22m | item.svg[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | link.svg[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | load.svg[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | local.svg[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | menu.svg[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | point.svg[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | rebuild.svg[39m[0m
+[  74% ] [90m[1m_update_scan_actions[22m | remove.svg[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | restrict_volume.svg[39m[0m
+[  76% ] [90m[1m_update_scan_actions[22m | restrict_volume_lock.svg[39m[0m
+[  76% ] [90m[1m_update_scan_actions[22m | save.svg[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | scatter.svg[39m[0m
+[  78% ] [90m[1m_update_scan_actions[22m | select_all.svg[39m[0m
+[  78% ] [90m[1m_update_scan_actions[22m | shape.svg[39m[0m
+[  79% ] [90m[1m_update_scan_actions[22m | square_handle.svg[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | warning.svg[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | bars.png[39m[0m
+[  81% ] [90m[1m_update_scan_actions[22m | blinds.png[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | checker.png[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | wave.png[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | compute_relax.glsl[39m[0m
+[  84% ] [90m[1m_update_scan_actions[22m | main_handle.svg[39m[0m
+[  84% ] [90m[1m_update_scan_actions[22m | secondary_handle.svg[39m[0m
+[  85% ] [90m[1m_update_scan_actions[22m | autoshader.svg[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | color_paint.svg[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | height_add.svg[39m[0m
+[  87% ] [90m[1m_update_scan_actions[22m | height_div.svg[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | height_flat.svg[39m[0m
+[  89% ] [90m[1m_update_scan_actions[22m | height_mul.svg[39m[0m
+[  89% ] [90m[1m_update_scan_actions[22m | height_slope.svg[39m[0m
+[  90% ] [90m[1m_update_scan_actions[22m | height_smooth.svg[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | height_sub.svg[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | holes.svg[39m[0m
+[  92% ] [90m[1m_update_scan_actions[22m | layers.svg[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | multimesh.svg[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | navigation.svg[39m[0m
+[  94% ] [90m[1m_update_scan_actions[22m | picker_checked.svg[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | region_add.svg[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | region_remove.svg[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | terrain3d.svg[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | texture_paint.svg[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | texture_spray.svg[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | wetness.svg[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+ERROR: Blender path is invalid or not set, check your Editor Settings. Cannot configure blender path in headless mode.
+   at: query (modules/gltf/editor/editor_scene_importer_blend.cpp:552)
+ERROR: Unable to open file: res://.godot/imported/phantom_camera_tween.svg-16faced08ef4a5f3458264d894230dbd.editor.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+ERROR: Failed loading resource: res://.godot/imported/phantom_camera_tween.svg-16faced08ef4a5f3458264d894230dbd.editor.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Failed loading resource: res://addons/phantom_camera/icons/phantom_camera_tween.svg.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Unable to open file: res://.godot/imported/phantom_camera_tween.svg-16faced08ef4a5f3458264d894230dbd.editor.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+ERROR: Failed loading resource: res://.godot/imported/phantom_camera_tween.svg-16faced08ef4a5f3458264d894230dbd.editor.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Failed loading resource: res://addons/phantom_camera/icons/phantom_camera_tween.svg.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Unable to open file: res://.godot/imported/phantom_camera_tween.svg-16faced08ef4a5f3458264d894230dbd.editor.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+ERROR: Failed loading resource: res://.godot/imported/phantom_camera_tween.svg-16faced08ef4a5f3458264d894230dbd.editor.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Failed loading resource: res://addons/phantom_camera/icons/phantom_camera_tween.svg.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Unable to open file: res://.godot/imported/phantom_camera_tween.svg-16faced08ef4a5f3458264d894230dbd.editor.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+ERROR: Failed loading resource: res://.godot/imported/phantom_camera_tween.svg-16faced08ef4a5f3458264d894230dbd.editor.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Failed loading resource: res://addons/phantom_camera/icons/phantom_camera_tween.svg.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Unable to open file: res://.godot/imported/phantom_camera_tween.svg-16faced08ef4a5f3458264d894230dbd.editor.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+ERROR: Failed loading resource: res://.godot/imported/phantom_camera_tween.svg-16faced08ef4a5f3458264d894230dbd.editor.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Failed loading resource: res://addons/phantom_camera/icons/phantom_camera_tween.svg.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Unable to open file: res://.godot/imported/phantom_camera_tween.svg-16faced08ef4a5f3458264d894230dbd.editor.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+ERROR: Failed loading resource: res://.godot/imported/phantom_camera_tween.svg-16faced08ef4a5f3458264d894230dbd.editor.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Failed loading resource: res://addons/phantom_camera/icons/phantom_camera_tween.svg.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Unable to open file: res://.godot/imported/cache.svg-cb20e369c40cb12fb2d5b9a87ba41311.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+ERROR: Failed loading resource: res://.godot/imported/cache.svg-cb20e369c40cb12fb2d5b9a87ba41311.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Failed loading resource: res://addons/proton_scatter/icons/cache.svg.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Unable to open file: res://.godot/imported/scatter.svg-bfff578dc360b745c3834db069a4a315.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+ERROR: Failed loading resource: res://.godot/imported/scatter.svg-bfff578dc360b745c3834db069a4a315.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Failed loading resource: res://addons/proton_scatter/icons/scatter.svg.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Unable to open file: res://.godot/imported/scatter.svg-bfff578dc360b745c3834db069a4a315.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+ERROR: Failed loading resource: res://.godot/imported/scatter.svg-bfff578dc360b745c3834db069a4a315.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Failed loading resource: res://addons/proton_scatter/icons/scatter.svg.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Unable to open file: res://.godot/imported/scatter.svg-bfff578dc360b745c3834db069a4a315.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+ERROR: Failed loading resource: res://.godot/imported/scatter.svg-bfff578dc360b745c3834db069a4a315.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Failed loading resource: res://addons/proton_scatter/icons/scatter.svg.
+   at: _load (core/io/resource_loader.cpp:317)
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
