@@ -38,6 +38,14 @@
 - **Drive folder:** *Coastal Racer Backups* — https://drive.google.com/drive/folders/1UPskMxB2SlAaj7hhrGqfEbbI4-REqp2q (also holds the previous 2026-12-17 bundle at `7be830b…`, SHA256 `b1a9601e…`, retained).
 - **Restore:** download bundle + manifest → `sha256sum -c` → `git bundle verify <bundle>` → `git clone <bundle> <clean-dir>` → checkout the bundle's `main` SHA → compare `git ls-files` against §1 inventory (+ this report).
 
-## 4. Results addendum
+## 4. Results addendum (2026-12-18 — bundle, Drive checksums, restoration test)
 
-_To be appended after bundle creation, Drive upload checksums, and the clean-directory restoration test, with exact SHAs, sizes, links, and test outcomes._
+- **Bundle commit:** `73b14032a3608746b3fdd79f4a2bb2b967a24ff4` (this report's first commit; tracked files at bundle = **331**).
+- **Bundle file:** `coastal_racer_full_73b1403_2026-12-18.bundle` — **289,768,970 bytes** (277 MiB).
+  - SHA256: `342b6ad19534aed2abc03447e9b6d29e63954d8c56fe5ddeffeb7edc50e097e0`
+  - MD5: `08cf2194ab3561b3aedac4f97a043353`
+  - `git bundle verify`: **"is okay — The bundle records a complete history"** (6 refs: `main`/`origin/main`/`origin/HEAD` @ `73b1403…`, `origin/audit/baseline-2026-12-17` @ `95b3f68…`, `origin/roadmap/revision-2026-12-18` @ `46bb83c…`; no tags exist in the repository).
+- **Manifest:** `SHA256_MANIFEST_coastal_racer_full_73b1403_2026-12-18.txt` — 2,049 bytes, SHA256 `bc0299404c901d271d2c6f8dbaab9762561d09c7fc516184c6c0c1d10dc18bdb` (`sha256sum -c` against the bundle: OK).
+- **Google Drive** (folder *Coastal Racer Backups*, https://drive.google.com/drive/folders/1UPskMxB2SlAaj7hhrGqfEbbI4-REqp2q): bundle id `1wYeDqd1B9nvIFEduaxEuFiw9HrNPAH9l`, manifest id `1YOIprXIIIv1t8PzTp26trd_A8tsY7gxL`. **Drive `sha256Checksum` and `md5Checksum` and size match the local files exactly for both files**; folder listing verified (previous bundle pair from 2026-12-17 also retained, 4 files total).
+- **Restoration test — PASSED (actually executed, not assumed):** clean-directory `git clone <bundle>` → HEAD `73b14032…` (matches), 21 commits, `git ls-files` **identical to origin at the same commit (331 files)**, spot SHA256 identical (`project.godot`, `scripts/race_builder.gd`, `assets/vegetation/coast_rocks_01_final.glb`), `git fsck` clean, and the audit/roadmap branch-tip commits fetchable/present from the bundle. Restoring other branch tips: `git fetch <bundle> refs/remotes/origin/audit/baseline-2026-12-17` (objects also reachable from merged `main` history).
+- **Completeness note:** this addendum commit is documentation-only and sits on top of the bundle commit; the bundle contains the complete project at `73b1403…`, while this addendum is preserved on GitHub `main`. The 10 missing files listed in §2 remain absent from the repository (documented above, not fabricated); no APK is stored in this backup (derived artifact — an APK alone is never a complete backup).
