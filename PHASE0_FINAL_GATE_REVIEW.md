@@ -5,7 +5,7 @@
 | **Type** | Read-only final audit of Phase 0. Nothing was created (except this report), no workflow exists or was triggered, no source/assets/plugins/settings/presets touched, nothing downloaded/restored/deleted, visibility unchanged. **Phase 1 NOT started** — verified programmatically in §8, not merely asserted. |
 | **Base commit** | `d7b8fc99fbb06452b0c7bb74e066b3f593eab3c1` (`main`, fresh clone — working tree clean) |
 | **Method** | All 16 source documents cross-checked (listed below) + fresh-clone inventory + GitHub API visibility read. Evidence standard: nothing is marked complete without a verifiable artifact (commit SHA, executed command output, or doc cross-reference). |
-| **Headline verdict** | **Phase 0's documentation and verification work is COMPLETE. Phase 0 is ready to close CONDITIONALLY — two short user-side actions remain (decisions B/C/D + a fresh backup bundle), after which "start Phase 1" closes it. No technical item is BLOCKED. Explicit user authorization is still REQUIRED.** |
+| **Headline verdict** | **Phase 0's documentation and verification work is COMPLETE. Phase 0 is ready to close CONDITIONALLY — one action remains: a fresh backup bundle at the final Phase-0 HEAD (next separate task). CORRECTION (2026-12-18, at user direction): approvals A–L were explicitly approved by the user in the prior conversation; B/C/D are therefore APPROVED (with their documented execution gates preserved), not awaiting approval. No technical item is BLOCKED. A separate explicit instruction is still required to *begin Phase-1 execution* — this correction does not start it.** |
 
 **Documents cross-checked:** `APPROVAL_REQUIRED.md` · `PHASE0_FINAL_EXECUTION_PLAN.md` · `TECHNICAL_READINESS_AUDIT.md` · `PHASE0_TOOLCHAIN_REPORT.md` · `PHASE0_TOOLCHAIN_VERSIONS.txt` · `PHASE0_TOOLCHAIN_BLOCKERS.md` · `PHASE0_GITHUB_ACTIONS_READINESS.md` · `BUILD_ENVIRONMENT_STRATEGY.md` · `ASSET_RECOVERY_CHECKLIST.md` · `PLUGIN_AND_RENDERER_TEST_MATRIX.md` · `ASSET_LICENSE_AUDIT.md` · `ASSET_RECOVERY_PLAN.md` · `GITHUB_SAVE_POLICY.md` · `BACKUP_VERIFICATION.md` · `DEVELOPMENT_ROADMAP.md` · `ROADMAP_CHANGELOG.md`.
 
@@ -33,22 +33,22 @@
 
 ## 2. Approvals A–L vs recorded user decisions
 
-Verified against `APPROVAL_REQUIRED.md` text and the session record. **No approval is assumed** — anything without an explicit recorded user decision is marked REQUIRES APPROVAL.
+Verified against `APPROVAL_REQUIRED.md` text and the session record, **as corrected 2026-12-18 at user direction**: the user explicitly approved recommendations A–L in the prior conversation — *"أوافق على توصيات القرارات A إلى L، وقراري بشأن FAB_ASSETS_VAULT: later."* The original version of this review incorrectly stated that B/C/D had no recorded approval; that error is corrected below. FAB_ASSETS_VAULT remains public (no visibility change). Approval of a recommendation/framework is **not** execution of it — all documented phase-specific execution gates below are preserved unchanged.
 
 | Item | Recorded state | Gate status |
 |---|---|---|
 | **A** Roadmap revision | **Completed** — user instructed merge; normal merge `96885d4…` on `main` | ✅ PASS (closed) |
-| **B** Renderer Mobile vs Forward+ | Process (Phase-1 measured A/B) *recommended* in docs; **no user approval recorded** | 🟥 **REQUIRES EXPLICIT USER APPROVAL** (needed at Phase 1) |
-| **C** Terrain engine (Terrain3D vs HTerrain) | GUI-retest + fallback process *recommended*; **no user approval recorded** | 🟥 **REQUIRES EXPLICIT USER APPROVAL** (needed at Phase 1) |
-| **D** `.godot/` untracking | Proposal documented; **no user approval recorded** | 🟥 **REQUIRES EXPLICIT USER APPROVAL** (needed at Phase 1) |
-| **E** Hero-car licences (pickup/ZF/music) | Quarantine in force; decision (confirm sources vs replace) **not recorded** | 🟥 REQUIRES APPROVAL by Phase 2 |
-| **F** Hero-car visual direction | Recommendation recorded (polish downloaded bases); **no user decision recorded** | 🟥 REQUIRES APPROVAL by Phase 2 |
+| **B** Renderer Mobile vs Forward+ | **User-approved** (A–L approval, prior conversation). Approval is of the *process*: perform the documented renderer A/B comparison **before** selecting the renderer — no renderer is pre-selected by this approval. | ✅ **APPROVED** (execution gate: Phase-1 A/B) |
+| **C** Terrain engine (Terrain3D vs HTerrain) | **User-approved** (A–L approval, prior conversation). Approved action: retest Terrain3D in GUI; use HTerrain as fallback **if** Terrain3D fails its acceptance criteria. Known Terrain3D errors remain open until that retest. | ✅ **APPROVED** (execution gate: Phase-1 GUI retest) |
+| **D** `.godot/` untracking | **User-approved** (A–L approval, prior conversation). Approved action: untrack `.godot/` at the appropriate Phase-1 checkpoint, **without deleting the local cache or rewriting history**. Not performed in Phase 0. | ✅ **APPROVED** (execution deferred to Phase-1 checkpoint) |
+| **E** Hero-car licences (pickup/ZF/music) | **User-approved as recommendation/framework** (A–L approval). Quarantine stays in force; licence resolution (confirm sources vs replace) executes at its Phase-2 gate. | ✅ **APPROVED** (framework; gate: Phase 2) |
+| **F** Hero-car visual direction | **User-approved as recommendation/framework** (A–L approval; polish downloaded bases direction). Execution at Phase-2 gate; no low-poly heroes without the documented standards. | ✅ **APPROVED** (framework; gate: Phase 2) |
 | **G** FAB vault visibility | **User decision recorded 2026-12-18: remains public** — verified `public` again today; no change made | ✅ PASS (closed) |
-| **H** Phase-7 target phone | **Not named yet** | 🟥 REQUIRES APPROVAL by Phase 7 (naming at Phase 1 ideal) |
-| **I** Weather/day-night budgets | As-written in roadmap §5; **confirmation not recorded** | 🟥 REQUIRES APPROVAL by Phase 4 |
-| **J** Signing custody | Debug-only-until-final *recommended*; **confirmation not recorded** | 🟥 REQUIRES APPROVAL by Phase 7/8 |
-| **K** Workstation resources | ≥16 GiB+GPU *assumed* by roadmap; **not confirmed** (CI now covers builds/imports; GUI/signing/device remain local) | 🟥 REQUIRES APPROVAL by Phase 2 |
-| **L** Tripo MCP activation | Optional; **not decided** (roadmap doesn't depend on it) | 🟥 REQUIRES APPROVAL only if pursued (Phase 2) |
+| **H** Phase-7 target phone | **User-approved as framework** (A–L approval). The specific device model is an execution item, not yet named — naming executes at its gate (Phase 1 ideal, required by Phase 7). | ✅ **APPROVED** (framework; gate: by Phase 7) |
+| **I** Weather/day-night budgets | **User-approved as written** in roadmap §5 (A–L approval). Budgets unchanged; measurable acceptance executes at Phase-4/6 gates. | ✅ **APPROVED** (framework; gates: Phase 4/6) |
+| **J** Signing custody | **User-approved as recommendation** (A–L approval): debug-only until final phases; release key user-held outside git. No key exists in GitHub. | ✅ **APPROVED** (framework; gates: Phase 7/8) |
+| **K** Workstation resources | **User-approved as framework** (A–L approval): ≥16 GiB+GPU workstation basis (CI covers builds/imports; GUI/signing/device remain local). Confirmation detail executes at Phase-2 gate. | ✅ **APPROVED** (framework; gate: Phase 2) |
+| **L** Tripo MCP activation | **User-approved as optional framework** (A–L approval). Activation only if pursued (API key + Blender addon gates); roadmap does not depend on it. | ✅ **APPROVED** (framework; optional, Phase 2 if pursued) |
 
 ## 3. Contradictions, stale assumptions & unresolved items
 
@@ -65,7 +65,7 @@ Verified against `APPROVAL_REQUIRED.md` text and the session record. **No approv
 | C-9 | Licence verdicts across provenance/license/recovery/checklist | **No contradictions found** — CLEARED/CONDITIONAL/BLOCKED identical in all four documents, hashes consistent. |
 | C-10 | Policy status line ("becomes binding once merged") vs merged reality | Consistent: Rev 2.1 merge made it binding; every Phase-0 task followed it with verified pushes. |
 
-**Unresolved blockers:** none technical. Open items are exactly: approvals B/C/D (+ by-phase E/F/H/I/J/K/L), backup refresh (C-3), and scheduled Phase-1 proofs (CI first run C-6, minSdk record C-4, debug-signing config, Terrain3D GUI retest).
+**Unresolved blockers:** none technical, and no outstanding approvals (A–L user-approved per §2 correction). Remaining open items are exactly: backup refresh (C-3; next separate task) and scheduled Phase-1 proofs (CI first run C-6, minSdk record C-4, debug-signing config, Terrain3D GUI retest) plus the approved B/C/D execution gates at their Phase-1 points.
 
 ## 4. Backup & remote checkpoint verification
 - **Independent backup (last verified):** bundle `coastal_racer_full_7c922c6_2026-12-18.bundle` (286,128,587 B, SHA256 `b22b404d…`) + manifest (SHA256 `1b3bd606…`) in Drive folder `1UPskMxB2SlAaj7hhrGqfEbbI4-REqp2q` (6 files, checksums matched, earlier backups retained); clean-dir restoration **PASSED** (HEAD/26 commits/335 files/335-335 manifest/fsck). All per `BACKUP_VERIFICATION.md` §5.
@@ -95,18 +95,16 @@ Fresh clone @`d7b8fc9…`: branches contain **no** `phase1/baseline` (only `main
 
 ## 9. Roll-up & shortest safe sequence to close Phase 0
 
-**PASS:** G-01…G-04, G-06, G-07 (design), G-09…G-13 (specs/plans), G-15…G-17, approvals A + G. — **PARTIAL:** G-05 (sandbox Gradle), G-08 (CI execution pending), G-14/C-3 (backup staleness), C-4 (minSdk record), C-6 (CI timing estimate). — **BLOCKED:** none. — **REQUIRES EXPLICIT USER APPROVAL:** B, C, D (Phase-1 prerequisites) + E/F/H/I/J/K/L at their phase gates.
+**PASS:** G-01…G-04, G-06, G-07 (design), G-09…G-13 (specs/plans), G-15…G-17, approvals A–L **approved** (A completed; B/C/D approved with Phase-1 execution gates preserved; E–L approved as recommendations/framework subject to their phase-specific gates; G remains public). — **PARTIAL:** G-05 (sandbox Gradle), G-08 (CI execution pending), G-14/C-3 (backup staleness), C-4 (minSdk record), C-6 (CI timing estimate). — **BLOCKED:** none. — **REQUIRES EXPLICIT USER APPROVAL:** no outstanding Phase-0 approvals. (Approval of A–L is not an instruction to execute: beginning Phase-1 work still requires the separate "start Phase 1" instruction in step 2.)
 
 **Shortest safe closing sequence (nothing else is required):**
-1. **User reply approving B, C, D** (recommendations on record: approve the renderer A/B process; approve Terrain3D-rettest-with-HTerrain-fallback; approve `.godot` untracking at the Phase-1 checkpoint or explicitly defer it).
-2. **Fresh §11 backup at the final Phase-0 HEAD** (bundle `--all` + `git bundle verify` + SHA256 manifest + Drive upload + checksum verification + recorded restore spot-check; addendum to `BACKUP_VERIFICATION.md`) — closes G-14/C-3.
-3. *Optional in the same reply (unblocks planning, gates nothing):* name the Phase-7 phone (**H**), confirm the ≥16 GiB+GPU workstation (**K**), confirm debug-until-final (**J**). E/F (Phase 2), I (Phase 4), L (optional) can wait for their gates.
-4. **User says "start Phase 1"** → Phase 0 closes; Phase 1 opens on `phase1/baseline` with CI-workflow creation + first-run proofs as its first acceptance items.
+1. **Fresh §11 backup at the final Phase-0 HEAD** (bundle `--all` + `git bundle verify` + SHA256 manifest + Drive upload + checksum verification + recorded restore spot-check; addendum to `BACKUP_VERIFICATION.md`) — closes G-14/C-3. *(Next separate task; deliberately NOT done in this correction task.)*
+2. **User says "start Phase 1"** → Phase 0 closes; Phase 1 opens on `phase1/baseline` with CI-workflow creation + first-run proofs as its first acceptance items, and the approved B/C/D actions execute at their documented Phase-1 gates (renderer A/B before selection; Terrain3D GUI retest with HTerrain fallback on failure; `.godot/` untracking at the Phase-1 checkpoint without deleting local cache or rewriting history).
 
 ## 10. Final verdict
-- **Is Phase 0 ready to close?** **Conditionally yes** — all Phase-0 analysis, provisioning, verification, and planning deliverables are complete and evidence-backed; closure needs only steps 1–2 above, then your Phase-1 authorization.
-- **What exact conditions remain?** User decisions **B, C, D**; one fresh backup bundle at final Phase-0 HEAD. (By-phase approvals E/F/H/I/J/K/L remain scheduled, not blocking closure.)
-- **What must happen before Phase 1?** Those two conditions, plus the standing entry state: branch from verified `main`, then Phase-1's own first items (complete preset, asset recovery per checklist, renderer/terrain gates, CI workflow + first-run proof, `docs/TOOLCHAIN.md`/`DECISIONS.md`/`docs/ASSET_LEDGER.md` creation).
-- **Is explicit user authorization still required?** **YES** — for B/C/D now, and separately for "start Phase 1". No approval has been assumed anywhere in Phase 0, and none of its documents authorize execution by themselves.
+- **Is Phase 0 ready to close?** **Conditionally yes** — all Phase-0 analysis, provisioning, verification, and planning deliverables are complete and evidence-backed; closure needs only the fresh backup bundle (step 1 above), then the separate "start Phase 1" instruction.
+- **What exact conditions remain?** One fresh backup bundle at final Phase-0 HEAD (`GITHUB_SAVE_POLICY.md` §11; next separate task — not performed by this correction). No approval conditions remain: **A–L are user-approved** (A completed; B/C/D approved with execution gates; E–L approved as framework subject to phase gates; G remains public). The scheduled technical proofs (CI first run, minSdk record, debug-signing config, Terrain3D GUI retest) remain Phase-1 acceptance items, unchanged by this correction.
+- **What must happen before Phase 1?** The fresh-backup condition above, then an explicit "start Phase 1" instruction, plus the standing entry state: branch from verified `main`, then Phase-1's own first items (complete preset, approved asset recovery per checklist, renderer A/B gate, Terrain3D/HTerrain gate, `.godot/` untracking at its checkpoint, CI workflow + first-run proof, `docs/TOOLCHAIN.md`/`DECISIONS.md`/`docs/ASSET_LEDGER.md` creation).
+- **Is explicit user authorization still required?** **YES — for beginning Phase-1 execution.** The A–L approval recorded above approves the recommendations and decision framework; it is not itself an instruction to execute, and this correction task explicitly does not start Phase 1, create a phase branch, create/run CI, recover assets, untrack `.godot/`, or create the fresh backup.
 
-*End of gate review. Read-only: this doc is the only file added; Phase 1 remains NOT STARTED.*
+*End of gate review (approval record corrected 2026-12-18 at user direction; see `ROADMAP_CHANGELOG.md`). Documentation-only correction: no source, assets, plugins, renderer, project settings, export presets, workflows, or repository visibility changed. Phase 1 remains NOT STARTED.*
