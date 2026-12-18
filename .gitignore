@@ -19,11 +19,16 @@ _builds/
 #     under docs/evidence/phaseN/ (this pattern covers only the bulky raw captures) ---
 shots/
 
-# --- Machine-local environments/tool installs: environment, not project content.
-#     Recreated from the pinned versions in docs/TOOLCHAIN.md (installs belong OUTSIDE the repo) ---
+# --- Machine-local environments: environment, not project content.
+#     Recreated from the pinned versions in docs/TOOLCHAIN.md (installs belong OUTSIDE the repo,
+#     e.g. $COASTAL_TOOLS in $HOME). Narrow in-tree names only: legitimate project source/tooling —
+#     including anything under tools/ — must remain trackable and is deliberately NOT ignored ---
 .venv/
 node_modules/
-tools/
+/godot/
+/jdk-*/
+/android-sdk/
+/blender-*/
 
 # --- Signing keystores & secrets: must NEVER be in git (security; approved item J).
 #     Debug keystore lives outside the repo; release key is user-held outside git (Phase 7/8).

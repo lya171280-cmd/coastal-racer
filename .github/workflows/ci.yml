@@ -1,0 +1,128 @@
+name: CI
+
+# Phase 1 Task 3: initial CI foundation — clean headless Godot import ONLY.
+# APK export CI remains pending until the real Android preset lands (Task T1.5).
+# Standard ubuntu-24.04 runners on this public repo only (free minutes);
+# no paid/larger runners, no secrets, no release signing, no commits from CI.
+# Pins: docs/TOOLCHAIN.md + PHASE0_TOOLCHAIN_VERSIONS.txt (Godot 4.8-stable).
+
+on:
+  push:
+    branches:
+      - 'phase1/**'
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+  pull_request:
+    branches:
+      - 'phase1/**'
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_ZIP_URL: https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+  GODOT_ZIP_SHA256: df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893
+  TEMPLATES_URL: https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz
+  TEMPLATES_SHA256: b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78
+  TOOL_CACHE_DIR: tool-cache/downloads
+
+jobs:
+  import:
+    name: Clean headless import
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Cache Godot downloads (reproducible artifacts only)
+        id: cache-godot
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: tool-cache/downloads
+          key: godot-4.8-stable-df6cc1aa-b8469c09-v1
+
+      - name: Download Godot + templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$TOOL_CACHE_DIR"
+          curl -fsSL -o "$TOOL_CACHE_DIR/Godot_v4.8-stable_linux.x86_64.zip" "$GODOT_ZIP_URL"
+          curl -fsSL -o "$TOOL_CACHE_DIR/Godot_v4.8-stable_export_templates.tpz" "$TEMPLATES_URL"
+
+      - name: Verify SHA256, unpack Godot, install templates
+        run: |
+          set -euo pipefail
+          cd "$TOOL_CACHE_DIR"
+          echo "$GODOT_ZIP_SHA256  Godot_v4.8-stable_linux.x86_64.zip" | sha256sum -c -
+          echo "$TEMPLATES_SHA256  Godot_v4.8-stable_export_templates.tpz" | sha256sum -c -
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p tool-cache/godot tool-cache/templates
+          unzip -q -o "$TOOL_CACHE_DIR/Godot_v4.8-stable_linux.x86_64.zip" -d tool-cache/godot
+          chmod +x tool-cache/godot/Godot_v4.8-stable_linux.x86_64
+          DEST="$HOME/.local/share/godot/export_templates/4.8.stable"
+          mkdir -p "$DEST"
+          unzip -q -o "$TOOL_CACHE_DIR/Godot_v4.8-stable_export_templates.tpz" -d tool-cache/templates
+          SRC="$(dirname "$(find tool-cache/templates -name version.txt -print -quit)")"
+          test -n "$SRC" && test -f "$SRC/version.txt"
+          cp -r "$SRC"/. "$DEST"/
+          echo "GODOT_BIN=$GITHUB_WORKSPACE/tool-cache/godot/Godot_v4.8-stable_linux.x86_64" >> "$GITHUB_ENV"
+
+      - name: Versions + diagnostics
+        run: |
+          set -euo pipefail
+          {
+            echo "commit: $GITHUB_SHA"
+            echo "ref: $GITHUB_REF"
+            echo "runner: $RUNNER_NAME ($RUNNER_OS)"
+            echo "image: ${ImageOS:-unknown} ${ImageVersion:-unknown}"
+            uname -a
+            "$GODOT_BIN" --version
+            echo "templates: $(cat "$HOME/.local/share/godot/export_templates/4.8.stable/version.txt")"
+            df -h . | tail -1
+            free -h || true
+          } | tee ci-versions.txt
+          cat ci-versions.txt >> "$GITHUB_STEP_SUMMARY"
+
+      # Clean import: the tracked .godot/ cache is removed in the RUNNER WORKSPACE ONLY
+      # so the import regenerates from committed sources (this does not untrack anything in git;
+      # untracking is the separate approved T1.4 checkpoint). Cache never restores .godot/.
+      - name: Clean headless import
+        run: |
+          set -uo pipefail
+          command -v xvfb-run >/dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq xvfb; }
+          rm -rf .godot
+          echo "import-start $(date -u +%FT%TZ)" | tee import.log
+          xvfb-run -a "$GODOT_BIN" --headless --import >> import.log 2>&1
+          code=$?
+          echo "import-exit:$code" >> import.log
+          echo "IMPORT_EXIT=$code" >> "$GITHUB_ENV"
+          tail -50 import.log
+
+      - name: Gate on exit code + ERROR count
+        run: |
+          set -uo pipefail
+          count="$(grep -c 'ERROR:' import.log || true)"
+          echo "import exit: ${IMPORT_EXIT:-missing} | ERROR: count: $count"
+          grep 'ERROR:' import.log | head -50 || true
+          test "${IMPORT_EXIT:-1}" = "0"
+          test "$count" = "0"
+
+      - name: Upload import log + diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: import-log-${{ github.sha }}
+          path: |
+            import.log
+            ci-versions.txt
+          if-no-files-found: warn
+          retention-days: 14
