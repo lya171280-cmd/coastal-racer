@@ -33,7 +33,7 @@ Official Poly Haven licence page — **https://polyhaven.com/license**: all asse
 - **Licence evidence:** PH CC0 — https://polyhaven.com/license
 - **Expected hash:** git blob SHA-1 `4b893cbe21dc07589346b285bcf80347d9901dc0` · **Expected size:** 60,709,812 B (= glTF byteLength)
 - **Verdict:** CLEARED (the exact 1k original; Phase-4 optimisation is separate later work)
-- **Actual verified:** _pending Step 2_
+- **Actual verified:** RESTORED 2026-12-18 (Step 2): `git hash-object` = `4b893cbe21dc07589346b285bcf80347d9901dc0` == expected; size 60,709,812 B == glTF byteLength. **VERIFIED original** (exact 1k edition; MK variant excluded).
 - **Excluded look-alike:** mountain-kingdom's simplified `island_tree_01.bin` variant (2,351,328 B, blob `bbe24435…`) is a *different edition* and must **not** be used.
 
 ### #4 — `assets/vegetation/dead_tree_trunk.bin` · ORIGINAL (history restore) · Step 2
@@ -41,7 +41,7 @@ Official Poly Haven licence page — **https://polyhaven.com/license**: all asse
 - **Licence evidence:** PH CC0 — https://polyhaven.com/license
 - **Expected hash:** git blob SHA-1 `e58cc7e3acf9f71b72c108e29025124e494cd226` · **Expected size:** 2,293,788 B (= glTF byteLength)
 - **Verdict:** CLEARED
-- **Actual verified:** _pending Step 2_
+- **Actual verified:** RESTORED 2026-12-18 (Step 2): `git hash-object` = `e58cc7e3acf9f71b72c108e29025124e494cd226` == expected; size 2,293,788 B == glTF byteLength. **VERIFIED original** — this blob is also the Step-3 hash-gate reference (#8).
 
 ### #5 — `assets/vegetation/textures/dead_tree_trunk_diff_1k.jpg` · ORIGINAL (gated download) · Step 3
 - **Source:** official Poly Haven `dead_tree_trunk` **glTF 1k** files — https://polyhaven.com/a/dead_tree_trunk · files endpoint https://api.polyhaven.com/files/dead_tree_trunk → `gltf/1k` include texture `dead_tree_trunk_diff_1k.jpg` (https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dead_tree_trunk/dead_tree_trunk_diff_1k.jpg)
@@ -97,6 +97,7 @@ Official Poly Haven licence page — **https://polyhaven.com/license**: all asse
 |---|---|---|---|---|
 | 0 | 2026-12-18 | Ledger created (this file) before any recovery; preflight: start SHA `9294b7b…` verified; historical blobs @`3171917` read via `git ls-tree` — all four match expected SHA-1s; glTF byteLengths match expected sizes; destinations confirmed absent; PH files-API metadata re-fetched live (dead_tree 1k / kloofendal 1k / aerial_sand 2k MD5s+sizes all match this ledger) | PRECONDITIONS PASS | _this commit_ |
 | 1 | 2026-12-18 | Route A rocks restored from @`3171917d…`: boulder_01.bin + coast_rocks_01.bin; hash-object + size + glTF byteLength all verified | PASS (see #1/#2) | _this commit_ |
-| 2–6 | — | pending | — | — |
+| 2 | 2026-12-18 | Route A trees restored from @`3171917d…`: island_tree_01.bin + dead_tree_trunk.bin; hash-object + size + glTF byteLength verified | PASS (see #3/#4) | _this commit_ |
+| 3–6 | — | pending | — | — |
 
 *Ledger v1 created in Phase 1 Task 6. Rows are completed step-by-step with actual verified hashes; the step commit SHAs are recorded in `docs/PHASE1_PROGRESS.md` (T1.6 row) after each verified push.*
