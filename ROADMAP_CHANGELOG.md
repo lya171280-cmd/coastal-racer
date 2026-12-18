@@ -39,3 +39,10 @@ Eight-phase structure and numbering; Phase 1 baseline philosophy (fix truth-bloc
 
 ## Open items created by this revision
 See **`APPROVAL_REQUIRED.md`** — renderer pick, terrain engine gate, hero-car licensing/style decisions, Fab vault visibility (item G decision recorded: remains public, no change), Phase 7 target device, weather scope confirmation, signing custody, `.godot` untracking, Tripo API availability, workstation resources. (Item A was completed by the 2026-12-18 merge of Rev 2.1 into `main` — see "Post-merge correction" above.)
+
+## Phase 0 correction — GitHub Actions branch trigger glob (2026-12-18)
+
+1. **Issue:** `BUILD_ENVIRONMENT_STRATEGY.md` §3 proposed a CI push trigger of `phase*` branches. In GitHub Actions filter patterns, `*` matches any characters **except** `/` (only `**` crosses `/`), so `phase*` would never match our slash-based phase branches (`phase1/baseline`, `phase2/vehicles`, …) — the workflow would silently never run on phase-branch pushes.
+2. **Correction:** trigger pattern changed to **`'phase*/**'`** in `BUILD_ENVIRONMENT_STRATEGY.md` §3, and the corrected trigger (`'phase*/**'` pushes + pull requests targeting `main`) is now also stated in `PHASE0_FINAL_EXECUTION_PLAN.md` §1. PR targeting `main` is unchanged. No workflow file was created (still a Phase-1 action).
+3. **Verification:** pattern checked segment-wise (minimatch semantics for this exact shape) against all eight planned branch names — `phase1/baseline`, `phase2/vehicles`, `phase3/driving`, `phase4/world`, `phase5/race`, `phase6/audio`, `phase7/mobile`, `phase8/rc` — **8/8 match** under `phase*/**`; **0/8** matched under the old `phase*`. Controls behave as intended: `main` and bare `phase1` (no slug) do not match the pattern (planned branches always carry a slug; `main` is covered by the PR trigger).
+4. **Scope:** documentation only. No roadmap content, game source, scenes, assets, plugins, renderer, or project settings changed; repository visibility unchanged; Phase 1 remains NOT STARTED.

@@ -11,7 +11,7 @@
 
 ## 1. Environment decision (detail: `BUILD_ENVIRONMENT_STRATEGY.md`)
 
-- **PRIMARY:** GitHub Actions **standard** runners pinned to **`ubuntu-24.04`** (4 CPU / 16 GiB RAM / 14 GB SSD) on this **public** repo — minutes free + unlimited per official billing docs; used for clean-import proof, test-suite runs, Blender batch processing, and debug-signed ARM64 APK export with log artifacts. No workflow exists yet; creating it is a Phase-1 commit under approval.
+- **PRIMARY:** GitHub Actions **standard** runners pinned to **`ubuntu-24.04`** (4 CPU / 16 GiB RAM / 14 GB SSD) on this **public** repo — minutes free + unlimited per official billing docs; used for clean-import proof, test-suite runs, Blender batch processing, and debug-signed ARM64 APK export with log artifacts. Workflow triggers (when created in Phase 1): push to branches matching `'phase*/**'` + pull requests targeting `main` — corrected glob, because `*` alone does not cross `/` in GitHub filter patterns and would never match `phase1/baseline`-style branches (detail + verification in `BUILD_ENVIRONMENT_STRATEGY.md` §3 and `ROADMAP_CHANGELOG.md`). No workflow exists yet; creating it is a Phase-1 commit under approval.
 - **FALLBACK:** user local workstation (GUI editor/authoring, release signing, device work — decision K to confirm hardware) + Arena sandbox (docs/code/git, light headless smoke only; 1.9 GiB RAM ceiling proven OOM-prone). Identical pinned toolchain recipe locally and in CI — commands mirror 1:1.
 - **Prohibited:** larger/paid runners, macOS runners, paid plans/accounts, signing secrets in CI/git. Connected apps have no build role (Drive = backup mirror only).
 

@@ -24,7 +24,7 @@ Sources (accessed 2026-12-18): GitHub-hosted runners reference (public-repo stan
 
 ## 3. Primary workflow design (to be created in Phase 1 under approval — NOT created now)
 
-One workflow file (`.github/workflows/ci.yml`, added by its own reviewed commit in Phase 1), standard `ubuntu-24.04` only, first-party actions only (`actions/checkout`, `actions/setup-java`, `actions/cache`, `actions/upload-artifact`), each pinned. Triggers: push to `phase*` branches + PRs targeting `main`; path filters (skip doc-only pushes for heavy jobs; docs jobs never run export). `concurrency: cancel-in-progress` per branch. Explicit `timeout-minutes` per job (import ≤20, tests ≤15, export ≤30).
+One workflow file (`.github/workflows/ci.yml`, added by its own reviewed commit in Phase 1), standard `ubuntu-24.04` only, first-party actions only (`actions/checkout`, `actions/setup-java`, `actions/cache`, `actions/upload-artifact`), each pinned. Triggers: push to branches matching `'phase*/**'` (every planned `phaseN/<slug>` branch, e.g. `phase1/baseline`) + PRs targeting `main` — **corrected 2026-12-18**: in GitHub filter patterns `*` matches any characters *except* `/`, so the originally proposed `phase*` would never have matched our slash-based phase branches; `phase*/**` does (verified against all eight planned branch names; see `ROADMAP_CHANGELOG.md`, "Phase 0 correction"); path filters (skip doc-only pushes for heavy jobs; docs jobs never run export). `concurrency: cancel-in-progress` per branch. Explicit `timeout-minutes` per job (import ≤20, tests ≤15, export ≤30).
 
 | Job | Steps (sketch) | Pass gate | Artifacts (retention 7–14 d) |
 |---|---|---|---|
