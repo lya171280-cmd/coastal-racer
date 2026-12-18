@@ -76,7 +76,7 @@ Official Poly Haven licence page — **https://polyhaven.com/license**: all asse
 - **Licence evidence:** PH CC0 — https://polyhaven.com/license
 - **Expected MD5:** `c69498687e876bf68d2a8b8a62234eb9` · **Expected size:** 1,435,119 B
 - **Verdict:** CLEARED **as a replacement** (original `sky.hdr` provenance **[UNRESOLVED]** — never committed anywhere)
-- **Actual verified:** _pending Step 4_
+- **Actual verified:** DOWNLOADED 2026-12-18 (Step 4) from official PH 1k HDR; MD5 `c69498687e876bf68d2a8b8a62234eb9` + size 1,435,119 B verified in scratch and at destination `assets/sky/sky.hdr`. **ADOPTED AS LABELLED REPLACEMENT** (original `sky.hdr` provenance unresolved — never committed; this file must always be described as a replacement, never as the original).
 
 ### #10 — `assets/textures/sand_color.jpg` + `assets/textures/sand_normal.jpg` · ⚠️ LABELLED REPLACEMENTS (originals never existed in Git) · Step 5
 - **Source:** official Poly Haven texture **aerial_sand**, **2k** JPG pair — https://polyhaven.com/a/aerial_sand · Diffuse: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_sand/aerial_sand_diff_2k.jpg · nor_gl: https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_sand/aerial_sand_nor_gl_2k.jpg (files endpoint: https://api.polyhaven.com/files/aerial_sand). Referenced by `scripts/race_builder.gd` (`res://assets/textures/sand_color.jpg`, `sand_normal.jpg`).
@@ -99,6 +99,7 @@ Official Poly Haven licence page — **https://polyhaven.com/license**: all asse
 | 1 | 2026-12-18 | Route A rocks restored from @`3171917d…`: boulder_01.bin + coast_rocks_01.bin; hash-object + size + glTF byteLength all verified | PASS (see #1/#2) | _this commit_ |
 | 2 | 2026-12-18 | Route A trees restored from @`3171917d…`: island_tree_01.bin + dead_tree_trunk.bin; hash-object + size + glTF byteLength verified | PASS (see #3/#4) | _this commit_ |
 | 3 | 2026-12-18 | Route B gated download: PH dead_tree_trunk 1k set to scratch; 3 texture MD5s PASS; bin gate hash-object == `e58cc7e3…` MATCH; only 3 JPGs copied; duplicate bin discarded | PASS (see #5–#8) | _this commit_ |
-| 4–6 | — | pending | — | — |
+| 4 | 2026-12-18 | Route C sky: PH kloofendal 1k HDR downloaded; MD5+size verified; placed at assets/sky/sky.hdr as LABELLED REPLACEMENT | PASS (see #9) | _this commit_ |
+| 5–6 | — | pending | — | — |
 
 *Ledger v1 created in Phase 1 Task 6. Rows are completed step-by-step with actual verified hashes; the step commit SHAs are recorded in `docs/PHASE1_PROGRESS.md` (T1.6 row) after each verified push.*
