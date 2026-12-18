@@ -138,8 +138,18 @@ compileSdkVersion='36', minSdkVersion='24', targetSdkVersion='36', `native-code:
 DN `CN=Coastal Racer Debug`, cert SHA-256 `0b663cc12f775052f7feb16f9e5584f7b89ef2b5f21e5cd34ff2a9c8836c9f8f`
 (ephemeral local cert — the CI cert will differ). One cosmetic `aapt2` warn: missing
 `mipmap/themed_icon` resource reference in the template (noted, non-fatal).
-CI debug-export job: added in the same Task-5 workflow commit; run record (URL, artifact, CI APK
-SHA256/sizes, cert) appended here after the first green run.
+CI debug-export job (same Task-5 workflow): first green run **50267277978**
+https://github.com/lya171280-cmd/coastal-racer/actions/runs/50267277978 (2026-12-18T09:33:15Z→09:34:31Z;
+android job 73 s, import job 62 s, both **success**; image ubuntu24 `20261129.29.1`; Godot
+`4.8.stable.official.6b1d9928d`; Temurin 17.0.21.1+2). Two diagnosed failures preceded it:
+`50266749552` (sdkmanager `--licenses` SIGPIPE under `pipefail` → fixed `10c8139…`) and
+`50267063339` (keytool `:env` KP not exported → fixed `5f81f17…`). CI APK: **142,823,123 bytes**,
+SHA256 `7bbf632c8045e88d660f49cc89cb2dd24c48c943513b4315b6eaa499775de4c3` (differs from local only by
+the ephemeral cert/timestamps); badging identical (package/minSdk 24/target 36/compile 36/arm64-v8a);
+`apksigner` PASS, cert SHA-256 `5454973c17824e213dab30b95e060022d538a5f4ca056a2f1c989ab9ea998399`.
+Artifact `debug-apk-5f81f170…` id **17211594725** (142,003,212 B zip, 14-day retention), containing the
+APK + verification-report/badging/apksigner/export/import logs. Cache: downloads cache-hit demonstrated
+(download step skipped on later runs; ~1.35 GB cache).
 
 ## 7. Evidence status roll-up
 
@@ -150,6 +160,5 @@ SHA256/sizes, cert) appended here after the first green run.
   template config.gradle (compile/target 36, AGP 8.13.2, wrapper 8.14.5).
 - **HISTORICAL:** Blender GLB round-trip triangle match (prior audit session); prior headless/llvmpipe smoke renders.
 - **PENDING:** ffmpeg (unpinned, absent in sandbox); Gradle-path preset enablement + first Gradle build
-  (versions recorded in §6; template path used meanwhile); CI debug-export first run + cache-hit timing
-  (initial import CI green: run 50263876763); per-asset Blender round-trip records; workstation
-  confirmation detail (Phase-2 gate).
+  (versions recorded in §6; template path used meanwhile); per-asset Blender round-trip records;
+  workstation confirmation detail (Phase-2 gate). CI debug-export + cache-hit demonstrated (run 50267277978, §6).
