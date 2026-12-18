@@ -1,0 +1,48 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WARNING: Screen-space ambient occlusion (SSAO) is only available when using the Forward+ or Compatibility renderers.
+     at: environment_set_ssao (servers/rendering/storage/environment_storage.cpp:700)
+     GDScript backtrace (most recent call first):
+         [0] apply_quality (res://scripts/graphics_manager.gd:30)
+         [1] _build_environment (res://scripts/race_builder.gd:101)
+         [2] _ready (res://scripts/race_builder.gd:16)
+         [3] _setup (res://docs/evidence/phase1/renderer_ab/benchmark_harness.gd:67)
+         [4] _process (res://docs/evidence/phase1/renderer_ab/benchmark_harness.gd:84)
+QUALITY_APPLIED: HIGH
+RACE_READY!
+BENCH_START label=mobile_headless method=mobile driver_setting=(default) display=headless adapter=[] cpu=Intel(R) Xeon(R) Processor @ 2.60GHz
+WARNING: Evidence screenshot skipped: headless rendering has no viewport image ('user://evidence/racer_01_start.png').
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _save_evidence_screenshot (res://scripts/race_builder.gd:40)
+         [1] _ready (res://scripts/race_builder.gd:32)
+BENCH_RESULT_BEGIN
+label=mobile_headless
+method=mobile
+rendering_driver_setting=(default)
+display_server=headless
+video_adapter=[]
+cpu=Intel(R) Xeon(R) Processor @ 2.60GHz
+os=Linux 13
+window_size=(64, 64)
+warmup_sec=10.0 measure_sec=20.0
+frames=2899
+frame_ms_median=6.899
+frame_ms_p95=7.232
+frame_ms_mean=6.89997171438427
+frame_ms_var=0.06417767701986
+frame_ms_std=0.25333313446895
+frame_ms_min=4.886
+frame_ms_max=8.887
+fps_from_median=144.94854326714
+frames_over_25ms=0
+frames_over_50ms=0
+primitives_median=0.0 max=0.0
+objects_median=0.0 max=0.0
+draw_calls_median=0.0 max=0.0
+static_mem_max_bytes=411223150
+screenshot=none
+BENCH_RESULT_END
+BENCH_OUT_WRITTEN /home/user/_p1h/results/mobile_headless.txt
+WARNING: 3 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)

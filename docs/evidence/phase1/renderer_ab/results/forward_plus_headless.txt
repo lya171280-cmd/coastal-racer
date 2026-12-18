@@ -1,0 +1,25 @@
+label=forward_plus_headless
+method=forward_plus
+rendering_driver_setting=(default)
+display_server=headless
+video_adapter=[]
+cpu=Intel(R) Xeon(R) Processor @ 2.60GHz
+os=Linux 13
+window_size=(64, 64)
+warmup_sec=10.0 measure_sec=20.0
+frames=2899
+frame_ms_median=6.9
+frame_ms_p95=7.265
+frame_ms_mean=6.90005967575029
+frame_ms_var=0.07842795608006
+frame_ms_std=0.28004991712204
+frame_ms_min=5.315
+frame_ms_max=8.709
+fps_from_median=144.927536231884
+frames_over_25ms=0
+frames_over_50ms=0
+primitives_median=0.0 max=0.0
+objects_median=0.0 max=0.0
+draw_calls_median=0.0 max=0.0
+static_mem_max_bytes=411223222
+screenshot=none
