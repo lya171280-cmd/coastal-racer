@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bm8mqd0au6bw3"
-valid=false
+path="res://.godot/imported/coast_rocks_01.gltf-ee99efd330e31f20a4dc1f6fcbcd201e.scn"
 
 [deps]
 
 source_file="res://assets/vegetation/coast_rocks_01.gltf"
+dest_files=["res://.godot/imported/coast_rocks_01.gltf-ee99efd330e31f20a4dc1f6fcbcd201e.scn"]
 
 [params]
 

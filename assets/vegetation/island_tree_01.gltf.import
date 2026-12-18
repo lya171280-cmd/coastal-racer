@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://r2x8xhwwqvvf"
-valid=false
+path="res://.godot/imported/island_tree_01.gltf-5e1bd3d0a4a62d1e05f8f5c6d73b37eb.scn"
 
 [deps]
 
 source_file="res://assets/vegetation/island_tree_01.gltf"
+dest_files=["res://.godot/imported/island_tree_01.gltf-5e1bd3d0a4a62d1e05f8f5c6d73b37eb.scn"]
 
 [params]
 
