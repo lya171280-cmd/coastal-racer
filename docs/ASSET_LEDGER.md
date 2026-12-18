@@ -101,6 +101,14 @@ Official Poly Haven licence page — **https://polyhaven.com/license**: all asse
 | 3 | 2026-12-18 | Route B gated download: PH dead_tree_trunk 1k set to scratch; 3 texture MD5s PASS; bin gate hash-object == `e58cc7e3…` MATCH; only 3 JPGs copied; duplicate bin discarded | PASS (see #5–#8) | _this commit_ |
 | 4 | 2026-12-18 | Route C sky: PH kloofendal 1k HDR downloaded; MD5+size verified; placed at assets/sky/sky.hdr as LABELLED REPLACEMENT | PASS (see #9) | _this commit_ |
 | 5 | 2026-12-18 | Route C sand: PH aerial_sand 2k pair downloaded; MD5+size verified; blobs match toolkit corroboration; placed as sand_color.jpg/sand_normal.jpg LABELLED REPLACEMENTS | PASS (see #10) | _this commit_ |
-| 6 | — | pending (clean-import verification; see below) | — | — |
+| 6 | 2026-12-18 | Verification gate: CI clean import (disposable) + strict-gate re-proof + local incremental import + headless title/race runs + Xvfb screenshots. **0 missing-resource/load() errors for all 10 paths.** Race runtime shows 7 pre-existing T1.7 defects (sky_panorama type assignment — file loads, assignment rejects CompressedTexture2D; audio ordering ×2; countdown parenting; look_at; screenshot save_png path ×2) — none are missing-resource errors and none are recovery-caused. Local import generated 6 `.import` sidecars (untracked, removed after verification; CI regenerates them; not committed per step specs). | PASS with T1.7 defects documented (see evidence below) | CI-strict `92d70d3…` + this docs commit |
 
 *Ledger v1 created in Phase 1 Task 6. Rows are completed step-by-step with actual verified hashes; the step commit SHAs are recorded in `docs/PHASE1_PROGRESS.md` (T1.6 row) after each verified push.*
+
+## Step 6 evidence (2026-12-18)
+
+- **CI clean import, allowlist still present:** run **50270120451** (Step-5 SHA `418d985…`) import.log — **ERROR total 0, WARNING total 0** (327 lines). Both jobs success.
+- **CI strict gate:** allowlist removed from both gates in `92d70d3da3e3a70c26f723739b3b12aa6672dfa7`; run **50270416148 SUCCESS**, import.log **ERROR total 0** again — now with zero required.
+- **Local incremental import** (pinned Godot 4.8, cache restored from verified Phase-0 bundle, sandbox HOME): exit 0, **ERROR 0**; log shows sky.hdr/sand_*/dead_tree textures scanned + reimported. (Clean-import authority remains CI per sandbox RAM limits.)
+- **Headless title run:** 0 ERRORs (ran to timeout kill = healthy idle). **Headless race run:** `RACE_READY!` reached; 7 ERROR lines, all T1.7 baseline defects listed in the log row — **zero** missing-resource errors (sky.hdr loads as CompressedTexture2D; sand loads pass `if` guards; all glTF buffers/images resolve).
+- **Xvfb screenshots** (llvmpipe software GL, 854×480 — smaller than the project's design window, hence title text crop): `docs/evidence/phase1/task6_step6_race_xvfb.png` (race running: HUD LAP 1/3, countdown 3, 8 km/h; world dark because the sky_panorama assignment defect leaves the fallback sky — T1.7) and `task6_step6_title_xvfb.png`. External `scrot` capture; the in-engine screenshot path (`/home/user/shots/…`) is still the T1.7 defect.
