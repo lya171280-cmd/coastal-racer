@@ -108,38 +108,48 @@ Exact headless title/race run invocations and the gdUnit4 command are **PENDING 
 record the exact commands + outputs here when first executed. Until then, no run command beyond `--import` above is
 claimed as verified for this project.
 
-## 6. Android ARM64 debug export (procedure — first real-preset run PENDING)
+## 6. Android ARM64 debug export (preset committed Task 5; CI run record appended after first green run)
 
-Current `export_presets.cfg` (529 B) is an incomplete skeleton and must **not** be used; the complete preset is
-Task T1.5 (arm64-only, ETC2/ASTC on, package `com.coastal.racer`, preset name "Android Debug" per strategy §3).
-Procedure once T1.5 lands (CI form; workstation uses its local debug keystore instead of the ephemeral one):
+Committed preset `export_presets.cfg` → **"Android Debug"**: template-APK path
+(`gradle_build/use_gradle_build=false`, `gradle_build/export_format=0` = APK), `arm64-v8a` only,
+ETC2/ASTC via project setting `textures/vram_compression/import_etc2_astc=true` (already on),
+`package/unique_name="com.coastal.racer"`, name "Coastal Racer", `version/code=1`, `version/name="0.3.0"`,
+`package/signed=true`, `screen/orientation=0` (preserved), export path `_builds/coastal_racer_phase1_debug.apk`.
+**All `keystore/*` fields are EMPTY in git.** At export time the debug keystore is supplied only via
+`GODOT_ANDROID_KEYSTORE_DEBUG_PATH` / `_USER` / `_PASSWORD` env vars pointing at an **ephemeral debug-only
+keystore generated outside the repo** (local scratch / CI runner temp, random in-process password, never
+printed, committed, or uploaded). No release signing anywhere (approved item J).
 
-```bash
-# 0. Toolchain per §2/§3. Debug keystore exists OUTSIDE the repo (CI: generated in-job, throwaway).
-keytool -genkeypair -keystore "$DEBUG_KEYSTORE" -alias debug -keyalg RSA -keysize 2048 \
-        -validity 10000 -storepass:env DEBUG_STORE_PASSWORD -keypass:env DEBUG_KEY_PASSWORD -dname "CN=Coastal Racer Debug"
-# 1. Export (editor settings point at $DEBUG_KEYSTORE in-job / local config; nothing secret in git):
-"$GODOT_BIN" --headless --export-debug "Android Debug" _builds/coastal_racer_phase1_debug.apk
-# 2. Verify — both must pass; record outputs as Phase-1 evidence:
-"$ANDROID_HOME/build-tools/36.1.0/aapt2" dump badging _builds/coastal_racer_phase1_debug.apk \
-  | grep -E "package:|compileSdkVersion|targetSdkVersion|native-code"   # expect arm64-v8a, SDK 36
-"$ANDROID_HOME/build-tools/36.1.0/apksigner" verify --print-certs _builds/coastal_racer_phase1_debug.apk  # expect PASS (debug cert)
-# 3. At this first real export, record here: template minSdk (badging/generated preset),
-#    resolved AGP version (generated build files), export duration. (Phase-0 open items.)
-```
+Actual template SDK/tool versions (recorded, not guessed): template `config.gradle` →
+compileSdk **36**, minSdk **24**, targetSdk **36**; AGP **8.13.2**; Gradle wrapper **8.14.5**.
+Gradle-build path is **not enabled in this preset yet** (explicit deferral, not silent): the template's
+`org.gradle.jvmargs=-Xmx4536m` exceeds the 1.9 GiB sandbox, and the template-APK path already satisfies the
+Phase-1 acceptance (debug-signed APK + badging + `apksigner`). Enabling Gradle is a follow-up preset change.
 
-Phase-0 smoke notes (HISTORY, not a substitute): the **template-APK** path of a minimal scratch project completed
-exit 0 with arm64/SDK-36 badging but was **unsigned** (`apksigner` correctly fails it); the **Gradle-path** first
-build reached `Starting gradle build…` then hit the sandbox-safe timebox during cold dependency resolution
-(root-caused in `PHASE0_TOOLCHAIN_BLOCKERS.md`). A debug-**signed** APK from the real preset has **not yet** been
-produced — that is exactly acceptance item T1.5/T1.13. Release signing never happens in CI or git.
+**Local verification (2026-12-18, sandbox; incremental import over the Phase-0 cached `.godot/` restored
+locally from the verified backup bundle — clean-import evidence remains the CI run `50263876763`):**
+import exit 0 (13 local ERROR lines incl. the sandbox `~/.config` file quirk + known missing
+`dead_tree_trunk.bin`); export exit **0** (`Signing debug APK… Signed`, `[ DONE ] export`).
+APK `_builds/coastal_racer_phase1_debug.apk`: **142,823,123 bytes**, SHA256
+`b04dd080a3fbb99a76bb8b3fdbefd35dc219d8634ae84245a0ec57d0fec6a572`.
+`aapt2 dump badging`: `package: name='com.coastal.racer' versionCode='1' versionName='0.3.0'`
+compileSdkVersion='36', minSdkVersion='24', targetSdkVersion='36', `native-code: 'arm64-v8a'` (only ABI;
+`lib/arm64-v8a/` present, no armeabi/x86 libs). `apksigner verify --print-certs` → **exit 0**, Signer #1
+DN `CN=Coastal Racer Debug`, cert SHA-256 `0b663cc12f775052f7feb16f9e5584f7b89ef2b5f21e5cd34ff2a9c8836c9f8f`
+(ephemeral local cert — the CI cert will differ). One cosmetic `aapt2` warn: missing
+`mipmap/themed_icon` resource reference in the template (noted, non-fatal).
+CI debug-export job: added in the same Task-5 workflow commit; run record (URL, artifact, CI APK
+SHA256/sizes, cert) appended here after the first green run.
 
 ## 7. Evidence status roll-up
 
 - **VERIFIED:** Godot binary; templates installed + located; Temurin JDK 17.0.21.1+2; cmdline-tools 12.0;
   platform-36 rev2; build-tools 36.1.0; platform-tools 37.0.3; Blender 4.5.9 background/`bpy`/`ldd`;
-  template wrapper Gradle 8.14.5 reached; template-APK smoke badging (arm64-v8a, compile/target SDK 36).
+  template wrapper Gradle 8.14.5 reached; template-APK smoke badging (arm64-v8a, compile/target SDK 36);
+  real-preset debug-signed APK local verification 2026-12-18 (§6) incl. minSdk 24 from the APK itself +
+  template config.gradle (compile/target 36, AGP 8.13.2, wrapper 8.14.5).
 - **HISTORICAL:** Blender GLB round-trip triangle match (prior audit session); prior headless/llvmpipe smoke renders.
-- **PENDING:** ffmpeg (unpinned, absent in sandbox); Gradle-path first build completion; debug-signed real-preset APK;
-  CI workflow + first-run timings; template minSdk + AGP exact versions; per-asset Blender round-trip records;
-  workstation confirmation detail (Phase-2 gate).
+- **PENDING:** ffmpeg (unpinned, absent in sandbox); Gradle-path preset enablement + first Gradle build
+  (versions recorded in §6; template path used meanwhile); CI debug-export first run + cache-hit timing
+  (initial import CI green: run 50263876763); per-asset Blender round-trip records; workstation
+  confirmation detail (Phase-2 gate).
