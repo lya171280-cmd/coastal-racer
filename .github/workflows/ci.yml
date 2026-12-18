@@ -119,6 +119,19 @@ jobs:
           test "${IMPORT_EXIT:-1}" = "0"
           test "$total" = "0"
 
+      # gdUnit4 smoke tests (Task T1.10): genuine headless runner, exactly one framework.
+      # Fails on any SCRIPT ERROR line or runner exit!=0 (100=errors/failures, 101=orphans in gdUnit4).
+      - name: Run gdUnit4 smoke tests (headless)
+        run: |
+          set -uo pipefail
+          echo "gdunit-start $(date -u +%FT%TZ)" | tee gdunit.log
+          "$GODOT_BIN" --headless --audio-driver Dummy --path . -s res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests >> gdunit.log 2>&1
+          code=$?
+          echo "gdunit-exit:$code" >> gdunit.log
+          tail -60 gdunit.log
+          if grep -q "SCRIPT ERROR" gdunit.log; then echo "::error::SCRIPT ERROR lines in gdUnit run:"; grep "SCRIPT ERROR" gdunit.log | head -20; exit 1; fi
+          test "$code" = "0"
+
       - name: Upload import log + diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -126,6 +139,7 @@ jobs:
           name: import-log-${{ github.sha }}
           path: |
             import.log
+            gdunit.log
             ci-versions.txt
           if-no-files-found: warn
           retention-days: 14
