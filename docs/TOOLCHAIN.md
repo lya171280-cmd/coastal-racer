@@ -18,6 +18,7 @@ A SHA256 mismatch on any download = stop; never proceed on a mismatched artifact
 |---|---|---|---|---|
 | Godot | `4.8.stable.official.6b1d9928d` | `https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip` | `df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893` | **VERIFIED** `--version` exit 0 |
 | Godot export templates | `4.8.stable` (`version.txt`), 36 files | `https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz` | `b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78` | **VERIFIED** installed to `~/.local/share/godot/export_templates/4.8.stable/`, located by Godot in export smoke |
+| gdUnit4 (test framework — exactly one) | `7.0.0` (`plugin.cfg`) at master commit `8b89208a1be482848be3296e4bf70d43f1d5a530` (2026-12-15) | `https://github.com/godot-gdunit-labs/gdUnit4` (official source; MIT licence in `addons/gdUnit4/LICENSE`); tarball `https://codeload.github.com/godot-gdunit-labs/gdUnit4/tar.gz/8b89208a1be482848be3296e4bf70d43f1d5a530`. Latest release v6.2.3 supports ≤ Godot 4.7.1 per upstream compat table, so this v7-line master pin (table: Godot 4.7/4.7.1/4.8.dev7) is used and verified empirically on the exact pinned Godot build | `2ed2579be3ad12fd70d9e54310fb67a8a0d78dc70c658bcbbf9fd05ffd2a2cd0` (tarball SHA256) | **VERIFIED local** (Task 10, 2026-12-18): `addons/gdUnit4` copied in; headless runner 5/5 PASSED exit 0, 0 script ERRORs (§5). CI evidence appended after the CI-integration commit |
 | Temurin JDK | `17.0.21.1+2` (openjdk 17.0.21.1 LTS) | Adoptium `https://api.adoptium.net/v3/binary/latest/17/ga/linux/x64/jdk/hotspot/normal/eclipse` — **floating URL: pin is the SHA256**; if Adoptium serves a newer point release the SHA will differ → stop and re-pin deliberately | `0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4` | **VERIFIED** `java -version`/`javac` under Temurin 17 |
 | Android cmdline-tools | `12.0` (build `11076708`) | `https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip` | `2d2d50857e4eb553af5a6dc3ad507a17adf43d115264b1afc116f95c92e5e258` | **VERIFIED** `sdkmanager --version` → 12.0 (under Temurin 17); `--licenses` exit 0 |
 | Android SDK platform | `platforms;android-36` rev 2 | sdkmanager (Google repository, package-managed) | n/a (sdkmanager-enforced) | **VERIFIED** `--list_installed` |
@@ -104,9 +105,18 @@ xvfb-run "$GODOT_BIN" --headless --import
 # The committed .godot/ cache is NEVER restored for this job: a clean import is the evidence.
 ```
 
-Exact headless title/race run invocations and the gdUnit4 command are **PENDING wiring** (Tasks T1.7/T1.10/T1.13);
-record the exact commands + outputs here when first executed. Until then, no run command beyond `--import` above is
-claimed as verified for this project.
+Exact headless run invocations (executed and output-checked in Task 10, 2026-12-18, after the three
+defect fixes recorded in `PHASE1_PROGRESS.md` T1.10; both exit 0 with **0 `ERROR` lines**):
+
+```bash
+"$GODOT_BIN" --headless --audio-driver Dummy --path . --quit-after 600                       # title (main scene)
+"$GODOT_BIN" --headless --audio-driver Dummy --path . res://scenes/race.tscn --quit-after 900 # race scene
+# gdUnit4 smoke tests — exactly ONE framework (Task 10; suites in res://tests):
+"$GODOT_BIN" --headless --audio-driver Dummy --path . -s res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests
+# Recorded local result: exit 0 — "5 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped |
+# 0 orphans", 0 SCRIPT ERROR lines. Reports go to reports/ (gitignored; CI uploads the log).
+# CI runs the same command in the `import` job right after the clean-import gate (Task 10 CI commit).
+```
 
 ## 6. Android ARM64 debug export (preset committed Task 5; CI run record appended after first green run)
 
