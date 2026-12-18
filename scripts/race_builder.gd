@@ -35,18 +35,23 @@ func _ready():
 
 func _build_environment():
 	# sky + light!
-	var sky_mat = ProceduralSkyMaterial.new()
-	# HDRI sky (AAA library!)!
-	var hdri = load("res://assets/sky/sky.hdr")
-	if hdri:
-		var sky_pan = PanoramaSkyMaterial.new()
-		sky_pan.sky_panorama = hdri
-		var sky2 = Sky.new()
-		sky2.sky_material = sky_pan
-	sky_mat.sky_top_color = Color(0.35, 0.55, 0.85)
-	sky_mat.sky_horizon_color = Color(0.75, 0.82, 0.92)
 	var sky = Sky.new()
-	sky.sky_material = sky_mat
+	# HDRI sky (recovered Poly Haven kloofendal 1k replacement — docs/ASSET_LEDGER.md #9)!
+	var hdri = load("res://assets/sky/sky.hdr")
+	if hdri == null:
+		push_error("Missing sky resource 'res://assets/sky/sky.hdr' — procedural sky fallback used. See docs/ASSET_LEDGER.md #9.")
+	else:
+		var sky_pan = PanoramaSkyMaterial.new()
+		# Godot 4.8 property is 'panorama' (the old 'sky_panorama' name caused the
+		# "Invalid assignment ... 'sky_panorama'" SCRIPT ERROR for any texture type).
+		# The imported CompressedTexture2D is accepted directly (verified Task 7).
+		sky_pan.panorama = hdri
+		sky.sky_material = sky_pan
+	if sky.sky_material == null:
+		var sky_mat = ProceduralSkyMaterial.new()
+		sky_mat.sky_top_color = Color(0.35, 0.55, 0.85)
+		sky_mat.sky_horizon_color = Color(0.75, 0.82, 0.92)
+		sky.sky_material = sky_mat
 	var env = Environment.new()
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
