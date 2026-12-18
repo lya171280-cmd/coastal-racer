@@ -386,20 +386,30 @@ func _countdown_ui():
 	lbl.name = "Countdown"
 	lbl.position = Vector2(580, 300)
 	lbl.add_theme_font_size_override("font_size", 96)
-	add_child(lbl)
-	var hud_layer = get_node("HUD")
+	# Parent ONCE under HUD (CanvasLayer in race.tscn); fall back to self only
+	# if HUD is absent. (Old code added to Race first, then HUD.add_child(lbl)
+	# failed: "Can't add child 'Countdown' to 'HUD', already has a parent 'Race'".)
+	var hud_layer = get_node_or_null("HUD")
 	if hud_layer:
 		hud_layer.add_child(lbl)
+	else:
+		push_warning("HUD node not found in race scene — Countdown label parented to Race root instead.")
+		add_child(lbl)
 	# countdown timer!
 	var t = 3
 	while t > 0:
+		if not is_instance_valid(lbl):
+			return
 		lbl.text = str(t)
 		await get_tree().create_timer(1.0).timeout
 		t -= 1
+	if not is_instance_valid(lbl):
+		return
 	lbl.text = "GO!"
 	flow.racing = true
 	await get_tree().create_timer(1.0).timeout
-	lbl.queue_free()
+	if is_instance_valid(lbl):
+		lbl.queue_free()
 
 func _finish_race():
 	var pos = flow.player_pos
