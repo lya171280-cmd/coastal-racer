@@ -200,6 +200,7 @@ jobs:
         run: |
           set -euo pipefail
           KP="$(openssl rand -hex 20)"
+          export KP
           echo "::add-mask::$KP"
           keytool -genkeypair -keystore "$RUNNER_TEMP/ephemeral-debug.keystore" -alias androiddebugkey \
             -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Coastal Racer Debug" \
