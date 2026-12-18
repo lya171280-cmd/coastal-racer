@@ -47,29 +47,29 @@ Official Poly Haven licence page — **https://polyhaven.com/license**: all asse
 - **Source:** official Poly Haven `dead_tree_trunk` **glTF 1k** files — https://polyhaven.com/a/dead_tree_trunk · files endpoint https://api.polyhaven.com/files/dead_tree_trunk → `gltf/1k` include texture `dead_tree_trunk_diff_1k.jpg` (https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dead_tree_trunk/dead_tree_trunk_diff_1k.jpg)
 - **Licence evidence:** PH CC0 — https://polyhaven.com/license
 - **Expected MD5:** `fe92c64532d4684d3239f6edc7733192` · **Expected size:** 713,480 B
-- **Verdict:** CONDITIONAL → CLEARED only if the #8 hash gate passes
-- **Actual verified:** _pending Step 3_
+- **Verdict:** CLEARED (2026-12-18, Step 3 gate MATCH — see #8)
+- **Actual verified:** DOWNLOADED 2026-12-18 (Step 3) from official PH 1k set into scratch; MD5 `fe92c64532d4684d3239f6edc7733192` + size 713,480 B verified; shipped only after #8 gate MATCH. **VERIFIED original.**
 
 ### #6 — `assets/vegetation/textures/dead_tree_trunk_nor_gl_1k.jpg` · ORIGINAL (gated download) · Step 3
 - **Source:** same official 1k set — https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dead_tree_trunk/dead_tree_trunk_nor_gl_1k.jpg
 - **Licence evidence:** PH CC0 — https://polyhaven.com/license
 - **Expected MD5:** `28992c1123371ae1899e49360953c846` · **Expected size:** 1,053,075 B
-- **Verdict:** CONDITIONAL → CLEARED only if the #8 hash gate passes
-- **Actual verified:** _pending Step 3_
+- **Verdict:** CLEARED (2026-12-18, Step 3 gate MATCH — see #8)
+- **Actual verified:** DOWNLOADED 2026-12-18 (Step 3); MD5 `28992c1123371ae1899e49360953c846` + size 1,053,075 B verified; shipped after #8 gate MATCH. **VERIFIED original.**
 
 ### #7 — `assets/vegetation/textures/dead_tree_trunk_arm_1k.jpg` · ORIGINAL (gated download) · Step 3
 - **Source:** same official 1k set — https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dead_tree_trunk/dead_tree_trunk_arm_1k.jpg
 - **Licence evidence:** PH CC0 — https://polyhaven.com/license
 - **Expected MD5:** `548a72849ce709a9f38fa06776732a07` · **Expected size:** 724,384 B
-- **Verdict:** CONDITIONAL → CLEARED only if the #8 hash gate passes
-- **Actual verified:** _pending Step 3_
+- **Verdict:** CLEARED (2026-12-18, Step 3 gate MATCH — see #8)
+- **Actual verified:** DOWNLOADED 2026-12-18 (Step 3); MD5 `548a72849ce709a9f38fa06776732a07` + size 724,384 B verified; shipped after #8 gate MATCH. **VERIFIED original.**
 
 ### #8 — GATE (not a shipped file): downloaded `dead_tree_trunk.bin` identity · Step 3
 - **Source:** official PH 1k set companion — https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/dead_tree_trunk/dead_tree_trunk.bin (the `.bin` is shared across glTF editions; PH API lists MD5 `2a2b05e67a5c51fba5fc7591a7857957`, 2,293,788 B, identical for 1k/2k/4k/8k entries)
 - **Gate:** `git hash-object <downloaded bin>` **must equal** `e58cc7e3acf9f71b72c108e29025124e494cd226` (the #4 Route-A blob). Corroboration: MD5 `2a2b05e67a5c51fba5fc7591a7857957`. Companion glTF JSON (1k) PH MD5 `7bbf9fc9fdf61b50ed0495a29c03ecab`, 2,812 B.
 - **On MATCH:** #5–#7 are same-source originals — copy only the three JPGs into the repo; the downloaded duplicate `.bin` is discarded (the history bin from Step 2 ships).
 - **On MISMATCH:** STOP Step 3 and report the exact mismatch. No textures ship; no substitute is improvised.
-- **Actual verified:** _pending Step 3_
+- **Actual verified:** GATE PASS 2026-12-18 (Step 3): downloaded bin MD5 `2a2b05e67a5c51fba5fc7591a7857957` (2,293,788 B) and `git hash-object` = `e58cc7e3acf9f71b72c108e29025124e494cd226` == #4 Route-A blob **EXACT MATCH**. Downloaded gltf (MD5 `7bbf9fc9…`, 2,812 B) buffers/images identical to coastal glTF. Duplicate downloaded bin discarded from scratch; history bin ships. **GATE CLEARED.**
 
 ### #9 — `assets/sky/sky.hdr` · ⚠️ LABELLED REPLACEMENT (original never existed in Git) · Step 4
 - **Source:** official Poly Haven HDRI **kloofendal_48d_partly_cloudy_puresky**, **1k** `.hdr` — https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky · https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_48d_partly_cloudy_puresky_1k.hdr (files endpoint: https://api.polyhaven.com/files/kloofendal_48d_partly_cloudy_puresky). Referenced by `scripts/race_builder.gd` (`res://assets/sky/sky.hdr`).
@@ -98,6 +98,7 @@ Official Poly Haven licence page — **https://polyhaven.com/license**: all asse
 | 0 | 2026-12-18 | Ledger created (this file) before any recovery; preflight: start SHA `9294b7b…` verified; historical blobs @`3171917` read via `git ls-tree` — all four match expected SHA-1s; glTF byteLengths match expected sizes; destinations confirmed absent; PH files-API metadata re-fetched live (dead_tree 1k / kloofendal 1k / aerial_sand 2k MD5s+sizes all match this ledger) | PRECONDITIONS PASS | _this commit_ |
 | 1 | 2026-12-18 | Route A rocks restored from @`3171917d…`: boulder_01.bin + coast_rocks_01.bin; hash-object + size + glTF byteLength all verified | PASS (see #1/#2) | _this commit_ |
 | 2 | 2026-12-18 | Route A trees restored from @`3171917d…`: island_tree_01.bin + dead_tree_trunk.bin; hash-object + size + glTF byteLength verified | PASS (see #3/#4) | _this commit_ |
-| 3–6 | — | pending | — | — |
+| 3 | 2026-12-18 | Route B gated download: PH dead_tree_trunk 1k set to scratch; 3 texture MD5s PASS; bin gate hash-object == `e58cc7e3…` MATCH; only 3 JPGs copied; duplicate bin discarded | PASS (see #5–#8) | _this commit_ |
+| 4–6 | — | pending | — | — |
 
 *Ledger v1 created in Phase 1 Task 6. Rows are completed step-by-step with actual verified hashes; the step commit SHAs are recorded in `docs/PHASE1_PROGRESS.md` (T1.6 row) after each verified push.*
