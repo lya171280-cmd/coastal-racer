@@ -107,24 +107,17 @@ jobs:
           echo "IMPORT_EXIT=$code" >> "$GITHUB_ENV"
           tail -50 import.log
 
-      # Gate: fail on non-zero import exit OR any unapproved ERROR:.
-      # Reviewed allowlist (remove at Task T1.6 asset recovery): the ONLY approved errors are
-      # the known missing-binary block for res://assets/vegetation/dead_tree_trunk.bin
-      # (first CI run 50263633793: exactly these 5 lines, import exit 0). The three generic
-      # cascade lines are approved ONLY as part of this block — any other file's
-      # "Error importing 'res://...'" line is unapproved and fails the job, so a new broken
-      # asset cannot hide behind this allowlist.
+      # Gate: fail on non-zero import exit OR any ERROR:.
+      # The T1.6 dead-tree allowlist was REMOVED here after asset recovery (Step 6):
+      # clean-import ERROR total proven 0 on run 50270120451, so zero is required now.
       - name: Gate on exit code + ERROR count
         run: |
           set -uo pipefail
-          approved_re='Binary file not found: res://assets/vegetation/dead_tree_trunk\.bin|Error importing .res://assets/vegetation/dead_tree_trunk\.gltf.|Condition "err != OK" is true\. Returning: (ERR_PARSE_ERROR|err)\b'
           total="$(grep -c 'ERROR:' import.log || true)"
-          unapproved="$(grep 'ERROR:' import.log | grep -cvE "$approved_re" || true)"
-          approved=$((total - unapproved))
-          echo "import exit: ${IMPORT_EXIT:-missing} | ERROR total: $total | approved (known missing dead_tree_trunk.bin): $approved | unapproved: $unapproved"
+          echo "import exit: ${IMPORT_EXIT:-missing} | ERROR total: $total (zero required; allowlist removed at T1.6)"
           echo "--- all ERROR lines ---"; grep 'ERROR:' import.log | head -50 || true
           test "${IMPORT_EXIT:-1}" = "0"
-          test "$unapproved" = "0"
+          test "$total" = "0"
 
       - name: Upload import log + diagnostics
         if: always()
@@ -240,12 +233,11 @@ jobs:
       - name: Gate on exit code + ERROR count
         run: |
           set -uo pipefail
-          approved_re='Binary file not found: res://assets/vegetation/dead_tree_trunk\.bin|Error importing .res://assets/vegetation/dead_tree_trunk\.gltf.|Condition "err != OK" is true\. Returning: (ERR_PARSE_ERROR|err)\b'
           total="$(grep -c 'ERROR:' import.log || true)"
-          unapproved="$(grep 'ERROR:' import.log | grep -cvE "$approved_re" || true)"
-          echo "import exit: ${IMPORT_EXIT:-missing} | ERROR total: $total | approved (known missing dead_tree_trunk.bin): $((total - unapproved)) | unapproved: $unapproved"
+          echo "import exit: ${IMPORT_EXIT:-missing} | ERROR total: $total (zero required; allowlist removed at T1.6)"
+          echo "--- all ERROR lines ---"; grep 'ERROR:' import.log | head -50 || true
           test "${IMPORT_EXIT:-1}" = "0"
-          test "$unapproved" = "0"
+          test "$total" = "0"
 
       - name: Export debug APK (actual preset)
         run: |
