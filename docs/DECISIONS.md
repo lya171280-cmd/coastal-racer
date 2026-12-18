@@ -151,3 +151,22 @@ No gameplay behaviour, renderer (`forward_plus`, D1), or terrain-engine state (D
 **Keep gdUnit4 as the sole test framework.** Add future tests as `res://tests/test_*.gd` suites extending `GdUnitTestSuite` with `test_*` functions and run the recorded command locally + via CI before merging. Do not add a second framework.
 
 *Recorded 2026-12-18 during Phase 1 Task 10 (T1.10). T1.9 (terrain GUI test) remains BLOCKED and open per D2 — unaffected by this decision.*
+
+## D4 — Plugin shortlist staging: copied **disabled**, none adopted (Task 11)
+
+| | |
+|---|---|
+| **Status** | 🟡 **STAGED — DISABLED** (2026-12-18, Phase 1 Task 11 / T1.11). Four candidate plugins are copied into `addons/` but **none is enabled or integrated**. This is staging for later isolated gates, not adoption or compatibility proof. |
+| **Staged (verified pins)** | ProtonScatter `4.2.0` @`7198cc0…` (MIT), PhantomCamera `0.12.1.1` @`eca3b05…` (MIT), JoltKit `1.0.0` (release zip, upstream-SHA-verified, MIT), GEVP pack @`c392257…` (MIT, no `plugin.cfg` by design). Full inventory, artefact SHA-256s, exclusions, and per-plugin gates: `docs/PLUGIN_SHORTLIST.md`. |
+| **Excluded** | Terrain3D (T1.9 BLOCKED — D2 unchanged) and HTerrain (licence unverified — D2 unchanged) were **not** copied. LimboAI/Beehave/State Charts not in this task. |
+| **Production state** | `project.godot` unchanged by this task (no enablement); renderer `forward_plus` (D1); gdUnit4 remains the only test framework (D3, still 5/5 green with the staged folders present). |
+| **Evidence collected** | Local: clean import 0 ERRORs, gdUnit 5/5 exit 0, title/race runs 0 ERRORs — all with plugins disabled. CI run **50293305930** on `5556562841d2d6910a09dca38deff3d2d0a5af52`: both jobs SUCCESS (import gate + gdUnit step + Android Debug export). |
+
+Adoption rule unchanged: a plugin may be enabled only after passing its
+isolated matrix gate (P1 ProtonScatter ≥500-instance scatter, Phase 4; P2
+PhantomCamera chase-rig tracking/FOV, Phase 3; P3 JoltKit must *beat*
+engine-default Jolt in the Phase-3 A/B — loading alone earns nothing; P4 GEVP
+winner-takes-all vehicle A/B vs `VehicleBody3D`, loser removed). Record any
+adoption as a new dated entry superseding the relevant part of D4.
+
+*Recorded 2026-12-18 during Phase 1 Task 11 (T1.11). T1.9 remains BLOCKED (D2); T1.10 remains DONE (D3) — both unaffected.*
