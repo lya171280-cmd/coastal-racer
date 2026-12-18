@@ -427,10 +427,23 @@ func _finish_race():
 func _build_camera():
 	var cam = Camera3D.new()
 	cam.name = "ChaseCam"
-	cam.position = player.position + Vector3(0, 6, 12)
-	cam.look_at(player.position, Vector3.UP)
-	cam.current = true
 	add_child(cam)
+	cam.position = player.position + Vector3(0, 6, 12)
+	_look_at_safely(cam, player.position)
+	cam.current = true
+
+func _look_at_safely(node: Node3D, target: Vector3) -> void:
+	# look_at() requires the node inside the tree; look_at_from_position()
+	# works regardless. Still guard null nodes and coincident targets
+	# (orientation undefined) with a loud warning instead of an engine ERROR.
+	if node == null:
+		push_warning("look_at skipped: node is null.")
+		return
+	var from = node.global_position if node.is_inside_tree() else node.position
+	if from.distance_to(target) < 0.01:
+		push_warning("look_at skipped: node position and target coincide at %s (no valid orientation)." % from)
+		return
+	node.look_at_from_position(from, target, Vector3.UP)
 
 func _build_touch_ui():
 	# HUD built in hud.gd attached via scene!
@@ -446,7 +459,7 @@ func _process(delta):
 	if cam and player:
 		var target_pos = player.position + player.global_transform.basis.z * 12 + Vector3(0, 6, 0)
 		cam.position = cam.position.lerp(target_pos, 0.08)
-		cam.look_at(player.position + Vector3(0, 1.5, 0), Vector3.UP)
+		_look_at_safely(cam, player.position + Vector3(0, 1.5, 0))
 	if race_started:
 		race_time += delta
 		# update positions!
