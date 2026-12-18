@@ -17,18 +17,20 @@ func _ready():
 		f.seek(44)
 		stream.data = f.get_buffer(f.get_length() - 44)
 		f.close()
+	else:
+		push_error("Missing music file 'res://assets/audio/music.wav' — music stream will be silent (audio_manager.gd).")
 	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 	stream.loop_end = stream.data.size() / 2
 	music_player.stream = stream
 	music_player.volume_db = -18
-	music_player.play()
 	add_child(music_player)
+	music_player.play()
 	# engine sound (generated loop!)!
 	engine_player = AudioStreamPlayer.new()
 	engine_player.stream = _make_engine_loop()
 	engine_player.volume_db = -12
-	engine_player.play()
 	add_child(engine_player)
+	engine_player.play()
 
 func _make_engine_loop() -> AudioStreamWAV:
 	# synthesize engine hum (procedural!)!
