@@ -13,8 +13,9 @@
 ## Phase 1 deliverables checklist (from DEVELOPMENT_ROADMAP.md §6 Phase 1)
 
 - [x] Branch `phase1/baseline` from current `main` (`a17b3f4…`) — Task 1, verified on GitHub.
-- [ ] Pinned toolchain recipe `docs/TOOLCHAIN.md`: Godot 4.8-stable · Temurin JDK 17 · SDK `platform-36` + `build-tools;36.1.0` · templates 4.8 · Blender pinned version · ffmpeg.
-- [ ] `.gitignore` for caches/builds; untracking committed `.godot/` via `git rm --cached` **at the approved Phase-1 checkpoint only** (files stay on disk, history preserved) — later task, not Task 1.
+- [x] Pinned toolchain recipe `docs/TOOLCHAIN.md` (Task 2, commit `daea4ff0efb7fb657a365eb4a7f84ef4f8e0e995`): Godot 4.8-stable · Temurin JDK 17 · SDK `platform-36` + `build-tools;36.1.0` · templates 4.8 · Blender 4.5.9 LTS default · ffmpeg **PENDING** (unpinned — absent in sandbox, see TOOLCHAIN.md §1).
+- [x] `.gitignore` for caches/builds (Task 2, commit `daea4ff…`; patterns per `GITHUB_SAVE_POLICY.md` §13, each with reason + regeneration in comments).
+- [ ] Untracking committed `.godot/` via `git rm --cached` **at the approved Phase-1 checkpoint only** (files stay on disk, history preserved) — Task T1.4, later; `.godot/` still tracked (138 files) as of Task 2.
 - [ ] Rewritten complete `export_presets.cfg` (arm64, ETC2/ASTC on, signing configuration **without secrets in git**; debug-first per approved item J).
 - [ ] Renderer A/B — Mobile vs Forward+ (same scene, screenshots + frame-time/variance, platform-labelled) → decision in `DECISIONS.md`. No renderer is pre-selected.
 - [ ] Baseline defect fixes blocking truthful testing: screenshot path → `user://evidence/` + mkdir; missing-file guards that log loudly; restore-or-disable broken `.bin` companions; audio ordering; countdown parenting.
@@ -43,9 +44,9 @@ Status key: `DONE` = evidence + verified remote push. `PENDING` = not started. `
 | Task | Status | Commit SHA | Test / verification evidence | Blockers & notes |
 |---|---|---|---|---|
 | T1.1 Verify starting point; create + push `phase1/baseline` | **DONE** | Branch at `a17b3f47073ce9e177cbf82baa5b55273230eb7b` (no new commit — branch pointer only) | `origin/main` = required SHA exactly; tree clean; `ls-remote`: `phase1/baseline` = local HEAD = `main` = `a17b3f4…`; 36 commits; merge-base = base | None |
-| T1.2 Create + push this tracking document | **DONE*** | This commit (SHA recorded in the completion report + next log update; *done only after remote verification*) | Remote file read-back + commit-file list must show only `docs/PHASE1_PROGRESS.md` added | None expected; if push verification fails, status reverts to NOT SAVED |
-| T1.3 Toolchain recipe `docs/TOOLCHAIN.md` + `.gitignore` | PENDING | — | — | Uses Phase-0 pinned versions (`PHASE0_TOOLCHAIN_VERSIONS.txt`) |
-| T1.4 `.godot/` untracking checkpoint (`git rm --cached` only) | PENDING | — | — | Approved (D) for a later Phase-1 checkpoint; **explicitly not Task 1**; local files must remain on disk |
+| T1.2 Create + push this tracking document | **DONE** | `907874f11cc20fff4a9d56e4355d490fba470ce8` | ls-remote + API branch HEAD = `907874f…`; commit added only `docs/PHASE1_PROGRESS.md` (+70); remote file 7,912 B read back; main `a17b3f4…` unchanged | None |
+| T1.3 Toolchain recipe `docs/TOOLCHAIN.md` + `.gitignore` | **DONE** | `daea4ff0efb7fb657a365eb4a7f84ef4f8e0e995` | Preflight branch start `907874f…` clean. All 5 artifact SHA256s/versions cross-checked verbatim vs `PHASE0_TOOLCHAIN_VERSIONS.txt`; ffmpeg absent in sandbox → PENDING. `.godot/` still 138 tracked (no untracking/deletion/`git rm`). Push verified: ls-remote + API branch = local `daea4ff…`, main unchanged `a17b3f4…`; commit files = only `.gitignore` (+49) and `docs/TOOLCHAIN.md` (+145); both read back from GitHub (2,085 B / 12,538 B) | ffmpeg unpinned (pending first need); debug-signed APK + CI first run remain T1.5/T1.13 |
+| T1.4 `.godot/` untracking checkpoint (`git rm --cached` only) | PENDING | — | `.gitignore` entry added in T1.3 does **not** untrack (138 files still tracked, verified) | Approved (D) for this later Phase-1 checkpoint; local files must remain on disk |
 | T1.5 Complete `export_presets.cfg` (arm64/ETC2/ASTC, no secrets) + record template minSdk | PENDING | — | — | minSdk actual to capture at preset creation (Phase-0 open item C-4) |
 | T1.6 Asset recovery per checklist (Routes A/B/C) | PENDING | — | — | Hash-gates mandatory; FAB excluded; 10 files currently absent |
 | T1.7 Baseline defect fixes (evidence path, missing-file guards, `.bin` companions, audio order, countdown) | PENDING | — | — | Headless/Xvfb evidence labelled by platform |
