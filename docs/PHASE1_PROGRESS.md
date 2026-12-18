@@ -1,0 +1,70 @@
+# Phase 1 Progress — Baseline, toolchain, licences & repo hygiene
+
+| | |
+|---|---|
+| **Phase 1 start date** | 2026-12-18 (user authorized Phase 1 start; Task 1 = open baseline branch) |
+| **Base commit SHA** | `a17b3f47073ce9e177cbf82baa5b55273230eb7b` (exact `origin/main` at branch creation — verified before acting; tree clean) |
+| **Branch** | `phase1/baseline` (created from the base commit above, pushed, remote HEAD verified = `a17b3f4…`; 36 commits, complete history) |
+| **Roadmap source** | `DEVELOPMENT_ROADMAP.md` §6 "PHASE 1" + §7 evidence standards (Rev 2.1) |
+| **Approvals basis** | A–L user-approved (see corrected `PHASE0_FINAL_GATE_REVIEW.md` §2). In particular: **B** renderer A/B before any selection; **C** Terrain3D GUI retest with HTerrain fallback on failure; **D** `.godot/` untracking at the appropriate Phase-1 checkpoint via `git rm --cached` only (files stay on disk, no history rewrite) — **not done yet**. |
+
+> **Evidence rule (binding): no task is complete until its evidence exists AND its remote push is verified** (local HEAD = remote branch HEAD, files read back from GitHub). A push that cannot be verified is reported as NOT saved. No task below may be marked done on assertion alone.
+
+## Phase 1 deliverables checklist (from DEVELOPMENT_ROADMAP.md §6 Phase 1)
+
+- [x] Branch `phase1/baseline` from current `main` (`a17b3f4…`) — Task 1, verified on GitHub.
+- [ ] Pinned toolchain recipe `docs/TOOLCHAIN.md`: Godot 4.8-stable · Temurin JDK 17 · SDK `platform-36` + `build-tools;36.1.0` · templates 4.8 · Blender pinned version · ffmpeg.
+- [ ] `.gitignore` for caches/builds; untracking committed `.godot/` via `git rm --cached` **at the approved Phase-1 checkpoint only** (files stay on disk, history preserved) — later task, not Task 1.
+- [ ] Rewritten complete `export_presets.cfg` (arm64, ETC2/ASTC on, signing configuration **without secrets in git**; debug-first per approved item J).
+- [ ] Renderer A/B — Mobile vs Forward+ (same scene, screenshots + frame-time/variance, platform-labelled) → decision in `DECISIONS.md`. No renderer is pre-selected.
+- [ ] Baseline defect fixes blocking truthful testing: screenshot path → `user://evidence/` + mkdir; missing-file guards that log loudly; restore-or-disable broken `.bin` companions; audio ordering; countdown parenting.
+- [ ] Asset recovery executed per `ASSET_RECOVERY_CHECKLIST.md` (Route A → B hash-gate → C CC0) — licences per `ASSET_LICENSE_AUDIT.md`; FAB remains excluded; quarantines (item E) respected.
+- [ ] gdUnit4 wired with 5 smoke tests (exactly one test framework).
+- [ ] Terrain3D GUI retest → terrain-engine decision recorded with evidence (HTerrain fallback if Terrain3D fails its criteria — approved item C).
+- [ ] Shortlist plugins copied **unenabled until their integration phase** (ProtonScatter / PhantomCamera / JoltKit / GEVP; Terrain3D only if retest passes).
+- [ ] `docs/ASSET_LEDGER.md` v1 with quarantine list (roadmap §3).
+- [ ] `DECISIONS.md`: renderer, terrain engine, test framework, Blender version.
+- [ ] CI workflow created on this branch + first-run proofs recorded (per `PHASE0_GITHUB_ACTIONS_READINESS.md`: import 0 ERRORs, debug APK `apksigner` PASS ≤45 min, cache-hit timing, template minSdk recorded at preset creation).
+- [ ] Phase checkpoint (only on user approval): merge to `main` → tag `phase1-baseline-v0.3.0` + bundle + Drive mirror (roadmap §8). **Not part of Task 1.**
+
+## Acceptance checklist (roadmap Phase 1 "Tests & acceptance")
+
+- [ ] Clean clone → import → headless title + race runs with **0 ERRORs**.
+- [ ] Xvfb screenshot saved via the fixed `user://evidence/` path.
+- [ ] Debug-signed APK from the real preset builds; `aapt2` badging OK; `apksigner verify` **PASS**.
+- [ ] gdUnit4 **5/5** headless.
+- [ ] Renderer A/B table + decision recorded in `DECISIONS.md`.
+- [ ] Terrain3D keep/fallback decision recorded with evidence.
+
+## Task log
+
+Status key: `DONE` = evidence + verified remote push. `PENDING` = not started. `BLOCKED` = cannot proceed without the stated item.
+
+| Task | Status | Commit SHA | Test / verification evidence | Blockers & notes |
+|---|---|---|---|---|
+| T1.1 Verify starting point; create + push `phase1/baseline` | **DONE** | Branch at `a17b3f47073ce9e177cbf82baa5b55273230eb7b` (no new commit — branch pointer only) | `origin/main` = required SHA exactly; tree clean; `ls-remote`: `phase1/baseline` = local HEAD = `main` = `a17b3f4…`; 36 commits; merge-base = base | None |
+| T1.2 Create + push this tracking document | **DONE*** | This commit (SHA recorded in the completion report + next log update; *done only after remote verification*) | Remote file read-back + commit-file list must show only `docs/PHASE1_PROGRESS.md` added | None expected; if push verification fails, status reverts to NOT SAVED |
+| T1.3 Toolchain recipe `docs/TOOLCHAIN.md` + `.gitignore` | PENDING | — | — | Uses Phase-0 pinned versions (`PHASE0_TOOLCHAIN_VERSIONS.txt`) |
+| T1.4 `.godot/` untracking checkpoint (`git rm --cached` only) | PENDING | — | — | Approved (D) for a later Phase-1 checkpoint; **explicitly not Task 1**; local files must remain on disk |
+| T1.5 Complete `export_presets.cfg` (arm64/ETC2/ASTC, no secrets) + record template minSdk | PENDING | — | — | minSdk actual to capture at preset creation (Phase-0 open item C-4) |
+| T1.6 Asset recovery per checklist (Routes A/B/C) | PENDING | — | — | Hash-gates mandatory; FAB excluded; 10 files currently absent |
+| T1.7 Baseline defect fixes (evidence path, missing-file guards, `.bin` companions, audio order, countdown) | PENDING | — | — | Headless/Xvfb evidence labelled by platform |
+| T1.8 Renderer A/B + `DECISIONS.md` (renderer part) | PENDING | — | — | Approved process (B); sandbox is headless llvmpipe only — numbers labelled, never performance proof |
+| T1.9 Terrain3D GUI retest + decision (HTerrain fallback) | PENDING | — | — | Known Terrain3D errors open until GUI retest; needs GUI-capable environment |
+| T1.10 gdUnit4 + 5 smoke tests | PENDING | — | — | Exactly one framework |
+| T1.11 Shortlist plugins copied unenabled | PENDING | — | — | Terrain3D only if T1.9 passes |
+| T1.12 `docs/ASSET_LEDGER.md` v1 (quarantine list) | PENDING | — | — | — |
+| T1.13 CI workflow on `phase1/baseline` + first-run acceptance | PENDING | — | — | First CI run replaces Phase-0 estimates with measurement (no success/time guaranteed in advance) |
+| T1.14 Phase-1 checkpoint: merge on approval → tag + bundle + Drive mirror | PENDING | — | — | Requires explicit user approval to merge; **not Task 1** |
+
+## Known blockers / carried Phase-0 partials (honest status)
+
+- **Sandbox limits:** this environment has ~1.9 GiB RAM and no GPU — clean full import and GUI work are CI/workstation tasks by the Phase-0 strategy (`BUILD_ENVIRONMENT_STRATEGY.md`, `PHASE0_GITHUB_ACTIONS_READINESS.md`); sandbox numbers are never performance proof.
+- **Gradle first build:** PARTIAL in-sandbox (cold-dependency timeout, root-caused); first CI/local run is a Phase-1 acceptance item with recorded timings.
+- **CI execution:** not yet run anywhere (no workflow existed in Phase 0); T1.13 closes this with evidence.
+- **Terrain3D:** two known errors pending the GUI retest gate (T1.9).
+- **Final Phase-0 backup:** complete @ `a17b3f4…` (bundle + manifest + Drive, restore passed — `BACKUP_VERIFICATION.md` §6 + Drive record). This branch starts exactly there.
+
+## Preservation rules for Phase 1 (binding)
+
+`main` is not modified and nothing is merged without explicit user approval · original assets are never deleted/moved/overwritten · `.godot/` untracking only at its checkpoint via `git rm --cached` (local files preserved, no history rewrite) · no signing keys or secrets in git · repository visibility/permissions unchanged · Phase 2 does not start until this phase's checkpoint.
