@@ -19,14 +19,14 @@ Official Poly Haven licence page — **https://polyhaven.com/license**: all asse
 - **Licence evidence:** PH CC0 — https://polyhaven.com/license
 - **Expected hash:** git blob SHA-1 `b7e374c653f5a87c36570a75f854f62e077974e4` · **Expected size:** 2,938,808 B (= `boulder_01.gltf` declared buffer byteLength, re-verified 2026-12-18)
 - **Verdict:** CLEARED
-- **Actual verified:** _pending Step 1_
+- **Actual verified:** RESTORED 2026-12-18 (Step 1): `git hash-object` = `b7e374c653f5a87c36570a75f854f62e077974e4` == expected; size 2,938,808 B == glTF byteLength. **VERIFIED original.**
 
 ### #2 — `assets/vegetation/coast_rocks_01.bin` · ORIGINAL (history restore) · Step 1
 - **Source:** own Git history @ `3171917…` / `913dd19…`, deleted in `3f5c819`. Official origin: Poly Haven **coast_rocks_01** — https://polyhaven.com/a/coast_rocks_01
 - **Licence evidence:** PH CC0 — https://polyhaven.com/license
 - **Expected hash:** git blob SHA-1 `533ec82c2b3077cd7900d5fa7e57057cbe4a7264` · **Expected size:** 19,320,352 B (= glTF byteLength)
 - **Verdict:** CLEARED
-- **Actual verified:** _pending Step 1_
+- **Actual verified:** RESTORED 2026-12-18 (Step 1): `git hash-object` = `533ec82c2b3077cd7900d5fa7e57057cbe4a7264` == expected; size 19,320,352 B == glTF byteLength. **VERIFIED original.**
 
 ### #3 — `assets/vegetation/island_tree_01.bin` · ORIGINAL (history restore) · Step 2
 - **Source:** own Git history @ `3171917…`, deleted in `3f5c819`. Official origin: Poly Haven **island_tree_01** (1k glTF edition) — https://polyhaven.com/a/island_tree_01
@@ -96,6 +96,7 @@ Official Poly Haven licence page — **https://polyhaven.com/license**: all asse
 | Step | Date (UTC) | Action | Result (hashes/sizes) | Commit |
 |---|---|---|---|---|
 | 0 | 2026-12-18 | Ledger created (this file) before any recovery; preflight: start SHA `9294b7b…` verified; historical blobs @`3171917` read via `git ls-tree` — all four match expected SHA-1s; glTF byteLengths match expected sizes; destinations confirmed absent; PH files-API metadata re-fetched live (dead_tree 1k / kloofendal 1k / aerial_sand 2k MD5s+sizes all match this ledger) | PRECONDITIONS PASS | _this commit_ |
-| 1–6 | — | pending | — | — |
+| 1 | 2026-12-18 | Route A rocks restored from @`3171917d…`: boulder_01.bin + coast_rocks_01.bin; hash-object + size + glTF byteLength all verified | PASS (see #1/#2) | _this commit_ |
+| 2–6 | — | pending | — | — |
 
 *Ledger v1 created in Phase 1 Task 6. Rows are completed step-by-step with actual verified hashes; the step commit SHAs are recorded in `docs/PHASE1_PROGRESS.md` (T1.6 row) after each verified push.*
