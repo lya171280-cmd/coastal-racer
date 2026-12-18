@@ -120,6 +120,8 @@ func _build_environment():
 		mtn_mat.albedo_texture = rock_tex
 		mtn_mat.uv1_triplanar = true
 		mtn_mat.uv1_scale = Vector3(0.05, 0.05, 0.05)
+	else:
+		push_error("Missing mountain texture 'res://assets/textures/rock_color.jpg' — flat-color fallback material used.")
 	for i in range(16):
 		var a = i * TAU / 16
 		var m = MeshInstance3D.new()
@@ -142,6 +144,8 @@ func _build_environment():
 			house.rotation.y = a + PI / 2
 			house.scale = Vector3.ONE * (2.2 + (i % 3) * 0.5)
 			add_child(house)
+	else:
+		push_error("Missing buildings resource 'res://assets/buildings/modular_urban_apartments_facade.gltf' — buildings skipped.")
 	# ELECTRICITY POLES along road!
 	var poles = load("res://assets/buildings/modular_electricity_poles.gltf")
 	if poles:
@@ -153,6 +157,8 @@ func _build_environment():
 			pole.rotation.y = a
 			pole.scale = Vector3.ONE * 1.6
 			add_child(pole)
+	else:
+		push_error("Missing poles resource 'res://assets/buildings/modular_electricity_poles.gltf' — poles skipped.")
 	# BEACH SAND ZONE (PBR!)!
 	var sand_mat = StandardMaterial3D.new()
 	sand_mat.albedo_color = Color(0.86, 0.78, 0.62)
@@ -162,10 +168,14 @@ func _build_environment():
 		sand_mat.albedo_texture = sand_tex
 		sand_mat.uv1_triplanar = true
 		sand_mat.uv1_scale = Vector3(0.15, 0.15, 0.15)
+	else:
+		push_error("Missing sand texture 'res://assets/textures/sand_color.jpg' — flat-color fallback material used. (Recovered replacement: docs/ASSET_LEDGER.md #10.)")
 	var sand_nrm = load("res://assets/textures/sand_normal.jpg")
 	if sand_nrm:
 		sand_mat.normal_enabled = true
 		sand_mat.normal_texture = sand_nrm
+	else:
+		push_error("Missing sand normal map 'res://assets/textures/sand_normal.jpg' — sand without normal detail. (Recovered replacement: docs/ASSET_LEDGER.md #10.)")
 	var beach = MeshInstance3D.new()
 	var bm = PlaneMesh.new()
 	bm.size = Vector2(120, 260)
@@ -185,6 +195,8 @@ func _build_environment():
 			tree.rotation.y = randf() * TAU
 			tree.scale = Vector3.ONE * (1.2 + randf() * 1.5)
 			add_child(tree)
+	else:
+		push_error("Missing tree resource 'res://assets/vegetation/island_tree_01.gltf' — real trees skipped (primitive roadside trees still built).")
 	# TREES along road!
 	var tree_trunk = StandardMaterial3D.new()
 	tree_trunk.albedo_color = Color(0.4, 0.28, 0.15)
@@ -235,6 +247,10 @@ func _build_environment():
 	# REAL PBR ROCKS (Poly Haven CC0!)!
 	var boulder = load("res://assets/vegetation/boulder_01_final.glb")
 	var coast_rock = load("res://assets/vegetation/coast_rocks_01_final.glb")
+	if boulder == null:
+		push_error("Missing rock resource 'res://assets/vegetation/boulder_01_final.glb' — those rocks will be skipped.")
+	if coast_rock == null:
+		push_error("Missing rock resource 'res://assets/vegetation/coast_rocks_01_final.glb' — those rocks will be skipped.")
 	for i in range(20):
 		var a = i * TAU / 20 + 0.13
 		var r = 175 + randf() * 60
@@ -289,11 +305,15 @@ func _build_track():
 		road_mat.albedo_texture = road_tex
 		road_mat.uv1_triplanar = true
 		road_mat.uv1_scale = Vector3(0.1, 0.1, 0.1)
+	else:
+		push_error("Missing asphalt texture 'res://assets/textures/road_color.jpg' — flat-color fallback material used.")
 	var road_nrm = load("res://assets/textures/road_normal.jpg")
 	if road_nrm:
 		road_mat.normal_enabled = true
 		road_mat.normal_texture = road_nrm
 		road_mat.normal_scale = 1.2
+	else:
+		push_error("Missing asphalt normal map 'res://assets/textures/road_normal.jpg' — road without normal detail.")
 	var curb_mat = StandardMaterial3D.new()
 	curb_mat.albedo_color = Color(0.85, 0.85, 0.85)
 	# build road segments along an oval path!
@@ -334,6 +354,8 @@ func _build_player():
 		model.scale = Vector3(1.2, 1.2, 1.2)
 		model.position = Vector3(0, 0.6, 0)
 		player.add_child(model)
+	else:
+		push_error("Missing car model '%s' — player will drive without a visible model." % car_file)
 	# apply upgrades!
 	player.engine_force_max = 280 + gs.upgrades.engine * 40
 	player.nitro_boost = 1.6 + gs.upgrades.nitro * 0.15
