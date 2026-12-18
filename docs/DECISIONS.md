@@ -80,3 +80,36 @@ Interpretation: **no measurable difference** — expected, because no rendering 
 3. Decide from those two datasets (desktop + device), including the SSAO-under-Mobile preset adjustment if Mobile wins.
 
 *Recorded 2026-12-18 during Phase 1 Task 8 (T1.8). Supersede only with a new dated entry citing real-GPU/device evidence.*
+
+## D2 — Terrain engine: Terrain3D vs HTerrain (Godot 4.8)
+
+| | |
+|---|---|
+| **Status** | ⛔ **BLOCKED — GUI-capable environment required** (2026-12-18, Phase 1 Task 9 / T1.9). **No terrain engine selected. T1.9 remains OPEN, not DONE.** |
+| **Current production state** | **No terrain plugin installed or enabled.** Production `project.godot` unchanged by this task; renderer still `forward_plus` (D1); production race terrain untouched. All T1.9 plugin work was done in a disposable copy, deleted after evidence was recorded. |
+| **Decision rule** | Approval C + `PLUGIN_AND_RENDERER_TEST_MATRIX.md` T1: Terrain3D is kept only on a full genuine-GUI PASS (0 GUI script ERRORs; create/import + save + reopen persistence verified; 120 s run 0 ERRORs; debug export 0 export-plugin ERRORs with arm64 `.so` present). On any essential failure, HTerrain is tested under the same bar. Never both as active production terrain systems. |
+| **Evidence collected** | `docs/evidence/phase1/terrain3d_gui_test/` (`README.md` attempt log + diagnostics + rerun protocol; `TERRAIN_INSPECTION.md`; editor logs; one valid editor frame; one labelled capture-failure frame) |
+
+### What was inspected (exact artifacts)
+
+- **Terrain3D v1.1.0-stable** (official TokisanGames release zip, 45,665,295 B, SHA-256 `51b78bc758f5759cbc8eaaab14e5cf4e8661717e265fdd760f5abf945f15b243`), MIT licence, vendor-stated Godot 4.5–4.8+ support, GDExtension with Linux x86_64 and Android arm32/arm64 binaries in the zip. Full detail in `TERRAIN_INSPECTION.md`.
+- **HTerrain 1.8.1-dev** (`Zylann/godot_heightmap_plugin`, addon `addons/zylann.hterrain`, pure GDScript): identified as the fallback candidate; **licence NOT verified** (no LICENSE file at repo root; GitHub API `NOASSERTION`) — adoption is barred until the author licence is confirmed, independent of any test result.
+
+### Why BLOCKED (attempt summary — details in the evidence README)
+
+The sandbox offers only an Xvfb virtual display with **no window manager**. The GUI editor launches and renders (one valid captured frame; window listing confirmed the editor running with the plugin pre-enabled for 140 s). However, reliable *visually verified interaction* — the substance of a GUI workflow test — was not achievable: the editor main menu bar is absent from the sole valid capture (content begins at the dock headers, so Project Settings → Plugins cannot be located/verified), root-window captures returned pure black in 4 of 5 later sessions, one screenshot attempt hung, and SIGTERM/window-manipulation sessions behaved inconsistently. The essential workflow steps (Plugins-tab toggle, Create Node search, Data Directory folder picker, Save/Open dialogs) cannot be performed verifiably under blind clicking, and blind clicking is not a genuine GUI test. Per the task rule, the correct outcome is BLOCKED, not a guessed pass/fail. HTerrain is equally untestable in this environment.
+
+Labelled diagnostics (disposable copy, plugin pre-enabled by file edit — **not** a GUI workflow test): headless dummy-display editor reproduces the known `DoubleSlider._ready` Nil→int script error, root-caused to `interface/editor/display_scale` returning Nil under the dummy display (`double_slider.gd:25`); under the Xvfb GUI editor the same plugin load produced **0 ERRORs over 140 s** with the window mapped — consistent with a headless-only artifact. Workflow, persistence, 120 s run, and export criteria were **not** performed; the Phase-0 export-plugin `get_version` error and arm64 `.so` bundling remain prior evidence, not re-verified here.
+
+### Limitations
+
+1. No physical display, GPU, or window manager in the sandbox (llvmpipe software rendering, 2 vCPU / 2 GB RAM).
+2. Screenshot capture of the GL editor window unreliable (black frames / hang); menu bar not visible in the one valid frame.
+3. GUI workflow, save/reopen persistence, 120 s run, and GUI-driven export all unperformed — for both candidate plugins.
+4. HTerrain licence unverified; Terrain3D export-plugin error behaviour under a genuine GUI export unknown.
+
+### Recommendation
+
+**Keep D2 BLOCKED. Install neither plugin in production.** Complete T1.9 on a GUI-capable workstation by following the rerun protocol in `docs/evidence/phase1/terrain3d_gui_test/README.md` (official zip + hash, GUI activation, 512×512 disposable terrain, save/reopen, 120 s run, debug export with arm64 `.so` + 0 export-plugin ERRORs). Record Terrain3D KEEP only on full PASS; otherwise cleanly disable it and repeat for HTerrain (licence verified first) for FALLBACK. Supersede this entry only with a new dated entry citing genuine GUI evidence.
+
+*Recorded 2026-12-18 during Phase 1 Task 9 (T1.9). T1.9 remains OPEN/BLOCKED — this entry intentionally does not close it.*
