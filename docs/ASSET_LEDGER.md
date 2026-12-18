@@ -83,7 +83,7 @@ Official Poly Haven licence page — **https://polyhaven.com/license**: all asse
 - **Licence evidence:** PH CC0 — https://polyhaven.com/license (official PH source controls; corroborating toolkit copies @ `e0c7397` are **not** the source used here)
 - **Expected MD5/size:** Diffuse (= `sand_color.jpg`) `5071857be3645fec2f85b49e4112199f`, 1,790,070 B · nor_gl (= `sand_normal.jpg`) `3e1b2d9ef1628fb5e0db05c69147cd06`, 2,679,057 B
 - **Verdict:** CLEARED **as labelled replacements** (original provenance **[UNRESOLVED]** — never committed)
-- **Actual verified:** _pending Step 5_
+- **Actual verified:** DOWNLOADED 2026-12-18 (Step 5) from official PH aerial_sand 2k JPG set; Diffuse MD5 `5071857be3645fec2f85b49e4112199f` + 1,790,070 B and nor_gl MD5 `3e1b2d9ef1628fb5e0db05c69147cd06` + 2,679,057 B verified in scratch and at destinations. Git blobs `110cae9ae91f15514e042716c72e164018b90cfe` / `46f575623d93e95054ee1972d0bde29c16eabfbf` exactly equal the toolkit @`e0c7397` corroborating blobs. **ADOPTED AS LABELLED REPLACEMENTS** (originals never committed, provenance unresolved; tint/material adjustments only via terrain material settings, never by editing these images).
 
 ## Quarantine / exclusions (binding)
 
@@ -100,6 +100,7 @@ Official Poly Haven licence page — **https://polyhaven.com/license**: all asse
 | 2 | 2026-12-18 | Route A trees restored from @`3171917d…`: island_tree_01.bin + dead_tree_trunk.bin; hash-object + size + glTF byteLength verified | PASS (see #3/#4) | _this commit_ |
 | 3 | 2026-12-18 | Route B gated download: PH dead_tree_trunk 1k set to scratch; 3 texture MD5s PASS; bin gate hash-object == `e58cc7e3…` MATCH; only 3 JPGs copied; duplicate bin discarded | PASS (see #5–#8) | _this commit_ |
 | 4 | 2026-12-18 | Route C sky: PH kloofendal 1k HDR downloaded; MD5+size verified; placed at assets/sky/sky.hdr as LABELLED REPLACEMENT | PASS (see #9) | _this commit_ |
-| 5–6 | — | pending | — | — |
+| 5 | 2026-12-18 | Route C sand: PH aerial_sand 2k pair downloaded; MD5+size verified; blobs match toolkit corroboration; placed as sand_color.jpg/sand_normal.jpg LABELLED REPLACEMENTS | PASS (see #10) | _this commit_ |
+| 6 | — | pending (clean-import verification; see below) | — | — |
 
 *Ledger v1 created in Phase 1 Task 6. Rows are completed step-by-step with actual verified hashes; the step commit SHAs are recorded in `docs/PHASE1_PROGRESS.md` (T1.6 row) after each verified push.*
