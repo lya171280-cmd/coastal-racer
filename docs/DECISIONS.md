@@ -113,3 +113,41 @@ Labelled diagnostics (disposable copy, plugin pre-enabled by file edit — **not
 **Keep D2 BLOCKED. Install neither plugin in production.** Complete T1.9 on a GUI-capable workstation by following the rerun protocol in `docs/evidence/phase1/terrain3d_gui_test/README.md` (official zip + hash, GUI activation, 512×512 disposable terrain, save/reopen, 120 s run, debug export with arm64 `.so` + 0 export-plugin ERRORs). Record Terrain3D KEEP only on full PASS; otherwise cleanly disable it and repeat for HTerrain (licence verified first) for FALLBACK. Supersede this entry only with a new dated entry citing genuine GUI evidence.
 
 *Recorded 2026-12-18 during Phase 1 Task 9 (T1.9). T1.9 remains OPEN/BLOCKED — this entry intentionally does not close it.*
+
+## D3 — Test framework: gdUnit4 (exactly one)
+
+| | |
+|---|---|
+| **Status** | 🟢 **DECIDED — gdUnit4** (2026-12-18, Phase 1 Task 10 / T1.10). It is the project's **only** test framework. |
+| **Pin** | gdUnit4 `7.0.0` (`plugin.cfg`) at upstream master commit `8b89208a1be482848be3296e4bf70d43f1d5a530` (2026-12-15), official source `godot-gdunit-labs/gdUnit4`, **MIT** licence (`addons/gdUnit4/LICENSE`). Tarball SHA-256 `2ed2579be3ad12fd70d9e54310fb67a8a0d78dc70c658bcbbf9fd05ffd2a2cd0`. Installed as `addons/gdUnit4` (sources + committed `.uid`/`.import` sidecars). |
+| **Why this pin** | The latest numbered release (v6.2.3, 2026-11-01) supports only up to Godot 4.7.1 per the upstream compatibility table, while this project is pinned to Godot `4.8.stable.official.6b1d9928d`. The v7.0.0-line master pin lists Godot 4.7 / 4.7.1 / 4.8.dev7. It was therefore verified **empirically on the exact pinned engine build** (local + CI runs below) rather than assumed compatible. Re-pin to the first v7.0.0 release tag when published, and re-verify. |
+| **Evidence collected** | `tests/` (4 suites, 5 tests); CI run **50285390959** on commit `f553fb1c96370fd9de8055be00843a9cde3fb9f1` — both jobs SUCCESS, import-job log shows `Overall Summary: 5 test cases \| 0 errors \| 0 failures \| 0 flaky \| 0 skipped \| 0 orphans`, exit 0. Full pin/command record: `docs/TOOLCHAIN.md` §1 + §5. |
+
+### The five smoke tests (all against real project behaviour)
+
+1. `tests/test_autoloads.gd` — GameState/GraphicsManager autoloads present at boot; GameState defaults and car-catalogue table alignment (files/names/prices all length 4), upgrade keys, valid graphics preset.
+2. `tests/test_title_screen.gd` — title scene `_ready()` builds the real menu (DRIVE!/GARAGE/QUIT buttons, "COASTAL RACER" label).
+3. `tests/test_race_scene.gd` — race scene builds Player vehicle, exactly 8 checkpoints, HUD Countdown+Info labels, race-flow node with countdown 3.0 (2.5 s simulated).
+4. `tests/test_race_flow.gd::test_countdown_and_checkpoint_state_machine` — ordered checkpoints only (out-of-order ignored), lap wrap, best-lap 25.0 s, finish exactly at lap 3.
+5. `tests/test_race_flow.gd::test_reward_payout_once_only` — rewards 500/250/100/0 by position and the pay-once guard.
+
+Runner command (local and CI identical in form): `"$GODOT_BIN" --headless --audio-driver Dummy --path . -s res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests`. Local recorded result: exit 0, 5/5 PASSED, 0 script ERRORs. CI integration: `import` job step after the clean-import gate; fails on runner exit ≠ 0 (100 = errors/failures, 101 = orphans) or any `SCRIPT ERROR` line; `gdunit.log` uploaded as artifact. Reports directory `reports/` is gitignored.
+
+### Defect fixes made necessary by testing (separate commit `915885f398b2ecf6039df0ecfd90853d4539c3b2`)
+
+1. `scripts/hud.gd` `_process` and `scripts/audio_manager.gd` `_process` dereferenced `get_tree().current_scene` unguarded — script error whenever the scene runs embedded (tests) or during transitions. Now null-guarded; behaviour identical when a current scene exists.
+2. `scripts/race_builder.gd` created the `world_geometry` builder node `wg`, used its three build methods, but never freed it — one leaked orphan Node3D per race build (found by gdUnit's orphan monitor). Now `wg.free()` after the guardrail build.
+
+No gameplay behaviour, renderer (`forward_plus`, D1), or terrain-engine state (D2 BLOCKED) was changed by this task. Title/race headless runs after the fixes: exit 0, 0 ERROR lines.
+
+### Limitations
+
+1. Pin is a v7-line master commit (pre-release line), empirically verified on Godot 4.8-stable official here; upstream may still adjust 4.8-stable support — re-pin/re-verify at the v7.0.0 release.
+2. Tests run headless with the dummy rendering driver: no visual/rendering assertions are possible in this environment (by design — T1.9-style GUI/visual testing remains blocked per D2).
+3. The race-scene test simulates 2.5 s; it does not drive a full race to the results scene.
+
+### Recommendation
+
+**Keep gdUnit4 as the sole test framework.** Add future tests as `res://tests/test_*.gd` suites extending `GdUnitTestSuite` with `test_*` functions and run the recorded command locally + via CI before merging. Do not add a second framework.
+
+*Recorded 2026-12-18 during Phase 1 Task 10 (T1.10). T1.9 (terrain GUI test) remains BLOCKED and open per D2 — unaffected by this decision.*
