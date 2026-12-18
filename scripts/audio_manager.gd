@@ -51,7 +51,8 @@ func _make_engine_loop() -> AudioStreamWAV:
 	return wav
 
 func _process(_delta):
-	var player = get_tree().current_scene.get_node_or_null("Player")
+	var scene = get_tree().current_scene
+	var player = scene.get_node_or_null("Player") if scene != null else null
 	if player and engine_player:
 		# pitch follows speed!
 		engine_pitch = 0.8 + player.speed_kmh / 120.0

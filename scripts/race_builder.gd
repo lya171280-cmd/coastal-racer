@@ -277,6 +277,7 @@ func _build_environment():
 		rail_pts.append(Vector3(cos(a) * r, 0.5, sin(a) * r))
 	for rail in wg.build_guardrail(rail_pts):
 		add_child(rail)
+	wg.free()  # builder shell only; its meshes are parented above (orphan-leak fix)
 	# ground (coastal plain!)!
 	var ground = StaticBody3D.new()
 	var gm = MeshInstance3D.new()

@@ -76,7 +76,8 @@ func _add_touch_button(name: String, pos: Vector2, size: Vector2, text: String, 
 	btn.released.connect(release)
 
 func _process(_delta):
-	var player = get_tree().current_scene.get_node_or_null("Player")
+	var scene = get_tree().current_scene
+	var player = scene.get_node_or_null("Player") if scene != null else null
 	if player:
 		player.apply_touch(steer, accel, brake, handbrake, nitro)
 		get_node("Speed").text = str(int(player.speed_kmh)) + " km/h"
