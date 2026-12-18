@@ -27,11 +27,31 @@ func _ready():
 	flow.start_countdown()
 	_countdown_ui()
 	print("RACE_READY!")
-	# screenshot evidence!
+	# screenshot evidence (fixed user://evidence path — Task 7)!
 	await get_tree().create_timer(2.0).timeout
+	_save_evidence_screenshot("user://evidence/racer_01_start.png")
+
+func _save_evidence_screenshot(path: String) -> void:
+	# Save a viewport evidence PNG. Headless/dummy rendering has no readable
+	# viewport image: skip BEFORE get_image() (calling it there emits engine
+	# ERRORs) with a loud warning. Directory is created first; save failures
+	# are push_error, never silent.
+	if DisplayServer.get_name() == "headless":
+		push_warning("Evidence screenshot skipped: headless rendering has no viewport image ('%s')." % path)
+		return
 	var img = get_viewport().get_texture().get_image()
-	var err = img.save_png("/home/user/shots/racer_01_start.png")
-	print("SHOT_SAVE: ", err, " size: ", img.get_size())
+	if img == null:
+		push_warning("Evidence screenshot skipped: viewport image unavailable ('%s')." % path)
+		return
+	var dir = path.get_base_dir()
+	if DirAccess.make_dir_recursive_absolute(dir) != OK:
+		push_error("Evidence screenshot: cannot create directory '%s'." % dir)
+		return
+	var err = img.save_png(path)
+	if err != OK:
+		push_error("Evidence screenshot save failed: '%s' -> %s (%s)." % [path, err, error_string(err)])
+	else:
+		print("SHOT_SAVE: ", path, " size: ", img.get_size())
 
 func _build_environment():
 	# sky + light!
