@@ -25,7 +25,7 @@
 - [ ] Shortlist plugins copied **unenabled until their integration phase** (ProtonScatter / PhantomCamera / JoltKit / GEVP; Terrain3D only if retest passes).
 - [ ] `docs/ASSET_LEDGER.md` v1 with quarantine list (roadmap §3).
 - [ ] `DECISIONS.md`: renderer, terrain engine, test framework, Blender version.
-- [ ] CI workflow created on this branch + first-run proofs recorded (per `PHASE0_GITHUB_ACTIONS_READINESS.md`: import 0 ERRORs, debug APK `apksigner` PASS ≤45 min, cache-hit timing, template minSdk recorded at preset creation).
+- [~] CI workflow on this branch: **initial import CI DONE** (Task 3, runs below); debug-APK/`apksigner` first-run proof + template minSdk record remain **pending T1.5** (real preset); cache-hit timing to be shown on the next non-docs run (cache saved on the green run).
 - [ ] Phase checkpoint (only on user approval): merge to `main` → tag `phase1-baseline-v0.3.0` + bundle + Drive mirror (roadmap §8). **Not part of Task 1.**
 
 ## Acceptance checklist (roadmap Phase 1 "Tests & acceptance")
@@ -55,7 +55,7 @@ Status key: `DONE` = evidence + verified remote push. `PENDING` = not started. `
 | T1.10 gdUnit4 + 5 smoke tests | PENDING | — | — | Exactly one framework |
 | T1.11 Shortlist plugins copied unenabled | PENDING | — | — | Terrain3D only if T1.9 passes |
 | T1.12 `docs/ASSET_LEDGER.md` v1 (quarantine list) | PENDING | — | — | — |
-| T1.13 CI workflow on `phase1/baseline` + first-run acceptance | PENDING | — | — | First CI run replaces Phase-0 estimates with measurement (no success/time guaranteed in advance) |
+| T1.13 CI workflow on `phase1/baseline` + first-run acceptance | **DONE (initial import CI only)** | workflow `b15a6c4547fb7bd815b4bba4e72a125df0b6c39a`, allowlist fix `6dad97106a6c01efafa9818f5da4db11b86802b5` | Run 1 `50263633793` FAILURE diagnosed (gate caught exactly 5 ERRORs, all known-missing `dead_tree_trunk.bin`; import exit 0). Run 2 `50263876763` **SUCCESS** (2026-12-18T09:12:17Z→09:13:21Z, ~60 s job): https://github.com/lya171280-cmd/coastal-racer/actions/runs/50263876763 — runner image ubuntu24 `20261129.29.1`, Godot `4.8.stable.official.6b1d9928d`, templates `4.8.stable`, import exit 0, ERROR total 5 = approved 5 / unapproved 0, artifact `17210919719` (2,916 B, 14 d). Actions pinned by verified SHA (checkout v5.1.0 `fbc6f399…`, cache v5.1.0 `caa29612…`, upload-artifact v4.6.2 `ea165f8d…`); downloads SHA256-verified fail-closed; cache = downloads only (saved on green run), `.godot/` never restored (runner-only `rm -rf` before import). | **APK CI pending T1.5** (no preset yet — by design); allowlist removed at T1.6 asset recovery; full 0-ERROR gate effective after T1.6 |
 | T1.14 Phase-1 checkpoint: merge on approval → tag + bundle + Drive mirror | PENDING | — | — | Requires explicit user approval to merge; **not Task 1** |
 
 ## Known blockers / carried Phase-0 partials (honest status)
