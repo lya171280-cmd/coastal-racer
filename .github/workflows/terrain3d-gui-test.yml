@@ -34,7 +34,7 @@ jobs:
   terrain3d-gui:
     name: Terrain3D GUI workflow (virtual desktop)
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 90
     steps:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -150,9 +150,12 @@ jobs:
           }
           wait_scan(){
             local i
-            for i in $(seq 1 42); do
+            for i in $(seq 1 60); do
+              if findxy "Importing" >/dev/null 2>&1; then sleep 10; continue; fi
+              if findxy "Updating" >/dev/null 2>&1; then sleep 10; continue; fi
+              if findxy "Saving" >/dev/null 2>&1; then sleep 10; continue; fi
               if findxy "Scanning" >/dev/null 2>&1; then sleep 10; continue; fi
-              if findxy "Project" "0 0 1920 80" >/dev/null 2>&1; then echo "scan done ~$((i*10))s (Project menu visible)" >> "$SUMMARY"; return 0; fi
+              if findxy "Project" "0 0 1920 80" >/dev/null 2>&1; then echo "scan done ~$((i*10))s (no import dialog; Project menu visible)" >> "$SUMMARY"; return 0; fi
               sleep 10
             done
             echo "SCAN_WAIT_TIMEOUT" >> "$SUMMARY"; return 1
@@ -175,23 +178,26 @@ jobs:
           # --- enable Terrain3D via Project Settings GUI ---
           clickword "Project" "0 0 1920 80" || true
           shot 02_project_menu.png
-          clickword "Project" "0 80 500 400" || true
-          clickword "Settings" "0 80 800 500" || true
+          clickword "Settings" "0 80 600 500" || true
           sleep 3; shot 03_project_settings.png
           clickword "Plugins" "300 100 1700 1000" || true
           sleep 2; shot 04_plugins_tab.png
           XY=$(findxy "Terrain3D"); if [ -n "$XY" ]; then
             X=$(echo $XY|cut -d' ' -f1); Y=$(echo $XY|cut -d' ' -f2)
-            xdotool mousemove --sync $((X-34)) $Y click 1; sleep 3
-            echo "plugin checkbox clicked near Terrain3D @$X,$Y" >> "$SUMMARY"
+            for off in 34 55 78 100; do
+              xdotool mousemove --sync $((X-off)) $Y click 1; sleep 3
+              echo "plugin checkbox clicked near Terrain3D @$X,$Y offset=-$off" >> "$SUMMARY"
+              if grep -q "terrain_3d/plugin.cfg" "$TESTPROJ/project.godot" 2>/dev/null; then echo "plugin enable VERIFIED in disposable project.godot (offset $off)" >> "$SUMMARY"; break; fi
+            done
           else echo "OCR_MISS: Terrain3D plugin row" | tee -a "$SUMMARY"; fi
           shot 05_plugin_enabled.png
           grep -c "SCRIPT ERROR" "$LOGS/editor1.log" | xargs echo "SCRIPT_ERRORs after enable:" >> "$SUMMARY" || true
+          clickword "Close" "1300 800 1920 1080" || true; sleep 2
           xdotool key Escape; sleep 2
           if findxy "Plugins" "300 100 1700 1000" >/dev/null; then xdotool key alt+F4; sleep 2; fi
           shot 06_settings_closed.png
           # --- open importer.tscn via FileSystem GUI ---
-          clickword "Filter" "0 650 500 1080" || true
+          clickword "Filter" "0 650 500 1080" || { xdotool mousemove --sync 120 661 click 1; sleep 1; echo "Filter field clicked by coords (120,661)" >> "$SUMMARY"; }
           xdotool type --delay 60 "importer.tscn"; sleep 3; shot 07_fs_filter.png
           XY=$(findxy "importer.tscn" "0 500 700 1080")
           if [ -n "$XY" ]; then xdotool mousemove --sync $(echo $XY) click --repeat 2 1; echo "double-clicked importer.tscn @$XY" >> "$SUMMARY"; fi
@@ -236,15 +242,14 @@ jobs:
           ls -la "$TESTPROJ/terrain_data" >> "$SUMMARY" 2>&1 || echo "terrain_data MISSING" >> "$SUMMARY"
           # --- new scene + Terrain3D node + light + camera (GUI) ---
           xdotool key ctrl+n; sleep 3; shot 14_new_scene_dialog.png
-          clickword "3D" "300 200 1650 900" || true
+          clickword "3D" "0 150 400 400" || true
           sleep 3; shot 15_new_3d_scene.png
           create_node(){
             local name="$1" tag="$2"; local XY=""
-            xdotool mousemove --sync 220 190 click 3; sleep 2; shot "_ctx_${tag}.png"
-            if ! clickword "Create" "0 150 700 700"; then echo "create-node menu miss: $tag" >> "$SUMMARY"; return 1; fi
-            sleep 2; xdotool type --delay 60 "$name"; sleep 2; shot "_create_${tag}.png"
+            xdotool mousemove --sync 24 116 click 1; sleep 2; shot "_ctx_${tag}.png"
+            xdotool type --delay 60 "$name"; sleep 2; shot "_create_${tag}.png"
             XY=$(findxy "$name" "300 200 1650 950")
-            if [ -n "$XY" ]; then xdotool mousemove --sync $(echo $XY) click 1; sleep 1; fi
+            if [ -n "$XY" ]; then xdotool mousemove --sync $(echo $XY) click --repeat 2 1; sleep 1; fi
             clickword "Create" "900 800 1920 1080" || xdotool key Return
             sleep 3; echo "created node: $name" >> "$SUMMARY"
           }
@@ -286,7 +291,7 @@ jobs:
           "$GODOT_BIN" --audio-driver Dummy --rendering-driver opengl3 --path "$TESTPROJ" -e > "$LOGS/editor2.log" 2>&1 &
           GPID=$!
           wait_editor && focus_max; wait_scan; focus_max
-          clickword "Filter" "0 650 500 1080" || true
+          clickword "Filter" "0 650 500 1080" || { xdotool mousemove --sync 120 661 click 1; sleep 1; echo "Filter field clicked by coords (120,661)" >> "$SUMMARY"; }
           xdotool type --delay 60 "terrain_test"; sleep 3
           XY=$(findxy "terrain_test.tscn" "0 500 700 1080")
           if [ -n "$XY" ]; then xdotool mousemove --sync $(echo $XY) click --repeat 2 1; echo "double-clicked terrain_test.tscn @$XY" >> "$SUMMARY"; fi
