@@ -82,6 +82,7 @@ jobs:
       - name: Terrain3D GUI workflow (Xvfb + Openbox + xdotool)
         run: |
           set -uo pipefail
+          set +e
           export DISPLAY=:99
           export SUMMARY="$LOGS/SUMMARY.txt"; : > "$SUMMARY"
           echo "start $(date -u +%FT%TZ) godot=$("$GODOT_BIN" --version)" | tee -a "$SUMMARY"
@@ -102,7 +103,7 @@ jobs:
                   print(ox + x + w//2, oy + y + h//2); sys.exit(0)
           sys.exit(1)
           PYEOF
-          shot(){ scrot -z "$SHOTS/$1" >/dev/null 2>&1 || import -window root "$SHOTS/$1" >/dev/null 2>&1 || true; }
+          shot(){ rm -f "$SHOTS/$1"; scrot -z "$SHOTS/$1" >/dev/null 2>&1 || import -window root "$SHOTS/$1" >/dev/null 2>&1 || true; }
           findxy(){
             local word="$1" crop="${2:-}"
             shot _cur.png
@@ -148,11 +149,11 @@ jobs:
             echo "EDITOR_WINDOW_TIMEOUT" | tee -a "$SUMMARY"; return 1
           }
           wait_scan(){
-            local i words
+            local i
             for i in $(seq 1 42); do
-              shot _cur.png
-              words=$(tesseract "$SHOTS/_cur.png" stdout --psm 11 2>/dev/null | tr '\n' ' ')
-              case "$words" in *Scanning*|*scan*) sleep 10;; *Project*) echo "scan done ~$((i*10))s" >> "$SUMMARY"; return 0;; *) sleep 10;; esac
+              if findxy "Scanning" >/dev/null 2>&1; then sleep 10; continue; fi
+              if findxy "Project" "0 0 1920 80" >/dev/null 2>&1; then echo "scan done ~$((i*10))s (Project menu visible)" >> "$SUMMARY"; return 0; fi
+              sleep 10
             done
             echo "SCAN_WAIT_TIMEOUT" >> "$SUMMARY"; return 1
           }
