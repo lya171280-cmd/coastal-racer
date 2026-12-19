@@ -171,3 +171,23 @@ On a machine with a real display/GPU and a window manager:
    after first verifying its licence (unverified at task time, see
    inspection) — and record **HTerrain FALLBACK** only on its full PASS.
    Never enable both as production terrain systems.
+
+---
+
+## Addendum 2026-12-19 — Task 9 retry on a virtual desktop (GitHub Actions): BLOCKED
+
+A retry was performed on GitHub Actions runners with a real virtual-desktop
+stack (Xvfb + Openbox window manager + xdotool + tesseract OCR-guided clicks,
+Godot 4.8 editor, disposable project copy only). Four disposable harness runs
+(50434527147 → 50434636361 → 50435590714 → 50439834755): the editor, scene/node
+creation, save/reopen, an F6 120 s run and a 135 s headless run were genuinely
+exercised, but OCR/automation flaws (modal-dialog timing token, tab-vs-tree
+click, multiword query splitting, `scrot` no-overwrite, `bash -e` on timeout
+124) prevented GUI plugin activation, the heightmap import, Data Directory
+assignment and the Android export. No Terrain3D defect was reproduced.
+
+**Verdict: BLOCKED** (not PASS — workflow incomplete; not FAIL — no Terrain3D
+defect). Full report, transcripts, logs and screenshots:
+`retry_2026-12-19/RETRY_REPORT.md`. D2 remains BLOCKED; install neither engine
+in production. Any future attempt must first apply the automation fixes listed
+in the retry report.

@@ -1,0 +1,3 @@
+start 2026-12-19T02:57:31Z godot=4.8.stable.official.6b1d9928d
+editor window 4194307 after 20s
+SCAN_WAIT_TIMEOUT

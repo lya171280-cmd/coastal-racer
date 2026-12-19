@@ -1,0 +1,42 @@
+start 2026-12-19T03:50:53Z godot=4.8.stable.official.6b1d9928d
+editor window 4194307 after 20s
+scan done ~10s (no import dialog; Project menu visible)
+CLICKED: Project @ 91 40
+OCR_MISS: Settings crop=[0 80 600 500]
+OCR_MISS: Plugins crop=[300 100 1700 1000]
+OCR_MISS: Terrain3D plugin row
+SCRIPT_ERRORs after enable: 1
+OCR_MISS: Close crop=[1300 800 1920 1080]
+OCR_MISS: Filter crop=[0 650 500 1080]
+Filter field clicked by coords (120,661)
+double-clicked importer.tscn @140 814
+CLICKED: Importer @ 479 76
+OCR_MISS(scroll): Height
+OCR_MISS(scroll): R16
+OCR_MISS(scroll): Height Scale
+OCR_MISS(scroll): Run Import
+OCR_MISS(scroll): Destination
+OCR_MISS(scroll): Save to Disk
+ls: cannot access '/tmp/t3dtest/terrain_data': No such file or directory
+terrain_data MISSING
+CLICKED: 3D @ 130 213
+CLICKED: Create @ 1125 863
+created node: Terrain3D
+OCR_MISS(scroll): Data Directory
+CLICKED: Create @ 1125 863
+created node: DirectionalLight3D
+CLICKED: Create @ 1125 863
+created node: Camera3D
+OCR_MISS(scroll): Position
+OCR_MISS(scroll): Rotation
+-rw-r--r-- 1 runner runner 1637 Dec 19 04:32 /tmp/t3dtest/terrain_test.tscn
+editor1 closed; SCRIPT_ERRORs(session1)=1
+editor window 4194307 after 20s
+scan done ~10s (no import dialog; Project menu visible)
+OCR_MISS: Filter crop=[0 650 500 1080]
+Filter field clicked by coords (120,661)
+CLICKED: Terrain3D @ 92 173
+SCRIPT_ERRORs(editor2): 0
+game window: 6291459
+SCRIPT_ERRORs(editor2 after run)=0
+GUI workflow finished 2026-12-19T04:35:51Z

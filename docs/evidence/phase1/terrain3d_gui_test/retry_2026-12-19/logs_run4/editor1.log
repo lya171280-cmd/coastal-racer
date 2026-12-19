@@ -1,0 +1,90 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+ERROR: Required Vulkan instance extension VK_KHR_surface not found.
+   at: _initialize_instance_extensions (drivers/vulkan/rendering_context_driver_vulkan.cpp:494)
+ERROR: Condition "err != OK" is true. Returning: err
+   at: initialize (drivers/vulkan/rendering_context_driver_vulkan.cpp:918)
+ERROR: Required Vulkan instance extension VK_KHR_surface not found.
+   at: _initialize_instance_extensions (drivers/vulkan/rendering_context_driver_vulkan.cpp:494)
+ERROR: Condition "err != OK" is true. Returning: err
+   at: initialize (drivers/vulkan/rendering_context_driver_vulkan.cpp:918)
+SCRIPT ERROR: Parse Error: Class "VehicleController" hides a global script class.
+          at: GDScript::reload (res://addons/gevp/scripts/vehicle_controllergd.gd:3)
+ERROR: Failed to load script "res://addons/gevp/scripts/vehicle_controllergd.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:50)
+res://assets/vegetation/coast_rocks_01_final_coast_rocks_01_diff_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/coast_rocks_01_final_coast_rocks_01_arm_1k.png: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/coast_rocks_01_final_coast_rocks_01_nor_gl_1k.jpg: Texture detected as used as a normal map in 3D. Enabling red-green texture compression to reduce memory usage (blue channel is discarded).
+res://assets/vegetation/coast_rocks_01_final_coast_rocks_01_nor_gl_1k.jpg: Texture detected as used as a roughness map in 3D. Enabling roughness limiter based on the detected associated normal map at res://assets/vegetation/coast_rocks_01_final_coast_rocks_01_nor_gl_1k.jpg.
+res://assets/vegetation/coast_rocks_01_final_coast_rocks_01_nor_gl_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/coast_rocks_01_diff_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/coast_rocks_01_arm_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/coast_rocks_01_nor_gl_1k.jpg: Texture detected as used as a normal map in 3D. Enabling red-green texture compression to reduce memory usage (blue channel is discarded).
+res://assets/vegetation/textures/coast_rocks_01_nor_gl_1k.jpg: Texture detected as used as a roughness map in 3D. Enabling roughness limiter based on the detected associated normal map at res://assets/vegetation/textures/coast_rocks_01_nor_gl_1k.jpg.
+res://assets/vegetation/textures/coast_rocks_01_nor_gl_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/boulder_01_final_boulder_01_diff_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/boulder_01_final_boulder_01_arm_1k.png: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/boulder_01_final_boulder_01_nor_gl_1k.jpg: Texture detected as used as a normal map in 3D. Enabling red-green texture compression to reduce memory usage (blue channel is discarded).
+res://assets/vegetation/boulder_01_final_boulder_01_nor_gl_1k.jpg: Texture detected as used as a roughness map in 3D. Enabling roughness limiter based on the detected associated normal map at res://assets/vegetation/boulder_01_final_boulder_01_nor_gl_1k.jpg.
+res://assets/vegetation/boulder_01_final_boulder_01_nor_gl_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/dead_tree_trunk_diff_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/dead_tree_trunk_arm_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/dead_tree_trunk_nor_gl_1k.jpg: Texture detected as used as a normal map in 3D. Enabling red-green texture compression to reduce memory usage (blue channel is discarded).
+res://assets/vegetation/textures/dead_tree_trunk_nor_gl_1k.jpg: Texture detected as used as a roughness map in 3D. Enabling roughness limiter based on the detected associated normal map at res://assets/vegetation/textures/dead_tree_trunk_nor_gl_1k.jpg.
+res://assets/vegetation/textures/dead_tree_trunk_nor_gl_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/island_tree_01_branches_diff_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/island_tree_01_branches_arm_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/island_tree_01_branches_nor_gl_1k.jpg: Texture detected as used as a normal map in 3D. Enabling red-green texture compression to reduce memory usage (blue channel is discarded).
+res://assets/vegetation/textures/island_tree_01_branches_nor_gl_1k.jpg: Texture detected as used as a roughness map in 3D. Enabling roughness limiter based on the detected associated normal map at res://assets/vegetation/textures/island_tree_01_branches_nor_gl_1k.jpg.
+res://assets/vegetation/textures/island_tree_01_branches_nor_gl_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/island_tree_01_leaves_diff_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/island_tree_01_leaves_arm_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/island_tree_01_leaves_nor_gl_1k.jpg: Texture detected as used as a normal map in 3D. Enabling red-green texture compression to reduce memory usage (blue channel is discarded).
+res://assets/vegetation/textures/island_tree_01_leaves_nor_gl_1k.jpg: Texture detected as used as a roughness map in 3D. Enabling roughness limiter based on the detected associated normal map at res://assets/vegetation/textures/island_tree_01_leaves_nor_gl_1k.jpg.
+res://assets/vegetation/textures/island_tree_01_leaves_nor_gl_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/island_tree_01_diff_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/island_tree_01_arm_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/island_tree_01_nor_gl_1k.jpg: Texture detected as used as a normal map in 3D. Enabling red-green texture compression to reduce memory usage (blue channel is discarded).
+res://assets/vegetation/textures/island_tree_01_nor_gl_1k.jpg: Texture detected as used as a roughness map in 3D. Enabling roughness limiter based on the detected associated normal map at res://assets/vegetation/textures/island_tree_01_nor_gl_1k.jpg.
+res://assets/vegetation/textures/island_tree_01_nor_gl_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/boulder_01_diff_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/boulder_01_arm_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/vegetation/textures/boulder_01_nor_gl_1k.jpg: Texture detected as used as a normal map in 3D. Enabling red-green texture compression to reduce memory usage (blue channel is discarded).
+res://assets/vegetation/textures/boulder_01_nor_gl_1k.jpg: Texture detected as used as a roughness map in 3D. Enabling roughness limiter based on the detected associated normal map at res://assets/vegetation/textures/boulder_01_nor_gl_1k.jpg.
+res://assets/vegetation/textures/boulder_01_nor_gl_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_electricity_poles_diff_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_electricity_poles_arm_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_electricity_poles_nor_gl_1k.jpg: Texture detected as used as a normal map in 3D. Enabling red-green texture compression to reduce memory usage (blue channel is discarded).
+res://assets/buildings/textures/modular_electricity_poles_nor_gl_1k.jpg: Texture detected as used as a roughness map in 3D. Enabling roughness limiter based on the detected associated normal map at res://assets/buildings/textures/modular_electricity_poles_nor_gl_1k.jpg.
+res://assets/buildings/textures/modular_electricity_poles_nor_gl_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_electricity_poles_pieces_diff_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_electricity_poles_pieces_arm_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_electricity_poles_pieces_nor_gl_1k.jpg: Texture detected as used as a normal map in 3D. Enabling red-green texture compression to reduce memory usage (blue channel is discarded).
+res://assets/buildings/textures/modular_electricity_poles_pieces_nor_gl_1k.jpg: Texture detected as used as a roughness map in 3D. Enabling roughness limiter based on the detected associated normal map at res://assets/buildings/textures/modular_electricity_poles_pieces_nor_gl_1k.jpg.
+res://assets/buildings/textures/modular_electricity_poles_pieces_nor_gl_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_urban_apartments_facade_plaster_diff_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_urban_apartments_facade_plaster_arm_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_urban_apartments_facade_plaster_nor_gl_1k.jpg: Texture detected as used as a normal map in 3D. Enabling red-green texture compression to reduce memory usage (blue channel is discarded).
+res://assets/buildings/textures/modular_urban_apartments_facade_plaster_nor_gl_1k.jpg: Texture detected as used as a roughness map in 3D. Enabling roughness limiter based on the detected associated normal map at res://assets/buildings/textures/modular_urban_apartments_facade_plaster_nor_gl_1k.jpg.
+res://assets/buildings/textures/modular_urban_apartments_facade_plaster_nor_gl_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_urban_apartments_facade_trim_02_diff_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_urban_apartments_facade_trim_02_arm_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_urban_apartments_facade_trim_02_nor_gl_1k.jpg: Texture detected as used as a normal map in 3D. Enabling red-green texture compression to reduce memory usage (blue channel is discarded).
+res://assets/buildings/textures/modular_urban_apartments_facade_trim_02_nor_gl_1k.jpg: Texture detected as used as a roughness map in 3D. Enabling roughness limiter based on the detected associated normal map at res://assets/buildings/textures/modular_urban_apartments_facade_trim_02_nor_gl_1k.jpg.
+res://assets/buildings/textures/modular_urban_apartments_facade_trim_02_nor_gl_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_urban_apartments_facade_trim_01_diff_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_urban_apartments_facade_trim_01_arm_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_urban_apartments_facade_trim_01_nor_gl_1k.jpg: Texture detected as used as a normal map in 3D. Enabling red-green texture compression to reduce memory usage (blue channel is discarded).
+res://assets/buildings/textures/modular_urban_apartments_facade_trim_01_nor_gl_1k.jpg: Texture detected as used as a roughness map in 3D. Enabling roughness limiter based on the detected associated normal map at res://assets/buildings/textures/modular_urban_apartments_facade_trim_01_nor_gl_1k.jpg.
+res://assets/buildings/textures/modular_urban_apartments_facade_trim_01_nor_gl_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_urban_apartments_facade_objects_diff_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_urban_apartments_facade_objects_arm_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/buildings/textures/modular_urban_apartments_facade_objects_nor_gl_1k.jpg: Texture detected as used as a normal map in 3D. Enabling red-green texture compression to reduce memory usage (blue channel is discarded).
+res://assets/buildings/textures/modular_urban_apartments_facade_objects_nor_gl_1k.jpg: Texture detected as used as a roughness map in 3D. Enabling roughness limiter based on the detected associated normal map at res://assets/buildings/textures/modular_urban_apartments_facade_objects_nor_gl_1k.jpg.
+res://assets/buildings/textures/modular_urban_apartments_facade_objects_nor_gl_1k.jpg: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+res://assets/cars/car_01_pickup_0.png: Texture detected as used in 3D. Enabling mipmap generation and setting the texture compression mode to VRAM Compressed (S3TC/ETC2).
+ERROR: Terrain3D#4250:_notification:1268: Data directory is empty. Set it to save regions to disk.
+   at: push_error (core/variant/variant_utility.cpp:1024)

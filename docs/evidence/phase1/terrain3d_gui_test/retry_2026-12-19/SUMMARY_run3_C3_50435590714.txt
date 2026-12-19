@@ -1,0 +1,43 @@
+start 2026-12-19T03:07:28Z godot=4.8.stable.official.6b1d9928d
+editor window 4194307 after 30s
+scan done ~20s (Project menu visible)
+CLICKED: Project @ 91 40
+OCR_MISS: Project crop=[0 80 500 400]
+OCR_MISS: Settings crop=[0 80 800 500]
+OCR_MISS: Plugins crop=[300 100 1700 1000]
+OCR_MISS: Terrain3D plugin row
+SCRIPT_ERRORs after enable: 1
+OCR_MISS: Filter crop=[0 650 500 1080]
+OCR_MISS: Importer crop=[0 0 600 400]
+OCR_MISS(scroll): Height
+OCR_MISS(scroll): R16
+OCR_MISS(scroll): Height Scale
+OCR_MISS(scroll): Run Import
+OCR_MISS(scroll): Destination
+OCR_MISS(scroll): Save to Disk
+ls: cannot access '/tmp/t3dtest/terrain_data': No such file or directory
+terrain_data MISSING
+OCR_MISS: 3D crop=[300 200 1650 900]
+OCR_MISS: Create crop=[0 150 700 700]
+create-node menu miss: terrain3d
+OCR_MISS(scroll): Data Directory
+OCR_MISS: Create crop=[0 150 700 700]
+create-node menu miss: light
+OCR_MISS: Create crop=[0 150 700 700]
+create-node menu miss: camera
+OCR_MISS(scroll): Position
+OCR_MISS(scroll): Rotation
+ls: cannot access '/tmp/t3dtest/terrain_test.tscn': No such file or directory
+SCENE FILE MISSING
+editor1 closed; SCRIPT_ERRORs(session1)=1
+editor window 4194307 after 20s
+scan done ~10s (Project menu visible)
+OCR_MISS: Filter crop=[0 650 500 1080]
+OCR_MISS: Terrain3D crop=[0 0 600 500]
+SCRIPT_ERRORs(editor2): 2
+game window: 6291459
+SCRIPT_ERRORs(editor2 after run)=2
+GUI workflow finished 2026-12-19T03:48:27Z
+headless120 SKIPPED: terrain_test.tscn missing
+headless120 ERRORs=NA
+export SKIPPED: terrain_test.tscn missing

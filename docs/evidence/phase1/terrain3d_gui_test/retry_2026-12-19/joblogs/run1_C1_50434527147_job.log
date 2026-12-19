@@ -1,0 +1,177 @@
+﻿2026-12-19T02:55:51.6622132Z Current runner version: '2.338.2'
+2026-12-19T02:55:51.6641040Z ##[group]Runner Image Provisioner
+2026-12-19T02:55:51.6641692Z Hosted Compute Agent
+2026-12-19T02:55:51.6642101Z Version: 20261111.635
+2026-12-19T02:55:51.6642532Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-19T02:55:51.6642963Z Build Date: 2026-11-11T01:49:01Z
+2026-12-19T02:55:51.6643379Z Worker ID: {6533ee77-ab00-47ec-89af-eaa03a0baf0e}
+2026-12-19T02:55:51.6643800Z Region: westus
+2026-12-19T02:55:51.6644176Z Cloud: Azure
+2026-12-19T02:55:51.6644924Z ##[endgroup]
+2026-12-19T02:55:51.6645733Z ##[group]Operating System
+2026-12-19T02:55:51.6646146Z Ubuntu
+2026-12-19T02:55:51.6646499Z 24.04.5
+2026-12-19T02:55:51.6646815Z LTS
+2026-12-19T02:55:51.6647161Z ##[endgroup]
+2026-12-19T02:55:51.6647491Z ##[group]Runner Image
+2026-12-19T02:55:51.6647863Z Image: ubuntu-24.04
+2026-12-19T02:55:51.6648266Z Version: 20261129.29.1
+2026-12-19T02:55:51.6649058Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-19T02:55:51.6649953Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-19T02:55:51.6650483Z ##[endgroup]
+2026-12-19T02:55:51.6651217Z ##[group]GITHUB_TOKEN Permissions
+2026-12-19T02:55:51.6652600Z Contents: read
+2026-12-19T02:55:51.6652954Z Metadata: read
+2026-12-19T02:55:51.6653281Z ##[endgroup]
+2026-12-19T02:55:51.6654915Z Secret source: Actions
+2026-12-19T02:55:51.6655496Z Cache mode: write
+2026-12-19T02:55:51.6655990Z Prepare workflow directory
+2026-12-19T02:55:51.7479634Z Prepare all required actions
+2026-12-19T02:55:51.7523959Z Getting action download info
+2026-12-19T02:55:52.1682006Z Download action repository 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-19T02:55:52.4133117Z Download action repository 'actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961' (SHA:b6effb05e454b25005698d916606bdc6ffcbf961)
+2026-12-19T02:55:52.8744954Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-19T02:55:53.1399825Z Complete job name: Terrain3D GUI workflow (virtual desktop)
+2026-12-19T02:55:53.2858597Z ##[group]Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+2026-12-19T02:55:53.2859510Z with:
+2026-12-19T02:55:53.2859976Z   repository: lya171280-cmd/coastal-racer
+2026-12-19T02:55:53.2864298Z   token: ***
+2026-12-19T02:55:53.2864855Z   ssh-strict: true
+2026-12-19T02:55:53.2865312Z   ssh-user: git
+2026-12-19T02:55:53.2865776Z   persist-credentials: true
+2026-12-19T02:55:53.2866290Z   clean: true
+2026-12-19T02:55:53.2866754Z   sparse-checkout-cone-mode: true
+2026-12-19T02:55:53.2867301Z   fetch-depth: 1
+2026-12-19T02:55:53.2867755Z   fetch-tags: false
+2026-12-19T02:55:53.2868227Z   show-progress: true
+2026-12-19T02:55:53.2868700Z   lfs: false
+2026-12-19T02:55:53.2869131Z   submodules: false
+2026-12-19T02:55:53.2869603Z   set-safe-directory: true
+2026-12-19T02:55:53.2870155Z   allow-unsafe-pr-checkout: false
+2026-12-19T02:55:53.2870774Z env:
+2026-12-19T02:55:53.2871716Z   GODOT_ZIP_URL: https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+2026-12-19T02:55:53.2873054Z   GODOT_ZIP_SHA256: df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893
+2026-12-19T02:55:53.2874401Z   TEMPLATES_URL: https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz
+2026-12-19T02:55:53.2875887Z   TEMPLATES_SHA256: b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78
+2026-12-19T02:55:53.2876971Z   T3D_ZIP_SHA256: 51b78bc758f5759cbc8eaaab14e5cf4e8661717e265fdd760f5abf945f15b243
+2026-12-19T02:55:53.2877805Z   TESTPROJ: /tmp/t3dtest
+2026-12-19T02:55:53.2878296Z   SHOTS: /tmp/t3d_shots
+2026-12-19T02:55:53.2878759Z   LOGS: /tmp/t3d_logs
+2026-12-19T02:55:53.2879221Z ##[endgroup]
+2026-12-19T02:55:53.5066967Z Syncing repository: lya171280-cmd/coastal-racer
+2026-12-19T02:55:53.5069694Z ##[group]Getting Git version info
+2026-12-19T02:55:53.5070505Z Working directory is '/home/runner/work/coastal-racer/coastal-racer'
+2026-12-19T02:55:53.5071672Z [command]/usr/bin/git version
+2026-12-19T02:55:53.5140818Z git version 2.56.1
+2026-12-19T02:55:53.5159530Z ##[endgroup]
+2026-12-19T02:55:53.5165427Z Temporarily overriding HOME='/home/runner/work/_temp/e856e168-8dd1-4f8a-88b0-03fa5d091540' before making global git config changes
+2026-12-19T02:55:53.5168001Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T02:55:53.5170243Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/coastal-racer/coastal-racer
+2026-12-19T02:55:53.5208648Z Deleting the contents of '/home/runner/work/coastal-racer/coastal-racer'
+2026-12-19T02:55:53.5210924Z ##[group]Initializing the repository
+2026-12-19T02:55:53.5213232Z [command]/usr/bin/git init /home/runner/work/coastal-racer/coastal-racer
+2026-12-19T02:55:53.5350982Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-19T02:55:53.5352885Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-19T02:55:53.5354672Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-19T02:55:53.5356208Z hint: call:
+2026-12-19T02:55:53.5357041Z hint:
+2026-12-19T02:55:53.5358023Z hint: 	git config --global init.defaultBranch <name>
+2026-12-19T02:55:53.5359147Z hint:
+2026-12-19T02:55:53.5360237Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-19T02:55:53.5361896Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-19T02:55:53.5363256Z hint:
+2026-12-19T02:55:53.5364051Z hint: 	git branch -m <name>
+2026-12-19T02:55:53.5365063Z hint:
+2026-12-19T02:55:53.5366219Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-19T02:55:53.5368173Z Initialized empty Git repository in /home/runner/work/coastal-racer/coastal-racer/.git/
+2026-12-19T02:55:53.5371601Z [command]/usr/bin/git remote add origin https://github.com/lya171280-cmd/coastal-racer
+2026-12-19T02:55:53.5464632Z ##[endgroup]
+2026-12-19T02:55:53.5465971Z ##[group]Disabling automatic garbage collection
+2026-12-19T02:55:53.5466687Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-19T02:55:53.5494024Z ##[endgroup]
+2026-12-19T02:55:53.5495227Z ##[group]Setting up auth
+2026-12-19T02:55:53.5499534Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T02:55:53.5533570Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T02:55:53.5860234Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T02:55:53.5894671Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T02:55:53.6074314Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T02:55:53.6109163Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T02:55:53.6285708Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-19T02:55:53.6324646Z ##[endgroup]
+2026-12-19T02:55:53.6325634Z ##[group]Fetching the repository
+2026-12-19T02:55:53.6333947Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +617ddbbf48a088eff91f2f5542fb4477bbb67c16:refs/remotes/origin/phase1/baseline
+2026-12-19T02:56:00.7387989Z From https://github.com/lya171280-cmd/coastal-racer
+2026-12-19T02:56:00.7389016Z  * [new ref]         617ddbbf48a088eff91f2f5542fb4477bbb67c16 -> origin/phase1/baseline
+2026-12-19T02:56:00.7391503Z ##[endgroup]
+2026-12-19T02:56:00.7392177Z ##[group]Determining the checkout info
+2026-12-19T02:56:00.7393956Z ##[endgroup]
+2026-12-19T02:56:00.7399094Z [command]/usr/bin/git sparse-checkout disable
+2026-12-19T02:56:00.7459626Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-19T02:56:00.7492321Z ##[group]Checking out the ref
+2026-12-19T02:56:00.7494860Z [command]/usr/bin/git checkout --progress --force -B phase1/baseline refs/remotes/origin/phase1/baseline
+2026-12-19T02:56:01.2907261Z Switched to a new branch 'phase1/baseline'
+2026-12-19T02:56:01.2909918Z branch 'phase1/baseline' set up to track 'origin/phase1/baseline'.
+2026-12-19T02:56:01.2960766Z ##[endgroup]
+2026-12-19T02:56:01.3006779Z [command]/usr/bin/git log -1 --format=%H
+2026-12-19T02:56:01.3039008Z 617ddbbf48a088eff91f2f5542fb4477bbb67c16
+2026-12-19T02:56:01.3409066Z ##[group]Run set -euo pipefail
+2026-12-19T02:56:01.3409311Z set -euo pipefail
+2026-12-19T02:56:01.3409466Z sudo apt-get update -qq
+2026-12-19T02:56:01.3409819Z sudo apt-get install -y -qq xvfb openbox xdotool scrot wmctrl tesseract-ocr python3-pil > apt.log 2>&1 || { tail -20 apt.log; exit 1; }
+2026-12-19T02:56:01.3410262Z Xvfb -version 2>&1 | head -1; openbox --version | head -1; xdotool --version; tesseract --version | head -1
+2026-12-19T02:56:01.3448290Z shell: /usr/bin/bash -e {0}
+2026-12-19T02:56:01.3448444Z env:
+2026-12-19T02:56:01.3448724Z   GODOT_ZIP_URL: https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+2026-12-19T02:56:01.3449100Z   GODOT_ZIP_SHA256: df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893
+2026-12-19T02:56:01.3449476Z   TEMPLATES_URL: https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz
+2026-12-19T02:56:01.3449877Z   TEMPLATES_SHA256: b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78
+2026-12-19T02:56:01.3450170Z   T3D_ZIP_SHA256: 51b78bc758f5759cbc8eaaab14e5cf4e8661717e265fdd760f5abf945f15b243
+2026-12-19T02:56:01.3450405Z   TESTPROJ: /tmp/t3dtest
+2026-12-19T02:56:01.3450542Z   SHOTS: /tmp/t3d_shots
+2026-12-19T02:56:01.3450675Z   LOGS: /tmp/t3d_logs
+2026-12-19T02:56:01.3450818Z ##[endgroup]
+2026-12-19T02:56:15.4023151Z Unrecognized option: -version
+2026-12-19T02:56:15.4329128Z ##[error]Process completed with exit code 1.
+2026-12-19T02:56:15.4580687Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-19T02:56:15.4580916Z with:
+2026-12-19T02:56:15.4581097Z   name: terrain3d-gui-evidence-617ddbbf48a088eff91f2f5542fb4477bbb67c16
+2026-12-19T02:56:15.4581321Z   path: /tmp/t3d_shots
+/tmp/t3d_logs
+
+2026-12-19T02:56:15.4581473Z   if-no-files-found: warn
+2026-12-19T02:56:15.4581602Z   retention-days: 14
+2026-12-19T02:56:15.4581722Z   compression-level: 6
+2026-12-19T02:56:15.4581844Z   overwrite: false
+2026-12-19T02:56:15.4581966Z   include-hidden-files: false
+2026-12-19T02:56:15.4582099Z env:
+2026-12-19T02:56:15.4582350Z   GODOT_ZIP_URL: https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+2026-12-19T02:56:15.4582733Z   GODOT_ZIP_SHA256: df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893
+2026-12-19T02:56:15.4583096Z   TEMPLATES_URL: https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz
+2026-12-19T02:56:15.4583474Z   TEMPLATES_SHA256: b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78
+2026-12-19T02:56:15.4583767Z   T3D_ZIP_SHA256: 51b78bc758f5759cbc8eaaab14e5cf4e8661717e265fdd760f5abf945f15b243
+2026-12-19T02:56:15.4583981Z   TESTPROJ: /tmp/t3dtest
+2026-12-19T02:56:15.4584110Z   SHOTS: /tmp/t3d_shots
+2026-12-19T02:56:15.4584232Z   LOGS: /tmp/t3d_logs
+2026-12-19T02:56:15.4584350Z ##[endgroup]
+2026-12-19T02:56:15.5631265Z (node:3199) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T02:56:15.5634138Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T02:56:15.5658187Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-19T02:56:15.5659207Z The least common ancestor is /tmp. This will be the root directory of the artifact
+2026-12-19T02:56:15.5671321Z ##[warning]No files were found with the provided path: /tmp/t3d_shots
+/tmp/t3d_logs. No artifacts will be uploaded.
+2026-12-19T02:56:15.6132459Z Post job cleanup.
+2026-12-19T02:56:15.6708003Z [command]/usr/bin/git version
+2026-12-19T02:56:15.6740479Z git version 2.56.1
+2026-12-19T02:56:15.6765169Z Temporarily overriding HOME='/home/runner/work/_temp/e7a1e1c1-6dbb-47e9-af3b-18fa1270b989' before making global git config changes
+2026-12-19T02:56:15.6765822Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T02:56:15.6769532Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/coastal-racer/coastal-racer
+2026-12-19T02:56:15.6809603Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T02:56:15.6839762Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T02:56:15.7055669Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T02:56:15.7082197Z http.https://github.com/.extraheader
+2026-12-19T02:56:15.7091673Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-19T02:56:15.7121267Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T02:56:15.7328154Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T02:56:15.7374482Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T02:56:15.7694567Z Cleaning up orphan processes
+2026-12-19T02:56:15.7939783Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

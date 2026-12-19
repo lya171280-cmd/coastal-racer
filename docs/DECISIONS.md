@@ -85,7 +85,7 @@ Interpretation: **no measurable difference** — expected, because no rendering 
 
 | | |
 |---|---|
-| **Status** | ⛔ **BLOCKED — GUI-capable environment required** (2026-12-18, Phase 1 Task 9 / T1.9). **No terrain engine selected. T1.9 remains OPEN, not DONE.** |
+| **Status** | ⛔ **BLOCKED — GUI-capable environment required** (2026-12-18, Phase 1 Task 9 / T1.9); **retry 2026-12-19 on a GitHub Actions virtual desktop also BLOCKED** (GUI automation unreliable — see addendum below). **No terrain engine selected. T1.9 remains OPEN, not DONE.** |
 | **Current production state** | **No terrain plugin installed or enabled.** Production `project.godot` unchanged by this task; renderer still `forward_plus` (D1); production race terrain untouched. All T1.9 plugin work was done in a disposable copy, deleted after evidence was recorded. |
 | **Decision rule** | Approval C + `PLUGIN_AND_RENDERER_TEST_MATRIX.md` T1: Terrain3D is kept only on a full genuine-GUI PASS (0 GUI script ERRORs; create/import + save + reopen persistence verified; 120 s run 0 ERRORs; debug export 0 export-plugin ERRORs with arm64 `.so` present). On any essential failure, HTerrain is tested under the same bar. Never both as active production terrain systems. |
 | **Evidence collected** | `docs/evidence/phase1/terrain3d_gui_test/` (`README.md` attempt log + diagnostics + rerun protocol; `TERRAIN_INSPECTION.md`; editor logs; one valid editor frame; one labelled capture-failure frame) |
@@ -113,6 +113,18 @@ Labelled diagnostics (disposable copy, plugin pre-enabled by file edit — **not
 **Keep D2 BLOCKED. Install neither plugin in production.** Complete T1.9 on a GUI-capable workstation by following the rerun protocol in `docs/evidence/phase1/terrain3d_gui_test/README.md` (official zip + hash, GUI activation, 512×512 disposable terrain, save/reopen, 120 s run, debug export with arm64 `.so` + 0 export-plugin ERRORs). Record Terrain3D KEEP only on full PASS; otherwise cleanly disable it and repeat for HTerrain (licence verified first) for FALLBACK. Supersede this entry only with a new dated entry citing genuine GUI evidence.
 
 *Recorded 2026-12-18 during Phase 1 Task 9 (T1.9). T1.9 remains OPEN/BLOCKED — this entry intentionally does not close it.*
+
+### Addendum 2026-12-19 — Task 9 retry (virtual desktop): still BLOCKED
+
+A retry was run on GitHub Actions `ubuntu-24.04` runners with a genuine virtual-desktop stack (Xvfb + **Openbox** window manager + xdotool, tesseract OCR-guided clicks, genuine screenshots), Godot `4.8.stable.official.6b1d9928d`, Terrain3D `v1.1.0-stable` (SHA-256 verified) installed **only in a disposable copy** (`/tmp/t3dtest`), with a deterministic 512×512 `.r16` heightmap. Four disposable harness iterations were executed (runs 50434527147, 50434636361, 50435590714, 50439834755; harness commits `617ddbb…`, `16456de…`, `d83452d…`, `61aae29…`; the temporary workflow was removed in the evidence commit). Full evidence: `docs/evidence/phase1/terrain3d_gui_test/retry_2026-12-19/RETRY_REPORT.md`.
+
+**Genuinely exercised (best run):** editor launch/window/menus verified; `importer.tscn` opened via FileSystem GUI; new scene created via GUI with `Terrain3D` + `DirectionalLight3D` + `Camera3D` nodes (Inspector functional, v1.1.0); scene saved via GUI (`terrain_test.tscn`); editor closed and reopened with the scene/tree persisting; F6 run 120 s with 0 SCRIPT ERRORs (empty-data scene); headless run of the scene for the full 135 s timeout window with only the benign `free_editor_textures` WARNING (0 SCRIPT ERRORs).
+
+**Not accomplished (automation-side causes, each root-caused in the report):** Terrain3D *editor plugin* never enabled via GUI (fresh-import modal dialog still active swallowed the menu click — OCR token `(Re)Importing` mismatch); heightmap import never ran (automation clicked the scene tab instead of the tree node → empty Inspector; multiword OCR queries split by argv) so no `terrain_data/` was produced and Data Directory was never assigned (hence the node's expected "Data directory is empty" error); Android Debug export **not attempted** (headless step's expected timeout-124 exit failed the harness step under `bash -e`, skipping export).
+
+**Disposition:** BLOCKED per the task rules — PASS requires the complete workflow; FAIL requires a reproducible Terrain3D defect, and none was observed (everything Terrain3D-related that was actually exercised worked). GUI automation on the virtual desktop proved unreliable across four iterations. **Keep D2 BLOCKED; install neither Terrain3D nor HTerrain in production.** HTerrain remains excluded (licence still unverified; fallback consideration requires a Terrain3D FAIL plus independently verified licence + compatibility, neither of which occurred). Any future attempt must first apply the automation fixes enumerated in the retry report (modal-token/substring wait, tree-node clicks, single-token OCR queries, timeout-124 handling) and then execute the README protocol end-to-end (GUI activation → 512×512 import → save/reopen → 120 s run → debug export with arm64 `.so` + 0 export-plugin ERRORs).
+
+*Addendum recorded 2026-12-19 during the T1.9 retry. T1.9 remains OPEN/BLOCKED — this addendum intentionally does not close it.*
 
 ## D3 — Test framework: gdUnit4 (exactly one)
 
