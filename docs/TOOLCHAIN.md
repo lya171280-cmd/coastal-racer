@@ -10,7 +10,7 @@ A SHA256 mismatch on any download = stop; never proceed on a mismatched artifact
 **Evidence labels used throughout (do not blur these):**
 - **VERIFIED** — executed and output-checked in Phase 0 provisioning (2026-12-18, sandbox scratch; see `PHASE0_TOOLCHAIN_VERSIONS.txt`).
 - **HISTORICAL** — executed in an earlier audit session and recorded in `AUDIT_REPORT.md` / roadmap §4 / tech-audit §2; not re-executed in Phase 0 provisioning.
-- **PENDING** — designed/documented but **not yet executed** for this project (CI first run, real-preset export, per-asset Blender round-trips). Nothing PENDING is claimed as working.
+- **PENDING** — designed/documented but **not yet executed** for this project (Gradle-builder preset path, per-asset Blender round-trips — CI first run and real-preset export were completed at T1.13, see §6). Nothing PENDING is claimed as working.
 
 ## 1. Pinned components
 
